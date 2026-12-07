@@ -1,12 +1,12 @@
-"""능동 DUT (PA·LNA): 하나의 비선형 포락선 모델에서 이득 압축·AM-PM·IMD·EVM·ACLR 이 모두 나온다.
+"""Active DUTs (PA, LNA): gain compression, AM-PM, IMD, EVM and ACLR all come from one nonlinear envelope model.
 
-정규화 포락선 x = v_in·√(G/Psat)
-  |y| = Rapp_p(r) + a3·r³·w(r),  ∠y = ∠x + α·r²/(1+r²)   (Saleh형 AM-PM),  v_out = y·√Psat
-소신호 3차 계수 |c3| = Psat/OIP3 → IMD3 3:1 기울기, OIP3 가 파라미터와 일치.
-Rapp 지수 p 는 데이터시트 OP1dB 에 맞도록 자동 조정(OP1dB 사양이 있을 때).
-대역: 3차 버터워스 H(f). 임피던스: 단방향 변환 이득 + Cripps 로드라인 Psat. 잡음: Fmin·Rn·Γopt.
-게이트 바이어스(공핍형): Idq = Idq_nom·((Vg−Vp)/(Vg_nom−Vp))², 이득·Psat 가 Idq 에 약하게 의존.
-드레인을 게이트보다 먼저 켜면(Vg≈0 V) 과전류로 손상된다.
+Normalized envelope x = v_in·√(G/Psat)
+  |y| = Rapp_p(r) + a3·r³·w(r),  ∠y = ∠x + α·r²/(1+r²)   (Saleh-type AM-PM),  v_out = y·√Psat
+Small-signal third-order coefficient |c3| = Psat/OIP3 → 3:1 IMD3 slope, OIP3 matches the parameter.
+The Rapp exponent p is tuned to the datasheet OP1dB (when an OP1dB spec exists).
+Band: third-order Butterworth H(f). Impedance: unilateral transducer gain + Cripps load-line Psat. Noise: Fmin·Rn·Γopt.
+Gate bias (depletion mode): Idq = Idq_nom·((Vg−Vp)/(Vg_nom−Vp))², gain and Psat depend weakly on Idq.
+Turning the drain on before the gate (Vg≈0 V) damages the device through overcurrent.
 """
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ class Amplifier(DUT):
         return float(pout[i]) if i else None
 
     def _fit_fmin(self):
-        """50 Ω NF = 데이터시트 NF 가 되도록 Fmin 산출."""
+        """Fmin chosen so that the 50 Ω NF equals the datasheet NF."""
         p = self.p
         nf50 = p["nf50_db"]
         fmin = nf50
@@ -69,7 +69,7 @@ class Amplifier(DUT):
             fmin -= got - nf50
         p["nf_min_db"] = fmin
 
-    # ---------------------------------------------------------- 바이어스
+    # ---------------------------------------------------------- bias
     @property
     def vdd(self):
         return self.v.get(self.drain, 0.0)
@@ -89,7 +89,7 @@ class Amplifier(DUT):
         super().check_supplies()
         if self.damaged or not self.gate:
             return
-        # 공핍형: 드레인 인가 상태에서 게이트가 0 V 근처(핀치오프 미인가)면 과전류 손상
+        # depletion mode: gate near 0 V (pinch-off not applied) with the drain powered -> overcurrent damage
         if self.vdd > 0.3 * self.p["vdd_nom"] and self.vg > 0.25 * self.p["vp"]:
             self._damage(f"drain {self.vdd:.1f} V applied with gate {self.vg:.2f} V (no pinch-off) → Idss over-current")
 
@@ -113,7 +113,7 @@ class Amplifier(DUT):
         r = min(max(self.idq_ratio(), 0.03), 1.5)
         return 1e-3 * 10 ** ((p["psat_dbm"] + p["psat_tc"] * self.dT) / 10) * scale * r ** 0.15
 
-    # ---------------------------------------------------------- 소신호
+    # ---------------------------------------------------------- small signal
     def H(self, f):
         f = np.atleast_1d(f).astype(float)
         om = (f / self.fc - self.fc / f) / self.fbw
@@ -145,7 +145,7 @@ class Amplifier(DUT):
             s[:, 1, 0] = 10 ** ((p["s12_db"] + 5) / 20) * np.exp(-1j * 2 * np.pi * f * 40e-12)
         return s
 
-    # ---------------------------------------------------------- 로드 의존 포화전력
+    # ---------------------------------------------------------- load-dependent saturated power
     def _cripps(self, gl):
         def raw(g):
             gp = (g - self.gpopt) / (1 - np.conj(self.gpopt) * g)
@@ -156,7 +156,7 @@ class Amplifier(DUT):
         p_0, i_0 = raw(np.asarray(0j))
         return np.maximum(p_l / p_0, 1e-3), i_l / i_0
 
-    # ---------------------------------------------------------- 포락선 비선형
+    # ---------------------------------------------------------- envelope nonlinearity
     def envelope(self, v_in, f, out_port=2, gs=0j, gl=0j):
         v_in = np.asarray(v_in, complex)
         self.check_input(10 * np.log10(np.mean(np.abs(v_in) ** 2) / 1e-3 + 1e-30))
@@ -206,7 +206,7 @@ class Amplifier(DUT):
             return idd_signal if idd_signal is not None else self.idle_current()
         return super().supply_current(pin)
 
-    # ---------------------------------------------------------- 잡음
+    # ---------------------------------------------------------- noise
     def nf_db(self, f, gs=0j):
         p = self.p
         f = np.atleast_1d(f).astype(float)
@@ -224,7 +224,7 @@ class Amplifier(DUT):
         te = (10 ** (self.nf_db(f, gs)[0] / 10) - 1) * 290.0
         return g, te
 
-    # ---------------------------------------------------------- 진값 요약 (검증용)
+    # ---------------------------------------------------------- true-value summary (for validation)
     def truth(self, f=None):
         save = dict(self.v), self.temp_c, self.damaged
         p = self.p

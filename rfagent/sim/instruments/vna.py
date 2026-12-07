@@ -1,11 +1,11 @@
-"""가상 벡터 네트워크 분석기 (Keysight PNA N5227B 급 4포트: 10 MHz–43.5 GHz).
+"""Virtual vector network analyzer (Keysight PNA N5227B class, 4 ports: 10 MHz–43.5 GHz).
 
   SENS:FREQ:STAR|STOP|CENT|SPAN, SENS:SWE:POIN(2–100001), SENS:BAND(1 Hz–15 MHz), SOUR:POW(−90…+13 dBm)
   CALC:PAR:DEF Sij (i,j=1..4), CALC:FORM MLOG|PHAS|UPH|GDEL|SWR|REAL|IMAG|SMIT|POL|MLIN
   INIT, *OPC?, CALC:DATA? FDATA|SDATA, SENS:FREQ:DATA?, SENS:AVER:COUN
-  SENS:CORR:COLL:ECAL:SOLT2 1,2  |  SENS:CORR:COLL:ECAL:SOLT4 1,2,3,4  (기준면 = DUT 포트), SENS:CORR:STAT?
-보정은 '보정 시점의 경로(스위치·튜너·케이블) 오차 박스'를 포트별로 저장해 역임베딩한다.
-→ 보정 후 스위치 위치·튜너를 바꾸면 그만큼 오차가 생긴다(실제와 동일).
+  SENS:CORR:COLL:ECAL:SOLT2 1,2  |  SENS:CORR:COLL:ECAL:SOLT4 1,2,3,4  (reference plane = DUT ports), SENS:CORR:STAT?
+Calibration stores, per port, the error box of the path (switches, tuners, cables) at calibration time and de-embeds it.
+→ changing switch positions or tuners after calibration introduces that much error (as on a real bench).
 """
 from __future__ import annotations
 
@@ -101,7 +101,7 @@ class NetworkAnalyzer(SCPIInstrument):
             raise SCPIError(-222, f"format {f}")
         self.form = f
 
-    # ---------------------------------------- 보정
+    # ---------------------------------------- calibration
     def _ecal(self, nports):
         b = self.bench
         if b.source != "VNA" or b.receiver != "VNA":
@@ -126,7 +126,7 @@ class NetworkAnalyzer(SCPIInstrument):
                 self.corr_on = False
                 self.push_error(SCPIError(-221, "stimulus outside calibrated range: correction turned OFF"))
 
-    # ---------------------------------------- 측정
+    # ---------------------------------------- measurement
     def on_complete(self):
         if self.damaged:
             self.push_error(SCPIError(-240, "test port damaged"))
@@ -139,7 +139,7 @@ class NetworkAnalyzer(SCPIInstrument):
             self.push_error(SCPIError(-221, str(e)))
             return
         p_rx = self.power + rf.db20(np.abs(raw) + 1e-30)
-        np.einsum("fii->fi", p_rx)[:] = -200  # 반사는 수신 과입력 계산에서 제외
+        np.einsum("fii->fi", p_rx)[:] = -200  # reflections are excluded from the receiver-overload check
         if p_rx.max() > self.DAMAGE_DBM:
             self.damaged = True
             self.push_error(SCPIError(-240, f"test port damaged: {p_rx.max():.1f} dBm"))
@@ -162,7 +162,7 @@ class NetworkAnalyzer(SCPIInstrument):
                     Ei[sl] = np.interp(f, cf, E[sl].real) + 1j * np.interp(f, cf, E[sl].imag)
                 E = Ei
             E = E.copy()
-            if self.cal["nports"] == 2:  # 미보정 포트 3·4: 단위 박스
+            if self.cal["nports"] == 2:  # uncalibrated ports 3 and 4: unit error box
                 E[:, 2:, 0, 0] = E[:, 2:, 1, 1] = 0
                 E[:, 2:, 0, 1] = E[:, 2:, 1, 0] = 1
             s = deembed(meas, E)

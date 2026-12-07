@@ -1,7 +1,7 @@
-"""SCPI 처리 공통 기반: 단위 파싱, 헤더 매칭, 오류 큐, 가상 시계, VISA 유사 트랜스포트.
+"""Shared SCPI base: unit parsing, header matching, error queue, virtual clock, VISA-like transport.
 
-실장비와 같은 방식(문자열 SCPI write/query)으로 가상 장비를 다루기 위한 층이다.
-가상 시계(VirtualClock)를 써서 챔버 안정화·스윕 시간 등을 실제 대기 없이 진행한다.
+A layer for driving virtual instruments the same way as real ones (string SCPI write/query).
+A virtual clock (VirtualClock) advances chamber settling, sweep times etc. without real waiting.
 """
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from typing import Callable
 
 import numpy as np
 
-# ---------------------------------------------------------------- 오류
+# ---------------------------------------------------------------- errors
 SCPI_ERRORS = {
     -100: "Command error",
     -102: "Syntax error",
@@ -35,17 +35,17 @@ class SCPIError(Exception):
 
 
 class VisaIOError(Exception):
-    """pyvisa.errors.VisaIOError 대응 (타임아웃 등 통신 오류)."""
+    """Counterpart of pyvisa.errors.VisaIOError (timeouts and other I/O errors)."""
 
 
-# ---------------------------------------------------------------- 단위
+# ---------------------------------------------------------------- units
 _UNIT_SCALE = {
     "": 1.0,
     "HZ": 1.0, "KHZ": 1e3, "MHZ": 1e6, "GHZ": 1e9, "MAHZ": 1e6,
     "S": 1.0, "MS": 1e-3, "US": 1e-6, "NS": 1e-9,
     "V": 1.0, "MV": 1e-3, "A": 1.0, "MA": 1e-3, "UA": 1e-6,
     "DBM": 1.0, "DB": 1.0, "DEG": 1.0, "C": 1.0, "CEL": 1.0, "OHM": 1.0, "PCT": 1.0,
-    "K": 1e3, "M": 1e-3, "G": 1e9,  # SCPI: M = milli (MA/MHZ 는 위에서 처리)
+    "K": 1e3, "M": 1e-3, "G": 1e9,  # SCPI: M = milli (MA/MHZ handled above)
 }
 _NUM_RE = re.compile(r"^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*([A-Za-z]*)\s*$")
 
@@ -54,7 +54,7 @@ def parse_number(tok: str, lo: float | None = None, hi: float | None = None,
                  default: float | None = None) -> float:
     """'28GHz', '-10 dBm', '2.5e9', 'MIN', 'MAX', 'DEF' → float.
 
-    MIN/MAX/DEF 는 lo/hi/default 로 치환. 범위 밖이면 SCPIError(-222).
+    MIN/MAX/DEF are replaced by lo/hi/default. Out of range -> SCPIError(-222).
     """
     t = tok.strip().upper()
     if t in ("MIN", "MINIMUM") and lo is not None:
@@ -101,7 +101,7 @@ def fmt(x) -> str:
 
 
 def split_args(argstr: str) -> list[str]:
-    """쉼표로 인자 분리. 괄호 '(@1,2)' 와 따옴표 안의 쉼표는 보존."""
+    """Split arguments on commas, keeping commas inside '(@1,2)' and quotes."""
     out, cur, depth, quote = [], "", 0, False
     for ch in argstr:
         if ch in "\"'":
@@ -119,13 +119,13 @@ def split_args(argstr: str) -> list[str]:
     return out
 
 
-# ---------------------------------------------------------------- 헤더 매칭
+# ---------------------------------------------------------------- header matching
 @dataclass
 class _Node:
     short: str
     long: str
     optional: bool
-    suffix: bool  # 숫자 접미사 허용 (예: CALCulate1, TRACe2)
+    suffix: bool  # numeric suffix allowed (e.g. CALCulate1, TRACe2)
 
 
 def _compile(pattern: str) -> list[_Node]:
@@ -162,9 +162,9 @@ def _match_nodes(nodes: list[_Node], toks: list[str], sfx: list[int]) -> list[in
     return None
 
 
-# ---------------------------------------------------------------- 가상 시계
+# ---------------------------------------------------------------- virtual clock
 class VirtualClock:
-    """벤치 전체가 공유하는 가상 시간(초). advance() 시 등록된 콜백 호출."""
+    """Virtual time (s) shared by the whole bench. advance() calls the registered callbacks."""
 
     def __init__(self):
         self.t = 0.0
@@ -176,7 +176,7 @@ class VirtualClock:
     def advance(self, dt: float):
         if dt <= 0:
             return
-        # 열적 시정수(수십 s)에 비해 충분히 작은 단계로 적분
+        # integrate in steps well below the thermal time constants (tens of seconds)
         steps = max(1, int(np.ceil(dt / 1.0)))
         h = dt / steps
         for _ in range(steps):
@@ -185,7 +185,7 @@ class VirtualClock:
                 fn(h)
 
 
-# ---------------------------------------------------------------- 장비 기반 클래스
+# ---------------------------------------------------------------- instrument base class
 @dataclass
 class _Cmd:
     nodes: list[_Node]
@@ -195,9 +195,9 @@ class _Cmd:
 
 
 class SCPIInstrument:
-    """가상 SCPI 장비 기반 클래스.
+    """Base class for virtual SCPI instruments.
 
-    하위 클래스는 self.add(pattern, set_fn, get_fn) 으로 명령을 등록한다.
+    Subclasses register commands with self.add(pattern, set_fn, get_fn).
     set_fn(args: list[str], sfx: list[int]) / get_fn(args, sfx) -> str
     """
 
@@ -209,8 +209,8 @@ class SCPIInstrument:
         self.name = name
         self.errors: list[str] = []
         self._cmds: list[_Cmd] = []
-        self.op_pending = False  # INIT 후 *OPC?/*WAI 전까지 True
-        self.op_time = 0.0  # 진행 중 작업 소요 가상 시간
+        self.op_pending = False  # True after INIT until *OPC?/*WAI
+        self.op_time = 0.0  # virtual time taken by the pending operation
         self.remote_log: list[str] = []
         self.add("*IDN", None, lambda a, s: self.IDN)
         self.add("*RST", lambda a, s: self.reset(), None)
@@ -222,7 +222,7 @@ class SCPIInstrument:
         self.add("SYSTem:ERRor[:NEXT]", None, lambda a, s: self._pop_error())
         self.add("SYSTem:ERRor:ALL", None, lambda a, s: self._pop_all())
 
-    # --- 등록·상태
+    # --- registration and state
     def add(self, pattern, set_fn=None, get_fn=None):
         self._cmds.append(_Cmd(_compile(pattern), set_fn, get_fn, pattern))
 
@@ -243,7 +243,7 @@ class SCPIInstrument:
         return out
 
     def start_operation(self, duration: float):
-        """INIT 류 명령: 작업 시작. 결과 조회 전 *OPC?/*WAI 필요."""
+        """INIT-type command: start an operation. *OPC?/*WAI is needed before reading results."""
         self.op_pending = True
         self.op_time = duration
 
@@ -254,13 +254,13 @@ class SCPIInstrument:
             self.on_complete()
 
     def on_complete(self):
-        """작업 완료 시 데이터 확정(하위 클래스에서 재정의)."""
+        """Finalize the data when the operation completes (overridden by subclasses)."""
 
     def require_complete(self):
         if self.op_pending:
             raise SCPIError(-230, "query before *OPC? (sweep in progress)")
 
-    # --- 실행
+    # --- execution
     def _dispatch(self, line: str, query: bool) -> str | None:
         line = line.strip()
         if not line:
@@ -285,7 +285,7 @@ class SCPIInstrument:
         raise SCPIError(-113, head)
 
     def handle(self, msg: str) -> str | None:
-        """';' 로 구분된 여러 명령 처리. 쿼리 응답은 ';' 로 합침."""
+        """Process several ';'-separated commands. Query responses are joined with ';'."""
         self.remote_log.append(msg)
         outs = []
         for part in msg.split(";"):
@@ -298,9 +298,9 @@ class SCPIInstrument:
         return ";".join(outs) if outs else None
 
 
-# ---------------------------------------------------------------- 트랜스포트 (pyvisa 유사)
+# ---------------------------------------------------------------- transport (pyvisa-like)
 class SimResource:
-    """pyvisa Resource 와 같은 인터페이스(write/query/read/query_ascii_values)."""
+    """Same interface as a pyvisa Resource (write/query/read/query_ascii_values)."""
 
     def __init__(self, inst, rng: np.random.Generator, timeout_prob: float, latency: float):
         self._inst = inst
@@ -308,7 +308,7 @@ class SimResource:
         self._timeout_prob = timeout_prob
         self._latency = latency
         self._out: str | None = None
-        self.timeout = 5000  # ms (pyvisa 호환 속성)
+        self.timeout = 5000  # ms (pyvisa-compatible attribute)
         self.resource_name = f"SIM::{inst.name}::INSTR"
 
     def _io(self):
@@ -344,7 +344,7 @@ class SimResource:
 
 
 class SimResourceManager:
-    """pyvisa.ResourceManager('@sim') 대응. 주소 'SIM::<이름>::INSTR'."""
+    """Counterpart of pyvisa.ResourceManager('@sim'). Address 'SIM::<name>::INSTR'."""
 
     def __init__(self, bench, timeout_prob: float | None = None, latency: float = 0.002):
         self.bench = bench

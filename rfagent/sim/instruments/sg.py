@@ -1,7 +1,7 @@
-"""가상 벡터 신호발생기 (Keysight M9384B VXG 급: 1 MHz–44 GHz, −120…+18 dBm).
+"""Virtual vector signal generator (Keysight M9384B VXG class: 1 MHz–44 GHz, −120…+18 dBm).
 
-모드: CW / 2-tone(RAD:TTON) / 변조 OFDM(RAD:MOD: QPSK, QAM16, QAM64, QAM256, 대역폭 20–800 MHz).
-POW 는 RMS 총전력. 2-tone 은 톤당 −3 dB. OFDM 기준 심볼은 SA 의 EVM 복조에 쓰인다.
+Modes: CW / two-tone (RAD:TTON) / modulated OFDM (RAD:MOD: QPSK, QAM16, QAM64, QAM256, bandwidth 20–800 MHz).
+POW is the total RMS power; two-tone is −3 dB per tone. The OFDM reference symbols are used by the SA's EVM demodulation.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ class SignalGenerator(SCPIInstrument):
     F_MIN, F_MAX = 1e6, 44e9
     P_MIN = -120.0
     N_ACTIVE, N_FFT, N_SYM = 600, 4096, 14
-    RESIDUAL_EVM_DB = -46.0  # 장비 자체 잔류 EVM (~0.5 %)
+    RESIDUAL_EVM_DB = -46.0  # instrument residual EVM (~0.5 %)
 
     def __init__(self, bench, name="SG"):
         super().__init__(bench, name)
@@ -48,7 +48,7 @@ class SignalGenerator(SCPIInstrument):
     def reset(self):
         super().reset()
         self.freq = 1e9
-        self.power = -135.0 + 0  # 안전 기본값 (출력 OFF)
+        self.power = -135.0 + 0  # safe default (output OFF)
         self.power = -20.0
         self.output_on = False
         self.mod_on = True
@@ -102,9 +102,9 @@ class SignalGenerator(SCPIInstrument):
             return "OFDM"
         return "CW"
 
-    # ---------------- 파형
+    # ---------------- waveforms
     def baseband(self):
-        """(복소 포락선 √W, 샘플링 fs). 평균 전력 = POW 설정값."""
+        """(complex envelope √W, sample rate fs). Mean power = POW setting."""
         p_w = 1e-3 * 10 ** (self.power / 10)
         if self.mode == "TTONE":
             n = 1024
@@ -116,7 +116,7 @@ class SignalGenerator(SCPIInstrument):
         if self.mode == "OFDM":
             ref = self.ofdm_reference()
             v = ref["wave"] * np.sqrt(p_w)
-            # 잔류 EVM 잡음: 점유 대역 안에만 (전체 길이 FFT 에서 대역 제한)
+            # residual EVM noise: only inside the occupied band (band-limited in a full-length FFT)
             r = np.random.default_rng(11)
             nz = (r.standard_normal(v.size) + 1j * r.standard_normal(v.size)) / np.sqrt(2)
             Fz = np.fft.fft(nz)
@@ -137,7 +137,7 @@ class SignalGenerator(SCPIInstrument):
             X = np.zeros((self.N_SYM, self.N_FFT), complex)
             X[:, k % self.N_FFT] = sym
             xs = np.fft.ifft(X, axis=1)
-            # CP + WOLA(raised-cosine 창) : 대역 외 방사 억제 (5G NR 송신기와 같은 방식)
+            # CP + WOLA (raised-cosine window): suppresses out-of-band emission (as in 5G NR transmitters)
             N, ncp, nw = self.N_FFT, 288, 128
             hop = N + ncp + nw
             ramp = 0.5 - 0.5 * np.cos(np.pi * (np.arange(nw) + 0.5) / nw)

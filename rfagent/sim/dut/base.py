@@ -1,9 +1,9 @@
-"""DUT 기반 클래스 (v2: 부품 프로파일 기반 개체).
+"""DUT base class (v2: instances built from part profiles).
 
-- 모든 DUT 는 N-포트 S(f) 를 가진다. 포트1 = 입력(공통/합), 포트 2.. = 출력.
-- 벤치는 선택된 출력 포트와 입력 포트의 2-포트 뷰(나머지 포트는 50 Ω 종단)로 신호를 계산한다.
-- 공급 전압(핀별)·제어 워드·DAC 전압·온도가 동작 상태를 정한다.
-- 비선형(압축·IMD)은 공통 포락선 모델(3차 계수 + Rapp 포화)로 처리하고, 증폭기는 이를 재정의한다.
+- Every DUT has an N-port S(f). Port 1 = input (common/sum), ports 2.. = outputs.
+- The bench computes signals on the 2-port view of the input and the selected output port (other ports terminated in 50 Ω).
+- Supply voltages (per pin), control word, DAC voltage and temperature set the operating state.
+- Nonlinearity (compression, IMD) uses a common envelope model (third-order coefficient + Rapp saturation); amplifiers override it.
 """
 from __future__ import annotations
 
@@ -25,8 +25,8 @@ class DUT:
         self.p = dict(params or {})
         self.rng = rng or np.random.default_rng(0)
         self.temp_c = 25.0
-        self.v = {k: 0.0 for k in (part.supplies if part else {})}  # 핀별 공급 전압
-        self.word = 0          # 디지털 제어 워드
+        self.v = {k: 0.0 for k in (part.supplies if part else {})}  # supply voltage per pin
+        self.word = 0          # digital control word
         self.dac = {1: 0.0, 2: 0.0}
         self.damaged = False
         self.damage_reason = ""
@@ -36,29 +36,29 @@ class DUT:
         self.n_ports = part.n_ports if part else 2
         self.setup()
 
-    # ---------------------------------------------------------- 하위 클래스
+    # ---------------------------------------------------------- subclasses
     def setup(self):
         pass
 
     def sparams_n(self, f) -> np.ndarray:
-        """(F, N, N) 전체 S."""
+        """(F, N, N) full S."""
         return self.sparams2(f)
 
     def sparams2(self, f):
         raise NotImplementedError
 
     def truth(self) -> dict:
-        """검증용 숨은 진값 요약."""
+        """Summary of the hidden true values, for validation."""
         return {}
 
-    # ---------------------------------------------------------- 공통 상태
+    # ---------------------------------------------------------- common state
     @property
     def dT(self):
         return self.temp_c - 25.0
 
     @property
     def powered(self) -> bool:
-        """필요한 공급이 모두 공칭의 60% 이상 인가되었는지."""
+        """Whether every required supply is at 60% of nominal or more."""
         if not self.part or not self.part.supplies:
             return True
         for k, s in self.part.supplies.items():
@@ -71,7 +71,7 @@ class DUT:
         return True
 
     def view(self, f, out_port: int = 2):
-        """입력(1)–out_port 2-포트 뷰 (F,2,2)."""
+        """Input(1)–out_port 2-port view (F,2,2)."""
         s = self.sparams_n(f)
         i, j = 0, out_port - 1
         if j >= s.shape[1]:
@@ -123,13 +123,13 @@ class DUT:
             return 0.0
         return s.get("i_nom", 0.0) * min(abs(v / nom), 1.2)
 
-    # ---------------------------------------------------------- 신호 (공통 수동/제어 소자)
+    # ---------------------------------------------------------- signal (common to passive/control devices)
     def _compress(self, v, s21):
-        """v(√W) → 출력. 3차 계수(IIP3) + Rapp 포화(입력 P1dB 근처)."""
+        """v (√W) → output. Third-order coefficient (IIP3) + Rapp saturation (near input P1dB)."""
         iip3 = self.p.get("iip3_dbm", 60.0)
         ip1 = self.p.get("ip1db_dbm", iip3 - 10.0)
         p3 = 1e-3 * 10 ** (iip3 / 10)
-        x = v * (1 - np.abs(v) ** 2 / p3 * np.exp(1j * 0.2))  # 3차: |a3/a1| = 1/P3
+        x = v * (1 - np.abs(v) ** 2 / p3 * np.exp(1j * 0.2))  # third order: |a3/a1| = 1/P3
         psat_in = 1e-3 * 10 ** ((ip1 + 1.5) / 10)
         r = np.abs(x) / np.sqrt(psat_in)
         y = rapp(r, 3.0) * np.sqrt(psat_in) * np.exp(1j * np.angle(x))
@@ -149,15 +149,15 @@ class DUT:
                 "phase_deg": float(np.degrees(np.angle(vo[0]))), "h2": -200.0, "h3": -200.0, "idd": None}
 
     def noise_gain_and_te(self, f, out_port=2, gs=0j):
-        """(가용 이득 선형, 등가 잡음온도 K). 수동 소자: 손실 L → Te = (L−1)T."""
+        """(available gain linear, equivalent noise temperature K). Passive device: loss L → Te = (L−1)T."""
         s21 = self.view(f, out_port)[0, 1, 0]
         g = max(abs(s21) ** 2, 1e-12)
         t_phys = 290.0 + self.dT
         return g, (1 / g - 1) * t_phys
 
-    # ---------------------------------------------------------- 스위칭 과도응답 (SA zero-span)
+    # ---------------------------------------------------------- switching transient (SA zero-span)
     def transient(self, t, t_trig, f, from_word, to_word, out_port=2):
-        """제어 워드 전환 시 out_port 경로 |S21| 시간 파형 (선형 진폭)."""
+        """|S21| time waveform (linear amplitude) of the out_port path when the control word changes."""
         w0, w1 = self.word, self.word
         self.word = from_word
         a0 = abs(self.view(f, out_port)[0, 1, 0])
@@ -167,11 +167,11 @@ class DUT:
         ton = self.p.get("ton_ns", 100.0) * 1e-9
         tr = max(self.p.get("trise_ns", 30.0) * 1e-9, 1e-12)
         tau = tr / np.log(9.0)
-        # 50% 제어 → 90% RF = ton: 지연 td 후 1차 응답 (10–90% = tr)
+        # 50% control → 90% RF = ton: first-order response after delay td (10–90% = tr)
         td = max(ton - tau * np.log(10.0), 0.0)
         x = np.clip(np.asarray(t) - t_trig - td, 0, None)
         g = np.where(np.asarray(t) - t_trig > td, 1 - np.exp(-x / tau), 0.0)
-        # 상승: 진폭 / 하강: 전력 기준 대칭 처리
+        # rise: amplitude / fall: symmetric on power
         return a0 + (a1 - a0) * g
 
 
@@ -183,7 +183,7 @@ def _gt(s, gs, gl):
 
 
 class Thru(DUT):
-    """바이패스(THRU) 경로: 경로 손실 보정용."""
+    """Bypass (THRU) path: for path-loss calibration."""
     category = "thru"
 
     def sparams2(self, f):
@@ -194,7 +194,7 @@ class Thru(DUT):
 
 
 def match_curve(f, f_lo, f_hi, rl_db, rl_out_db=1.0):
-    """대역 안 rl_db, 대역 밖으로 갈수록 반사 커짐 (|Γ|≤0.9). 반환 복소 Γ."""
+    """rl_db in band, reflection growing out of band (|Γ|≤0.9). Returns complex Γ."""
     f = np.atleast_1d(f).astype(float)
     f_lo = max(f_lo, 1e6)
     fc = np.sqrt(f_lo * f_hi)

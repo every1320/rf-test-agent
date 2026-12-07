@@ -9,7 +9,7 @@
    pip install -r requirements.txt
    ```
 3. Check the install:
-   - `pytest -q` — 26 tests should pass.
+   - `pytest -q` — 27 tests should pass.
    - `python tests/run_all_routines.py` — every routine on all 35 parts; all 158 runs should finish without error.
 
 ## 2. Parts and measurements

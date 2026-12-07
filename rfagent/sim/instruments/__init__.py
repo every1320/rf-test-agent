@@ -1,4 +1,4 @@
-"""가상 장비 레지스트리. 주소: SIM::<이름>::INSTR."""
+"""Virtual instrument registry. Address: SIM::<name>::INSTR."""
 from .misc import DUTController, ImpedanceTuner, NoiseSource, PowerMeter, PowerSupply, SwitchMatrix, TempChamber
 from .sa import SignalAnalyzer
 from .sg import SignalGenerator

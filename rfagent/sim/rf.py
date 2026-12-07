@@ -1,4 +1,4 @@
-"""RF 공통 수식: dB 변환, 2-포트 S 행렬 연결, 임피던스-반사계수, 잡음 온도."""
+"""Shared RF formulas: dB conversion, cascading 2-port S matrices, impedance-reflection coefficient, noise temperature."""
 from __future__ import annotations
 
 import numpy as np
@@ -59,7 +59,7 @@ def t2s(t):
 
 
 def cascade(*nets):
-    """여러 2-포트 S(N,2,2)를 순서대로 연결."""
+    """Cascade several 2-port S(N,2,2) in order."""
     t = s2t(nets[0])
     for n in nets[1:]:
         t = t @ s2t(n)
@@ -67,7 +67,7 @@ def cascade(*nets):
 
 
 def line(f, loss_db, delay_s, rho=0.0, rho_period_hz=1.3e9):
-    """손실·지연·작은 반사(rho)를 가진 선로/경로 2-포트 S(N,2,2)."""
+    """Line/path 2-port S(N,2,2) with loss, delay and a small reflection (rho)."""
     f = np.atleast_1d(f).astype(float)
     a = 10 ** (-np.asarray(loss_db) / 20) * np.exp(-2j * np.pi * f * delay_s)
     s = np.zeros((f.size, 2, 2), complex)
@@ -90,18 +90,18 @@ def abcd2s(a, z0=Z0):
 
 
 def transducer_gain_unilateral(s21, s11, s22, gs, gl):
-    """Pozar 식 (12.5): 단방향 변환 이득 (선형)."""
+    """Pozar eq. (12.5): unilateral transducer gain (linear)."""
     return (np.abs(s21) ** 2 * (1 - np.abs(gs) ** 2) / np.abs(1 - s11 * gs) ** 2
             * (1 - np.abs(gl) ** 2) / np.abs(1 - s22 * gl) ** 2)
 
 
 def nf_from_noise_params(fmin_db, rn, gopt, gs, z0=Z0):
-    """Pozar 식 (12.30): 잡음 파라미터로 소스 반사계수 Γs 에서의 NF(dB)."""
+    """Pozar eq. (12.30): NF (dB) at source reflection Γs from the noise parameters."""
     fmin = 10 ** (np.asarray(fmin_db) / 10)
     f = fmin + 4 * rn / z0 * np.abs(gs - gopt) ** 2 / ((1 - np.abs(gs) ** 2) * np.abs(1 + gopt) ** 2)
     return 10 * np.log10(f)
 
 
 def lossy_noise_temp(t_in, loss_lin_gain, t_phys=T0):
-    """손실 소자(이득 g<1) 통과 후 잡음온도: T_out = g·T_in + (1-g)·T_phys."""
+    """Noise temperature after a lossy element (gain g<1): T_out = g·T_in + (1-g)·T_phys."""
     return loss_lin_gain * t_in + (1 - loss_lin_gain) * t_phys

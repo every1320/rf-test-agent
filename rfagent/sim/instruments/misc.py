@@ -1,4 +1,4 @@
-"""가상 장비: PSU, 전력계, 잡음원, 온도챔버(비 SCPI), 임피던스 튜너, 스위치 매트릭스, DUT 제어기."""
+"""Virtual instruments: PSU, power meter, noise sources, thermal chamber (non-SCPI), impedance tuners, switch matrix, DUT controller."""
 from __future__ import annotations
 
 import re
@@ -10,7 +10,7 @@ from ..core import SCPIError, SCPIInstrument, fmt, parse_bool, parse_number
 
 
 def parse_chlist(tok: str, n: int) -> list[int]:
-    """'(@1)', '(@1,3)', '(@1:3)' → [1,3]. 없으면 SCPIError."""
+    """'(@1)', '(@1,3)', '(@1:3)' → [1,3]. SCPIError if missing."""
     m = re.match(r"^\(@([\d,:\s]+)\)$", tok.strip())
     if not m:
         raise SCPIError(-104, f"channel list '{tok}'")
@@ -28,9 +28,9 @@ def parse_chlist(tok: str, n: int) -> list[int]:
 
 # ============================================================ PSU
 class PowerSupply(SCPIInstrument):
-    """Keysight N6705C 급 DC 전원 분석기 4모듈:
-    CH1 0–8 V/5 A(저전압 드레인), CH2 0–30 V/3 A(중전압), CH3 0–60 V/3 A(고전압 GaN), CH4 −15…+15 V/0.5 A(게이트·음전원).
-    배선은 부품 프로파일의 핀→채널 정의를 따른다."""
+    """Keysight N6705C-class DC power analyzer with 4 modules:
+    CH1 0–8 V/5 A (low-voltage drain), CH2 0–30 V/3 A (mid voltage), CH3 0–60 V/3 A (high-voltage GaN), CH4 −15…+15 V/0.5 A (gate/negative supply).
+    Wiring follows the pin → channel definitions in the part profile."""
     IDN = "Keysight Technologies,N6705C-SIM,MY00000001,D.03.02"
     kind = "psu"
     LIMITS = {1: (8.0, 5.0), 2: (30.0, 3.0), 3: (60.0, 3.0), 4: (15.0, 0.5)}
@@ -118,15 +118,15 @@ class PowerSupply(SCPIInstrument):
         return ",".join(("OFF" if not self.ch[c]["on"] else ("CC" if self._cc_factor(c) < 0.999 else "CV")) for c in self._chs(a))
 
 
-# ============================================================ 전력계
+# ============================================================ power meter
 class PowerMeter(SCPIInstrument):
-    """Keysight N1914A(2채널) + N8487A 급 열전대 센서: 50 MHz–50 GHz, −35…+20 dBm, 손상 +23 dBm.
-    채널1(A): 수신 경로(스위치 B=2).  채널2(B): DUT 입력단 20 dB 방향성 결합기(입력 전력 모니터).
-    교정계수(CF)는 SENS<n>:FREQ 에 맞춰 적용 → 주파수 미설정 시 오차. 영점 미실시 시 저전력 오프셋(+3 nW)."""
+    """Keysight N1914A (2 channels) + N8487A-class thermocouple sensors: 50 MHz–50 GHz, −35…+20 dBm, damage at +23 dBm.
+    Channel 1 (A): receive path (switch B=2).  Channel 2 (B): 20 dB directional coupler at the DUT input (input power monitor).
+    The calibration factor (CF) follows SENS<n>:FREQ → error if the frequency is not set. Without zeroing, a low-power offset (+3 nW)."""
     IDN = "Keysight Technologies,N1914A-SIM,MY00000002,A2.01.07"
     kind = "pm"
     F_MIN, F_MAX, P_MIN, P_MAX, DAMAGE = 50e6, 50e9, -35.0, 20.0, 23.0
-    COUPLING_DB = 20.0  # 공칭 결합도 (실제는 주파수에 따라 ±0.15 dB)
+    COUPLING_DB = 20.0  # nominal coupling (±0.15 dB over frequency in practice)
 
     def __init__(self, bench, name="PM"):
         super().__init__(bench, name)
@@ -167,7 +167,7 @@ class PowerMeter(SCPIInstrument):
 
     @staticmethod
     def cal_factor_db(f):
-        """센서 실제 응답(dB): 주파수에 따라 최대 ~0.7 dB 변동."""
+        """Actual sensor response (dB): varies by up to ~0.7 dB over frequency."""
         return -0.1 - 0.012 * f / 1e9 + 0.15 * np.sin(f / 9e9)
 
     def coupling_true(self, f):
@@ -180,7 +180,7 @@ class PowerMeter(SCPIInstrument):
             return b.receiver_tones(sg)[0] if b.receiver == "PM" else []
         if b.source != "SG" or not sg.output_on:
             return []
-        # DUT 입력면 입사 전력(소스 튜너 이후) − 결합도
+        # incident power at the DUT input plane (after the source tuner) − coupling
         v, _ = sg.baseband()
         p = sg.power if sg.mode == "CW" else rf.w2dbm(np.mean(np.abs(v) ** 2))
         return [(sg.freq, b.dut_input_dbm(p, sg.freq) - self.coupling_true(sg.freq))]
@@ -202,10 +202,10 @@ class PowerMeter(SCPIInstrument):
         return fmt(meas + self.bench.rng.normal(0, noise))
 
 
-# ============================================================ 잡음원
+# ============================================================ noise sources
 class NoiseSource(SCPIInstrument):
-    """스마트 잡음원. NS = Keysight 346CK01 급(1–50 GHz, ENR ≈ 13–21 dB),
-    NS2 = 346B 급(10 MHz–18 GHz, ENR ≈ 15 dB, 저대역 LNA 용). SA 의 28 V 출력으로 ON/OFF."""
+    """Smart noise sources. NS = Keysight 346CK01 class (1–50 GHz, ENR ≈ 13–21 dB),
+    NS2 = 346B class (10 MHz–18 GHz, ENR ≈ 15 dB, for low-band LNAs). Switched ON/OFF by the SA's 28 V output."""
     IDN = "Keysight Technologies,346CK01-SNS-SIM,MY00000003,1.0"
     kind = "ns"
     F_MIN, F_MAX = 1e9, 50e9
@@ -232,14 +232,14 @@ class NoiseSource(SCPIInstrument):
     def enr_true(self, f):
         if not (self.F_MIN * 0.5 <= f <= self.F_MAX * 1.1):
             return 0.0
-        return self.enr_table_value(f) + 0.05 * np.sin(f / 4e9)  # 교정 불확도 ±0.05 dB
+        return self.enr_table_value(f) + 0.05 * np.sin(f / 4e9)  # calibration uncertainty ±0.05 dB
 
 
-# ============================================================ 온도챔버 (비 SCPI)
+# ============================================================ thermal chamber (non-SCPI)
 class TempChamber(SCPIInstrument):
-    """ESPEC SU 급 온도챔버: −70…+180 °C, 가열 3.5 °C/min, 냉각 2.5 °C/min.
-    SCPI 가 아닌 자체 ASCII 프로토콜:
-      'TEMP?' → '현재,설정,상한,하한'   'TEMP, S<값>' 설정   'MODE, CONSTANT|STANDBY|OFF'   'MODE?'   'MON?' → '온도,습도,모드,알람수'
+    """ESPEC SU-class thermal chamber: −70…+180 °C, heating 3.5 °C/min, cooling 2.5 °C/min.
+    Own ASCII protocol, not SCPI:
+      'TEMP?' → 'current,setpoint,upper,lower'   'TEMP, S<value>' set   'MODE, CONSTANT|STANDBY|OFF'   'MODE?'   'MON?' → 'temp,humidity,mode,alarms'
     """
     IDN = "ESPEC,SU-662-SIM,00000004,1.10"
     kind = "chamber"
@@ -261,7 +261,7 @@ class TempChamber(SCPIInstrument):
         rate = (3.5 if err > 0 else 2.5) / 60.0
         step = np.clip(err, -rate * dt, rate * dt)
         b.chamber_temp += step
-        if abs(err) < 2:  # 목표 근처 1차 수렴 + ±0.1 °C 제어 리플
+        if abs(err) < 2:  # first-order convergence near the target + ±0.1 °C control ripple
             b.chamber_temp += (target - b.chamber_temp) * (1 - np.exp(-dt / 20))
 
     def handle(self, msg: str):
@@ -290,11 +290,11 @@ class TempChamber(SCPIInstrument):
         return "NA:COMMAND"
 
 
-# ============================================================ 임피던스 튜너
+# ============================================================ impedance tuners
 class ImpedanceTuner(SCPIInstrument):
-    """Focus 자동 튜너 2세트 (TUNer1=소스, TUNer2=로드). 스위치 T 로 선택:
+    """Two Focus automatic tuner sets (TUNer1 = source, TUNer2 = load). Selected with switch T:
     T=1 HIGH: CCMT 6–50 GHz |Γ|max 0.85,  T=2 LOW: CCMT 0.4–8 GHz |Γ|max 0.9.
-    위치 정밀도 ±0.01, 이동 시간 0.5–2 s. LOSS? 는 특성 데이터 기반 삽입손실(오차 ±0.05 dB)."""
+    position accuracy ±0.01, move time 0.5–2 s. LOSS? returns insertion loss from characterization data (±0.05 dB error)."""
     IDN = "Focus Microwaves,CCMT-5050-SIM,00000005,3.2"
     kind = "tuner"
     F_MIN, F_MAX, GMAX = 6e9, 50e9, 0.85
@@ -349,14 +349,14 @@ class ImpedanceTuner(SCPIInstrument):
         return fmt(float(self.bench.tuner_loss_db(n, f)[0]) + 0.05 * np.sin(f / 5e9 + n))
 
 
-# ============================================================ 스위치 매트릭스
+# ============================================================ switch matrix
 class SwitchMatrix(SCPIInstrument):
-    """Keysight L4491A + 87106/87104 급 DC–40 GHz 스위치 매트릭스.
-      A(소스): 1=SG 2=잡음원 HIGH 3=VNA P1 4=잡음원 LOW      B(수신): 1=SA 2=전력계 3=VNA P2
-      C(DUT 출력 포트 → 출력 경로): k → DUT 포트 k+1 (1–8)    D: 1=DUT 소켓 2=THRU
-      E(출력 패드): 1=직결 2=20 dB/10 W 3=40 dB/50 W          F/G(VNA P3/P4 → DUT 포트 k+1, 0=미연결)
-      T(튜너 세트): 1=HIGH 6–50 GHz 2=LOW 0.4–8 GHz     H(SG 구동 증폭기): 1=직결 2=부스터(30 dB, Psat +37 dBm)
-    ROUTe:PATH <grp>,<n>   ROUTe:PATH? <grp>   ROUTe:PATH:LOSS? C,<n>,<f>   ROUTe:PATH:LOSS? A,2|4,<f> (특성 데이터)"""
+    """Keysight L4491A + 87106/87104-class DC–40 GHz switch matrix.
+      A (source): 1=SG 2=noise source HIGH 3=VNA P1 4=noise source LOW      B (receiver): 1=SA 2=power meter 3=VNA P2
+      C (DUT output port → output path): k → DUT port k+1 (1–8)    D: 1=DUT socket 2=THRU
+      E (output pad): 1=direct 2=20 dB/10 W 3=40 dB/50 W          F/G (VNA P3/P4 → DUT port k+1, 0=not connected)
+      T (tuner set): 1=HIGH 6–50 GHz 2=LOW 0.4–8 GHz     H (SG driver amplifier): 1=direct 2=booster (30 dB, Psat +37 dBm)
+    ROUTe:PATH <grp>,<n>   ROUTe:PATH? <grp>   ROUTe:PATH:LOSS? C,<n>,<f>   ROUTe:PATH:LOSS? A,2|4,<f> (characterization data)"""
     IDN = "Keysight Technologies,L4491A-SIM,MY00000006,1.05"
     kind = "switch"
     NPOS = {"A": (1, 4), "B": (1, 3), "C": (1, 8), "D": (1, 2), "E": (1, 3), "F": (0, 8), "G": (0, 8), "T": (1, 2), "H": (1, 2)}
@@ -379,7 +379,7 @@ class SwitchMatrix(SCPIInstrument):
         if g == "D" and self.bench.route["D"] != n:
             psu = self.bench.instruments.get("PSU")
             if psu and any(psu.ch[c]["on"] for c in psu.ch) and n == 2:
-                pass  # THRU 로 우회해도 DUT 바이어스는 유지됨(소켓은 RF 만 분리)
+                pass  # bypassing via THRU keeps the DUT bias on (the socket disconnects RF only)
         self.bench.route[g] = n
         self.bench.clock.advance(0.015)
         self.bench.update_bias()
@@ -391,22 +391,22 @@ class SwitchMatrix(SCPIInstrument):
         f = parse_number(a[2], 10e6, 40e9)
         if g == "C":
             return fmt(self.bench.path_c_loss_characterized(f, n))
-        if g == "A" and n in (2, 4):  # 잡음원 경로 (NF 손실 보상용)
+        if g == "A" and n in (2, 4):  # noise-source path (for NF loss compensation)
             key = "NS" if n == 2 else "NS2"
             return fmt(float(self.bench._path_loss_db(key, f)[0]) + self.bench.tuner_loss_db(1, f)[0] + 0.02)
         raise SCPIError(-221, "characterized loss available for C paths and A2/A4 (noise sources) only; calibrate other paths")
 
 
-# ============================================================ DUT 제어기
+# ============================================================ DUT controller
 class DUTController(SCPIInstrument):
-    """DUT 보드 제어기(디지털 I/O 8비트 + DAC 2채널 + 소켓 핸들러 + 보드 온도 센서).
-      CTRL:WORD <n>            디지털 제어 워드 (위상/감쇠 상태, 스위치 경로 번호). CTRL:WORD?
-      CTRL:DAC1 <V>  (0–15 V)  아날로그 제어 1 (아날로그 위상변위기)
-      CTRL:DAC2 <V>  (−5–0 V)  아날로그 제어 2 (VVA)
-      CTRL:STEP <from>,<to>    워드 전환 이벤트 생성(SA zero-span 외부 트리거와 동기)
-      FIXTure:MOUNt "<P/N>","<serial>"   소켓 부품 교체(모든 PSU 출력 OFF 상태에서만)
-      FIXTure:ID?              장착 부품 "P/N,serial"
-      TEMPerature:BOARd?       보드 열전대 (±0.3 °C)"""
+    """DUT board controller (8-bit digital I/O + 2 DAC channels + socket handler + board temperature sensor).
+      CTRL:WORD <n>            digital control word (phase/attenuation state, switch path number). CTRL:WORD?
+      CTRL:DAC1 <V>  (0–15 V)  analog control 1 (analog phase shifter)
+      CTRL:DAC2 <V>  (−5–0 V)  analog control 2 (VVA)
+      CTRL:STEP <from>,<to>    create a word-change event (synchronized with the SA zero-span external trigger)
+      FIXTure:MOUNt "<P/N>","<serial>"   swap the socket part (only with every PSU output OFF)
+      FIXTure:ID?              mounted part "P/N,serial"
+      TEMPerature:BOARd?       board thermocouple (±0.3 °C)"""
     IDN = "SimLab,DUT-CTRL-2,00000007,2.0"
     kind = "dutctrl"
 

@@ -74,10 +74,10 @@ rfagent/
               plans (plan sheet + run), analysis (compare / recommend / lot)
   agent/      tools (16 tools, confirm-first rules), llm (Gemini / rule-based mock), core, evaluate (27 commands)
   catalog.py  report.py  validate.py  cli.py  ui/app.py (Streamlit)
-tests/        pytest (26), run_all_routines.py (all 35 parts), gen_examples.py
+tests/        pytest (27), run_all_routines.py (all 35 parts), gen_examples.py
 examples/     integrated reports (PA-C, SW-B, ATT-B, DIV-D), lot test (PA-A × 50, illustrative limits), compare/recommend JSON
 validation/   measured vs model truth (28 checks)
-eval_results/ agent evaluation (mock and Gemini)
+eval_results/ agent evaluation with the mock LLM (English and Korean command sets)
 ```
 
 ## Quick start (Windows / macOS / Linux, Python 3.10+)
@@ -85,7 +85,7 @@ eval_results/ agent evaluation (mock and Gemini)
 python -m venv .venv
 .venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-pytest -q                          # 26 tests
+pytest -q                          # 27 tests
 
 python -m rfagent.cli parts                                  # list the 35 parts
 python -m rfagent.cli plan PA-C --options loadpull        # plan sheet -> confirm (y) -> run -> report
@@ -111,7 +111,7 @@ See the [User Guide (PDF)](docs/RF_Test_Agent_User_Guide.pdf) for a step-by-step
 - Part models are behavioral models fitted to datasheet numbers. Values not found in a datasheet are listed under `assumed` in each profile and shown as assumed in reports. Examples: some gate voltages, pinch-off, switching times, rejection frequencies.
 - The models are static. Memory effects such as long-term thermal and bias-network effects are not modeled. Path loss above 44 GHz for harmonics is extrapolated.
 - The mock LLM is rule-based: it understands literal English and Korean requests. Natural-language performance is measured with Gemini.
-- All displayed text (GUI, CLI, tool messages, reports, part profiles) is English. Code comments in the simulator package (`rfagent/sim/`) are still partly Korean. The agent answers in the language of the question (English or Korean).
+- All displayed text (GUI, CLI, tool messages, reports, part profiles) and code comments are English. Korean appears only in the patterns that let the mock LLM understand Korean requests and in the Korean evaluation command set. The agent answers in the language of the question (English or Korean).
 
 ## Disclaimer
 The 35 parts are anonymized virtual parts (PA-A … DIV-E). Their parameters are based on values from publicly available datasheets; no datasheet content is redistributed, and the parts are not identified with any manufacturer or product. Instrument names are trademarks of their respective owners and are used only to describe instrument classes. This project is not affiliated with or endorsed by any company. All measurements are simulated on a behavioral model and do not represent the actual performance of any product. Example pass/fail limits and yields (e.g. the PA-A lot in `examples/`) are illustrative only.

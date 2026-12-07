@@ -1,16 +1,16 @@
-"""가상 측정 벤치 v2: 장비 ↔ 스위치 매트릭스 ↔ 튜너 ↔ DUT 소켓 ↔ 챔버.
+"""Virtual measurement bench v2: instruments ↔ switch matrix ↔ tuners ↔ DUT socket ↔ chamber.
 
-토폴로지 (스위치 매트릭스 SW 가 모든 연결을 결정):
-  소스 [A: 1=SG, 2=잡음원 HIGH(1–50 GHz), 3=VNA P1, 4=잡음원 LOW(10 MHz–18 GHz)]
-    → 입력 경로 → 소스 튜너 [T: 1=HIGH 6–50 GHz, 2=LOW 0.4–8 GHz] → DUT 포트1 [D: 1=DUT 소켓, 2=THRU]
-  DUT 출력 포트 선택 [C: k → DUT 포트 k+1] → 로드 튜너 → 패드 [E: 1=직결, 2=20 dB/10 W, 3=40 dB/50 W]
-    → 출력 경로 → 수신 [B: 1=SA, 2=전력계, 3=VNA P2]
-  SG 입력 경로 구동 증폭기 [H: 1=직결, 2=부스터 0.4–40 GHz, 30 dB, Psat +37 dBm] (고출력 PA 포화 구동용)
-  VNA P3·P4 → DUT 포트 [F, G: 0=미연결, k → DUT 포트 k+1] (다포트 DUT: 스위치·디바이더 격리 측정)
-  미선택 DUT 포트는 매트릭스 내부 50 Ω 로 종단된다.
-바이어스: 부품 프로파일의 핀→PSU 채널 배선(CH1 0–8 V/5 A, CH2 0–30 V/3 A, CH3 0–60 V/3 A, CH4 ±15 V/0.5 A).
-제어: DUT 제어기(디지털 워드, DAC1 0–15 V, DAC2 −5–0 V). 보드 전체가 온도챔버 안에 있다.
-경로 손실은 '참값'으로만 존재하며, 측정자는 전력계/VNA 보정으로 알아내야 한다.
+Topology (the switch matrix SW sets every connection):
+  source [A: 1=SG, 2=noise source HIGH (1–50 GHz), 3=VNA P1, 4=noise source LOW (10 MHz–18 GHz)]
+    → input path → source tuner [T: 1=HIGH 6–50 GHz, 2=LOW 0.4–8 GHz] → DUT port 1 [D: 1=DUT socket, 2=THRU]
+  DUT output port select [C: k → DUT port k+1] → load tuner → pad [E: 1=direct, 2=20 dB/10 W, 3=40 dB/50 W]
+    → output path → receiver [B: 1=SA, 2=power meter, 3=VNA P2]
+  SG input-path driver amplifier [H: 1=direct, 2=booster 0.4–40 GHz, 30 dB, Psat +37 dBm] (to saturate high-power PAs)
+  VNA P3/P4 → DUT ports [F, G: 0=not connected, k → DUT port k+1] (multiport DUTs: switch and divider isolation)
+  Unselected DUT ports are terminated in 50 Ω inside the matrix.
+Bias: pin → PSU channel wiring from the part profile (CH1 0–8 V/5 A, CH2 0–30 V/3 A, CH3 0–60 V/3 A, CH4 ±15 V/0.5 A).
+Control: DUT controller (digital word, DAC1 0–15 V, DAC2 −5–0 V). The whole board sits inside the thermal chamber.
+Path losses exist only as true values; the operator has to find them by power-meter/VNA calibration.
 """
 from __future__ import annotations
 
@@ -23,13 +23,13 @@ from .dut.base import _gt
 
 SOURCE_POS = {1: "SG", 2: "NS", 3: "VNA", 4: "NS2"}
 RECV_POS = {1: "SA", 2: "PM", 3: "VNA"}
-PADS = {1: (0.0, None), 2: (20.0, 40.0), 3: (40.0, 47.0)}  # (감쇠 dB, 정격 dBm)
+PADS = {1: (0.0, None), 2: (20.0, 40.0), 3: (40.0, 47.0)}  # (attenuation dB, rating dBm)
 TUNER_BANDS = {1: (6e9, 50e9), 2: (0.4e9, 8e9)}
-BOOSTER = dict(f_lo=0.4e9, f_hi=40e9, gain_db=30.0, psat_dbm=37.0)  # 입력 경로 구동 증폭기 (H=2)
+BOOSTER = dict(f_lo=0.4e9, f_hi=40e9, gain_db=30.0, psat_dbm=37.0)  # input-path driver amplifier (H=2)
 
 
 class EmptySocket(Thru):
-    """DUT 미장착 소켓: 개방."""
+    """Empty DUT socket: open."""
     def sparams2(self, f):
         f = np.atleast_1d(f).astype(float)
         s = np.zeros((f.size, 2, 2), complex)
@@ -58,16 +58,16 @@ class Bench:
         self.tau_board = 90.0
         self.clock.on_advance(self._thermal_step)
         self.chamber = None
-        self.zs_event = None  # zero-span 트리거 이벤트 (from_word, to_word)
+        self.zs_event = None  # zero-span trigger event (from_word, to_word)
         from .instruments import build_instruments
         self.instruments = build_instruments(self)
         self.log: list[str] = []
         if part:
             self.mount(part, serial)
 
-    # ------------------------------------------------------------ DUT 소켓
+    # ------------------------------------------------------------ DUT socket
     def mount(self, pn: str, serial: str = "SN0001"):
-        """소켓에 부품 장착(작업자/핸들러). 바이어스는 꺼진 상태로 시작."""
+        """Mount a part in the socket (operator/handler). Bias starts off."""
         psu = self.instruments.get("PSU")
         if psu and any(psu.ch[c]["on"] and psu.ch[c]["v"] != 0 for c in psu.ch):
             raise RuntimeError("hot-swap refused: turn all PSU outputs OFF before changing DUT")
@@ -102,7 +102,7 @@ class Bench:
         return self.instruments["NS2" if self.route["A"] == 4 else "NS"]
 
     def update_bias(self):
-        """PSU 출력·DUT 제어기 상태를 DUT 에 반영."""
+        """Apply the PSU outputs and DUT-controller state to the DUT."""
         if getattr(self, "_bias_busy", False):
             return
         self._bias_busy = True
@@ -114,7 +114,7 @@ class Bench:
         finally:
             self._bias_busy = False
 
-    # ------------------------------------------------------------ 경로 '참값'
+    # ------------------------------------------------------------ path true values
     def _path_loss_db(self, which: str, f):
         f = np.atleast_1d(f).astype(float)
         g = np.sqrt(f / 1e9)
@@ -166,9 +166,9 @@ class Bench:
         s[:, sys_side, sys_side] = -np.conj(g)
         return s
 
-    # ------------------------------------------------------------ VNA (4-포트)
+    # ------------------------------------------------------------ VNA (4-port)
     def vna_ports(self):
-        """VNA 포트(1..4) → DUT 포트 번호 (None=미연결)."""
+        """VNA port (1..4) → DUT port number (None = not connected)."""
         d = self.dut()
         n = d.n_ports
         m = {1: 1, 2: self.out_port if self.receiver == "VNA" else None}
@@ -183,7 +183,7 @@ class Bench:
         return m
 
     def vna_err_boxes(self, f):
-        """VNA 포트별 오차 박스 (F,4,2,2): [0]=VNA측, [1]=DUT측."""
+        """Error box per VNA port (F,4,2,2): [0]=VNA side, [1]=DUT side."""
         f = np.atleast_1d(f).astype(float)
         e1 = rf.cascade(self.path_s("in", f), self.tuner_s(1, f)) if self.source == "VNA" else rf.line(f, self._path_loss_db("VNA1", f), 4.5e-9, 0.05)
         if self.receiver == "VNA":
@@ -196,7 +196,7 @@ class Bench:
         return np.stack([e1, e2, e3, e4], axis=1)
 
     def vna_raw(self, f, port_power_dbm: float):
-        """VNA 원시 4×4 S (경로·튜너 포함, 미보정)."""
+        """Raw VNA 4×4 S (paths and tuners included, uncalibrated)."""
         f = np.atleast_1d(f).astype(float)
         self.update_bias()
         pm = self.vna_ports()
@@ -228,7 +228,7 @@ class Bench:
             d.check_input(port_power_dbm - 1.0)
         return s
 
-    # ------------------------------------------------------------ 전력 경로 (SG → DUT → SA/PM)
+    # ------------------------------------------------------------ power path (SG → DUT → SA/PM)
     def _booster_on(self):
         return self.route["H"] == 2 and self.source == "SG"
 
@@ -238,13 +238,13 @@ class Bench:
         return np.where(inband, BOOSTER["gain_db"] + 0.8 * np.sin(f / 4.1e9), -20.0)
 
     def booster_limit_w(self, v_w_sqrt):
-        """부스터 출력 포화 (Rapp p=2) — 복소 포락선 √W."""
+        """Booster output saturation (Rapp p=2), complex envelope √W."""
         ps = 1e-3 * 10 ** (BOOSTER["psat_dbm"] / 10)
         r = np.abs(v_w_sqrt) / np.sqrt(ps)
         return v_w_sqrt / (1 + r ** 6) ** (1 / 6)
 
     def dut_input_dbm(self, p_sg, f):
-        """SG 설정 → DUT 입력면 전력(dBm), 부스터 포화 포함."""
+        """SG setting → power at the DUT input plane (dBm), booster saturation included."""
         gin, _ = self._gains_db(np.array([f]))
         if not self._booster_on():
             return p_sg + gin[0]
@@ -329,7 +329,7 @@ class Bench:
         return vo * 10 ** (gout[0] / 20), idd
 
     def supply_current(self, ch: int):
-        """PSU 채널 부하 전류(A): 해당 채널에 배선된 DUT 핀 전류 합."""
+        """PSU channel load current (A): sum of the DUT pin currents wired to that channel."""
         d = self.socket
         if d.part is None:
             return 0.0
@@ -339,7 +339,7 @@ class Bench:
             idd_sig = self.receiver_tones(self.instruments["SG"])[1]
         return sum(d.supply_current(pin, idd_sig) for pin, s in d.part.supplies.items() if s["ch"] == ch)
 
-    # ------------------------------------------------------------ 잡음
+    # ------------------------------------------------------------ noise
     def receiver_noise_temp(self, f, ns_hot: bool | None = None, enr_db: float = 0.0):
         self.update_bias()
         f = float(f)
@@ -352,9 +352,9 @@ class Bench:
         t = g * (t + te)
         return rf.lossy_noise_temp(t, 10 ** (gout_db[0] / 10))
 
-    # ------------------------------------------------------------ 스위칭 과도 (SA zero-span)
+    # ------------------------------------------------------------ switching transient (SA zero-span)
     def zero_span_trace(self, t, f, sg):
-        """SA zero-span 입력 전력(dBm) 시간 파형. 트리거 = DUT 제어기 STEP 이벤트."""
+        """SA zero-span input power (dBm) vs time. Trigger = DUT-controller STEP event."""
         d = self.dut()
         if self.source != "SG" or not sg.output_on or self.receiver != "SA" or self.zs_event is None or not hasattr(d, "transient"):
             return None
@@ -367,7 +367,7 @@ class Bench:
 
 
 def embed(S, E):
-    """포트별 오차 박스 E(F,N,2,2) 로 DUT S(F,N,N) 를 임베딩: Sm = E00 + E01·S·(I − E11·S)⁻¹·E10."""
+    """Embed DUT S(F,N,N) with per-port error boxes E(F,N,2,2): Sm = E00 + E01·S·(I − E11·S)⁻¹·E10."""
     n = S.shape[1]
     I = np.eye(n)
     E00 = np.einsum("fi,ij->fij", E[:, :, 0, 0], I)
@@ -378,7 +378,7 @@ def embed(S, E):
 
 
 def deembed(Sm, E):
-    """embed 의 역: A = E01⁻¹(Sm − E00)E10⁻¹, S = (I + A·E11)⁻¹·A."""
+    """Inverse of embed: A = E01⁻¹(Sm − E00)E10⁻¹, S = (I + A·E11)⁻¹·A."""
     n = Sm.shape[1]
     I = np.eye(n)
     E00 = np.einsum("fi,ij->fij", E[:, :, 0, 0], I)
