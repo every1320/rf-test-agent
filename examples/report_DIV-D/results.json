@@ -1,0 +1,154 @@
+{
+ "plan": {
+  "plan_id": "P004",
+  "title": "Power divider full characterization",
+  "pn": "DIV-D",
+  "serial": "SN0001",
+  "part": {
+   "pn": "DIV-D",
+   "mfr": "Virtual",
+   "category": "divider",
+   "title": "10–40 GHz 8-way splitter (20 W)",
+   "band": "10–40 GHz",
+   "key_specs": "8-way Wilkinson · 2 dB IL · 20 dB isolation · 20 W",
+   "status": "Active"
+  },
+  "steps": [
+   {
+    "routine": "div_sparams",
+    "title": "Divider S-parameters (split loss, unbalance, isolation)",
+    "risk": 1,
+    "params": [
+     {
+      "name": "start",
+      "value": 8000000000.0,
+      "unit": "Hz",
+      "display": "8 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "stop",
+      "value": 43500000000.0,
+      "unit": "Hz",
+      "display": "43.5 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "points",
+      "value": 201,
+      "unit": "pts",
+      "display": "201 pts",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     }
+    ],
+    "args": {
+     "start": 8000000000.0,
+     "stop": 43500000000.0,
+     "points": 201
+    },
+    "equipment": "tuner HIGH (6–50 GHz) · 4-port VNA (P3/P4 -> other outputs)"
+   }
+  ],
+  "gaps": [
+   "div_sparams.start",
+   "div_sparams.stop"
+  ],
+  "fully_specified": false,
+  "spec_conditions": {
+   "f": [
+    10.0,
+    40.0
+   ],
+   "temp": 25
+  },
+  "policy": "Key conditions the user did not set are marked 'proposed'. Runs after confirmation or edits."
+ },
+ "confirmation": {
+  "confirmed": true,
+  "note": "example generation (user confirmation assumed)",
+  "gaps_accepted_as_proposed": [
+   "div_sparams.start",
+   "div_sparams.stop"
+  ]
+ },
+ "results": [
+  {
+   "routine": "div_sparams",
+   "part": "DIV-D #SN0001",
+   "title": "Divider S-parameters (split loss, unbalance, isolation)",
+   "conditions": {
+    "start": 8000000000.0,
+    "stop": 43500000000.0,
+    "points": 201,
+    "ways": 8,
+    "vna_groups": 3,
+    "temp": 25.26
+   },
+   "metrics": {
+    "split_dB": 9.0309,
+    "IL_above_split_worst_dB": 2.9166,
+    "amp_unbal_max_dB": 0.4389,
+    "phase_unbal_max_deg": 3.8794,
+    "isolation_worst_dB": 19.9241,
+    "VSWR_max": 1.4329
+   },
+   "datasheet_check": [
+    {
+     "key": "il_db",
+     "spec": "typ 2 dB",
+     "measured": 2.2736,
+     "unit": "dB",
+     "verdict": "REF",
+     "detail": "+0.27 vs typ 2 (median)",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only",
+     "note": ""
+    },
+    {
+     "key": "amp_unbal_db",
+     "spec": "typ 0.4 dB",
+     "measured": 0.3148,
+     "unit": "dB",
+     "verdict": "REF",
+     "detail": "-0.09 vs typ 0.4 (median)",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only",
+     "note": ""
+    },
+    {
+     "key": "phase_unbal_deg",
+     "spec": "typ 5 °",
+     "measured": 2.7782,
+     "unit": "°",
+     "verdict": "REF",
+     "detail": "-2.22 vs typ 5 (median)",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only",
+     "note": ""
+    },
+    {
+     "key": "iso_db",
+     "spec": "typ 20 dB",
+     "measured": 20.7779,
+     "unit": "dB",
+     "verdict": "REF",
+     "detail": "+0.78 vs typ 20 (median)",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only",
+     "note": ""
+    }
+   ],
+   "warnings": [
+    "Part of the measurement range 8.000–43.500 GHz is outside the DIV-D operating band 10–40 GHz (measured as out-of-band behaviour; excluded from spec judgment)",
+    "VNA 4-port calibration: 8.000–43.500 GHz, 201 pts (ECal, reference plane = DUT ports)",
+    "Part of the measurement range 8.000–43.500 GHz is outside the DIV-D operating band 10–40 GHz (measured as out-of-band behaviour; excluded from spec judgment)",
+    "VNA 4-port calibration: 8.000–43.500 GHz, 201 pts (ECal, reference plane = DUT ports)",
+    "Part of the measurement range 8.000–43.500 GHz is outside the DIV-D operating band 10–40 GHz (measured as out-of-band behaviour; excluded from spec judgment)",
+    "VNA 4-port calibration: 8.000–43.500 GHz, 201 pts (ECal, reference plane = DUT ports)"
+   ],
+   "virtual_time_s": 172.7
+  }
+ ]
+}

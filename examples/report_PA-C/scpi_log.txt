@@ -1,0 +1,3170 @@
+[     0.00s] SG       > OUTP OFF
+[     0.00s] PSU      > OUTP OFF,(@1)
+[     0.00s] PSU      > OUTP OFF,(@2)
+[     0.01s] PSU      > OUTP OFF,(@3)
+[     0.01s] PSU      > OUTP OFF,(@4)
+[     0.01s] DUTCTRL  > FIXT:MOUN "PA-C","SN0001"
+[    20.01s] DUTCTRL  > SYST:ERR?
+[    20.01s] DUTCTRL  < 0,"No error"
+[    20.01s] SG       > OUTP OFF
+[    20.02s] PSU      > VOLT:PROT 8.30,(@4)
+[    20.02s] PSU      > CURR 0.0100,(@4)
+[    20.02s] PSU      > VOLT -4.1400,(@4)
+[    20.02s] PSU      > OUTP ON,(@4)
+[    20.07s] CLOCK    ! wait 0.1 s
+[    20.07s] PSU      > MEAS:VOLT? (@4)
+[    20.08s] PSU      < -4.139868
+[    20.08s] PSU      > VOLT:PROT 32.30,(@3)
+[    20.08s] PSU      > CURR 2.5000,(@3)
+[    20.08s] PSU      > VOLT 28.0000,(@3)
+[    20.08s] PSU      > OUTP ON,(@3)
+[    20.13s] CLOCK    ! wait 0.1 s
+[    20.13s] PSU      > VOLT:PROT 8.30,(@4)
+[    20.14s] PSU      > CURR 0.0100,(@4)
+[    20.14s] PSU      > VOLT -2.6000,(@4)
+[    20.14s] PSU      > OUTP ON,(@4)
+[    20.19s] CLOCK    ! wait 0.1 s
+[    20.39s] CLOCK    ! wait 0.2 s
+[    20.39s] PSU      > SYST:ERR?
+[    20.39s] PSU      < 0,"No error"
+[    20.39s] PSU      > OUTP:MODE? (@3)
+[    20.40s] PSU      < CV
+[    20.40s] PSU      > MEAS:VOLT? (@4)
+[    20.40s] PSU      < -2.600116
+[    20.40s] PSU      > MEAS:CURR? (@4)
+[    20.40s] PSU      < 5.070277E-04
+[    20.40s] PSU      > MEAS:VOLT? (@3)
+[    20.40s] PSU      < 28.000001
+[    20.40s] PSU      > MEAS:CURR? (@3)
+[    20.40s] PSU      < 0.679988
+[    20.40s] SG       > OUTP OFF
+[    20.41s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[    20.41s] DUTCTRL  > TEMP:BOAR?
+[    20.41s] DUTCTRL  < 24.95
+[    20.41s] SG       > OUTP OFF
+[    20.41s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[    20.41s] PSU      > MEAS:VOLT? (@3)
+[    20.42s] PSU      < 27.999867
+[    20.42s] PSU      > MEAS:CURR? (@3)
+[    20.42s] PSU      < 0.679995
+[    20.42s] SG       > OUTP OFF
+[    20.42s] PSU      > OUTP OFF,(@3)
+[    20.44s] CLOCK    ! wait 0.0 s
+[    20.44s] PSU      > OUTP OFF,(@4)
+[    20.46s] CLOCK    ! wait 0.0 s
+[    20.46s] PSU      > VOLT:PROT 8.30,(@4)
+[    20.47s] PSU      > CURR 0.0100,(@4)
+[    20.47s] PSU      > VOLT -4.1400,(@4)
+[    20.47s] PSU      > OUTP ON,(@4)
+[    20.52s] CLOCK    ! wait 0.1 s
+[    20.52s] PSU      > MEAS:VOLT? (@4)
+[    20.52s] PSU      < -4.139949
+[    20.52s] PSU      > VOLT:PROT 32.30,(@3)
+[    20.53s] PSU      > CURR 2.5000,(@3)
+[    20.53s] PSU      > VOLT 28.0000,(@3)
+[    20.53s] PSU      > OUTP ON,(@3)
+[    20.58s] CLOCK    ! wait 0.1 s
+[    20.58s] PSU      > VOLT:PROT 8.30,(@4)
+[    20.58s] PSU      > CURR 0.0100,(@4)
+[    20.59s] PSU      > VOLT -4.4400,(@4)
+[    20.59s] PSU      > OUTP ON,(@4)
+[    20.64s] CLOCK    ! wait 0.1 s
+[    20.84s] CLOCK    ! wait 0.2 s
+[    20.84s] PSU      > SYST:ERR?
+[    20.84s] PSU      < 0,"No error"
+[    20.84s] PSU      > OUTP:MODE? (@3)
+[    20.84s] PSU      < CV
+[    20.84s] PSU      > VOLT -2.7400,(@4)
+[    20.90s] CLOCK    ! wait 0.1 s
+[    20.90s] PSU      > MEAS:VOLT? (@3)
+[    20.90s] PSU      < 27.999992
+[    20.90s] PSU      > MEAS:CURR? (@3)
+[    20.90s] PSU      < 0.522815
+[    20.90s] PSU      > VOLT -1.8900,(@4)
+[    20.95s] CLOCK    ! wait 0.1 s
+[    20.95s] PSU      > MEAS:VOLT? (@3)
+[    20.95s] PSU      < 27.999883
+[    20.95s] PSU      > MEAS:CURR? (@3)
+[    20.96s] PSU      < 1.794752
+[    20.96s] PSU      > VOLT -2.3150,(@4)
+[    21.01s] CLOCK    ! wait 0.1 s
+[    21.01s] PSU      > MEAS:VOLT? (@3)
+[    21.01s] PSU      < 27.999991
+[    21.01s] PSU      > MEAS:CURR? (@3)
+[    21.01s] PSU      < 1.063736
+[    21.01s] PSU      > VOLT -2.5275,(@4)
+[    21.06s] CLOCK    ! wait 0.1 s
+[    21.06s] PSU      > MEAS:VOLT? (@3)
+[    21.07s] PSU      < 27.999916
+[    21.07s] PSU      > MEAS:CURR? (@3)
+[    21.07s] PSU      < 0.769473
+[    21.07s] PSU      > VOLT -2.6338,(@4)
+[    21.12s] CLOCK    ! wait 0.1 s
+[    21.12s] PSU      > MEAS:VOLT? (@3)
+[    21.12s] PSU      < 27.999985
+[    21.12s] PSU      > MEAS:CURR? (@3)
+[    21.12s] PSU      < 0.640166
+[    21.12s] PSU      > VOLT -2.5806,(@4)
+[    21.18s] CLOCK    ! wait 0.1 s
+[    21.18s] PSU      > MEAS:VOLT? (@3)
+[    21.18s] PSU      < 28.000060
+[    21.18s] PSU      > MEAS:CURR? (@3)
+[    21.18s] PSU      < 0.703412
+[    21.18s] PSU      > VOLT -2.6072,(@4)
+[    21.23s] CLOCK    ! wait 0.1 s
+[    21.23s] PSU      > MEAS:VOLT? (@3)
+[    21.23s] PSU      < 27.999968
+[    21.23s] PSU      > MEAS:CURR? (@3)
+[    21.24s] PSU      < 0.671426
+[    21.24s] PSU      > VOLT -2.5939,(@4)
+[    21.29s] CLOCK    ! wait 0.1 s
+[    21.29s] PSU      > MEAS:VOLT? (@3)
+[    21.29s] PSU      < 28.000112
+[    21.29s] PSU      > MEAS:CURR? (@3)
+[    21.29s] PSU      < 0.687337
+[    21.29s] PSU      > VOLT -2.6005,(@4)
+[    21.34s] CLOCK    ! wait 0.1 s
+[    21.34s] PSU      > MEAS:VOLT? (@3)
+[    21.35s] PSU      < 28.000225
+[    21.35s] PSU      > MEAS:CURR? (@3)
+[    21.35s] PSU      < 0.679419
+[    21.35s] SG       > OUTP OFF
+[    21.35s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[    21.35s] DUTCTRL  > TEMP:BOAR?
+[    21.35s] DUTCTRL  < 25.14
+[    21.35s] SG       > OUTP OFF
+[    21.36s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[    21.36s] PSU      > MEAS:VOLT? (@3)
+[    21.36s] PSU      < 28.000072
+[    21.36s] PSU      > MEAS:CURR? (@3)
+[    21.36s] PSU      < 0.679403
+[    21.36s] SG       > OUTP OFF
+[    21.36s] AGENT    ! WARN Part of the measurement range 4.200–23.400 GHz is outside the PA-C operating band 6–18 GHz (measured as out-of-band behaviour; excluded from spec judgment)
+[    21.36s] SW       > SYST:ERR?
+[    21.37s] SW       < 0,"No error"
+[    21.37s] SW       > ROUT:PATH D,1
+[    21.38s] SW       > SYST:ERR?
+[    21.38s] SW       < 0,"No error"
+[    21.38s] AGENT    ! WARN VNA 2-port calibration: 4.200–23.400 GHz, 401 pts (ECal, reference plane = DUT ports)
+[    21.38s] SW       > ROUT:PATH A,3
+[    21.40s] SW       > ROUT:PATH B,3
+[    21.42s] SW       > SYST:ERR?
+[    21.42s] SW       < 0,"No error"
+[    21.42s] TUNER    > TUN1:INIT;:TUN2:INIT
+[    21.42s] TUNER    > *OPC?
+[    23.42s] TUNER    < 1
+[    23.42s] VNA      > SENS:CORR OFF
+[    23.43s] VNA      > SENS:FREQ:STAR 4200000000;:SENS:FREQ:STOP 23400000000;:SENS:SWE:POIN 401
+[    23.43s] VNA      > SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -30
+[    23.43s] VNA      > SYST:ERR?
+[    23.43s] VNA      < 0,"No error"
+[    23.43s] VNA      > SENS:CORR:COLL:ECAL:SOLT2 1,2
+[    53.43s] VNA      > SYST:ERR?
+[    53.44s] VNA      < 0,"No error"
+[    53.44s] SW       > SYST:ERR?
+[    53.44s] SW       < 0,"No error"
+[    53.44s] VNA      > SENS:FREQ:STAR 4200000000;:SENS:FREQ:STOP 23400000000;:SENS:SWE:POIN 401
+[    53.44s] VNA      > SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -30
+[    53.44s] VNA      > SYST:ERR?
+[    53.44s] VNA      < 0,"No error"
+[    53.44s] VNA      > INIT
+[    53.45s] VNA      > *OPC?
+[    53.87s] VNA      < 1
+[    53.87s] VNA      > SENS:FREQ:DATA?
+[    53.87s] VNA      < 4.200000E+09,4.248000E+09,4.296000E+09,4.344000E+09,4.392000E+09,4.440000E+09,4.488000E+09,4.536000E+09,4.584000E+09,4.632000E+09,4.680000E+09,4.728000E+09,4.776000E+09,4.824000E+09,4.872000E+09,4.920...(5212 chars)
+[    53.87s] VNA      > CALC:PAR:DEF S11
+[    53.87s] VNA      > CALC:DATA? SDATA
+[    53.87s] VNA      < 1.209205E-01,-3.618019E-01,1.142774E-01,-3.505290E-01,1.076292E-01,-3.391402E-01,1.036317E-01,-3.288520E-01,9.797405E-02,-3.187311E-01,9.291482E-02,-3.093664E-01,8.792332E-02,-2.987958E-01,8.163142E-0...(11034 chars)
+[    53.87s] VNA      > CALC:PAR:DEF S21
+[    53.88s] VNA      > CALC:DATA? SDATA
+[    53.88s] VNA      < 2.205375E+00,4.401209E+00,2.528932E+00,4.412363E+00,2.860048E+00,4.397813E+00,3.201148E+00,4.360179E+00,3.543468E+00,4.294482E+00,3.889074E+00,4.202689E+00,4.235369E+00,4.084356E+00,4.576053E+00,3.936...(10845 chars)
+[    53.88s] VNA      > CALC:PAR:DEF S12
+[    53.88s] VNA      > CALC:DATA? SDATA
+[    53.88s] VNA      < 3.664235E-03,-4.485639E-03,1.644367E-03,-4.148786E-03,2.031861E-03,-4.684948E-03,2.646826E-03,-4.930527E-03,2.967633E-03,-4.501860E-03,1.649976E-03,-5.570351E-03,3.522992E-03,-4.848664E-03,2.526356E-0...(10856 chars)
+[    53.88s] VNA      > CALC:PAR:DEF S22
+[    53.88s] VNA      > CALC:DATA? SDATA
+[    53.89s] VNA      < 1.359397E-01,-4.002165E-01,1.285416E-01,-3.900724E-01,1.239822E-01,-3.801007E-01,1.171149E-01,-3.723836E-01,1.126550E-01,-3.649758E-01,1.067144E-01,-3.559541E-01,1.028025E-01,-3.483475E-01,9.830245E-0...(11034 chars)
+[    53.89s] VNA      > SYST:ERR?
+[    53.89s] VNA      < 0,"No error"
+[    53.89s] SG       > OUTP OFF
+[    53.89s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[    53.89s] DUTCTRL  > TEMP:BOAR?
+[    53.89s] DUTCTRL  < 25.22
+[    53.89s] SG       > OUTP OFF
+[    53.90s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[    53.90s] PSU      > MEAS:VOLT? (@3)
+[    53.90s] PSU      < 28.000070
+[    53.90s] PSU      > MEAS:CURR? (@3)
+[    53.90s] PSU      < 0.679420
+[    53.90s] SG       > OUTP OFF
+[    53.90s] SW       > ROUT:PATH E,3
+[    53.92s] SW       > SYST:ERR?
+[    53.92s] SW       < 0,"No error"
+[    53.92s] AGENT    ! WARN Path-loss calibration run automatically (1 frequencies, pad 40 dB)
+[    53.92s] SG       > OUTP OFF
+[    53.93s] SW       > ROUT:PATH A,1
+[    53.94s] SW       > ROUT:PATH B,2
+[    53.96s] SW       > ROUT:PATH D,2
+[    53.98s] SW       > SYST:ERR?
+[    53.98s] SW       < 0,"No error"
+[    53.98s] TUNER    > TUN1:INIT;:TUN2:INIT
+[    53.98s] TUNER    > *OPC?
+[    55.98s] TUNER    < 1
+[    55.98s] PM       > CAL1:ZERO:AUTO ONCE
+[    63.98s] PM       > CAL2:ZERO:AUTO ONCE
+[    71.99s] PM       > SYST:ERR?
+[    71.99s] PM       < 0,"No error"
+[    71.99s] PM       > COUP:FACT?
+[    71.99s] PM       < 20.000000
+[    71.99s] SG       > POW 0.0
+[    71.99s] SW       > SYST:ERR?
+[    71.99s] SW       < 0,"No error"
+[    71.99s] SG       > FREQ 12000000000
+[    72.00s] SG       > POW 0.0
+[    72.00s] SG       > OUTP ON
+[    72.00s] PM       > SENS1:FREQ 12000000000;:SENS2:FREQ 12000000000
+[    72.00s] PM       > READ2?
+[    72.00s] PM       < -22.604006
+[    72.00s] PM       > READ1?
+[    72.01s] PM       < -45.755712
+[    72.01s] SW       > ROUT:PATH B,1
+[    72.02s] SW       > SYST:ERR?
+[    72.03s] SW       < 0,"No error"
+[    72.03s] SA       > INP:ATT 10
+[    72.03s] SA       > CONF:SAN
+[    72.03s] SA       > FREQ:CENT 12000000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[    72.03s] SA       > INIT
+[    72.03s] SA       > *OPC?
+[    72.09s] SA       < 1
+[    72.09s] SA       > CALC1:MARK1:MAX
+[    72.09s] SA       > CALC1:MARK1:Y?
+[    72.09s] SA       < -45.547824
+[    72.09s] SG       > OUTP OFF
+[    72.09s] PM       > SYST:ERR?
+[    72.09s] PM       < 0,"No error"
+[    72.09s] SA       > SYST:ERR?
+[    72.10s] SA       < 0,"No error"
+[    72.10s] SW       > ROUT:PATH B,3
+[    72.11s] SW       > ROUT:PATH D,1
+[    72.13s] SW       > ROUT:PATH A,3
+[    72.15s] SW       > SYST:ERR?
+[    72.15s] SW       < 0,"No error"
+[    72.15s] SW       > SYST:ERR?
+[    72.15s] SW       < 0,"No error"
+[    72.15s] SW       > SYST:ERR?
+[    72.15s] SW       < 0,"No error"
+[    72.15s] AGENT    ! WARN VNA 2-port calibration: 11.999–12.001 GHz, 3 pts (ECal, reference plane = DUT ports)
+[    72.15s] SW       > SYST:ERR?
+[    72.15s] SW       < 0,"No error"
+[    72.15s] TUNER    > TUN1:INIT;:TUN2:INIT
+[    72.16s] TUNER    > *OPC?
+[    74.16s] TUNER    < 1
+[    74.16s] VNA      > SENS:CORR OFF
+[    74.16s] VNA      > SENS:FREQ:STAR 11999000000;:SENS:FREQ:STOP 12001000000;:SENS:SWE:POIN 3
+[    74.16s] VNA      > SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW 1.50401
+[    74.16s] VNA      > SYST:ERR?
+[    74.17s] VNA      < 0,"No error"
+[    74.17s] VNA      > SENS:CORR:COLL:ECAL:SOLT2 1,2
+[   104.17s] VNA      > SYST:ERR?
+[   104.17s] VNA      < 0,"No error"
+[   104.17s] SW       > SYST:ERR?
+[   104.17s] SW       < 0,"No error"
+[   104.17s] VNA      > SENS:FREQ:STAR 11999000000;:SENS:FREQ:STOP 12001000000;:SENS:SWE:POIN 3
+[   104.17s] VNA      > SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW 1.50401
+[   104.18s] VNA      > SYST:ERR?
+[   104.18s] VNA      < 0,"No error"
+[   104.18s] VNA      > SOUR:POW 1.50401
+[   104.18s] VNA      > INIT
+[   104.18s] VNA      > *OPC?
+[   104.20s] VNA      < 1
+[   104.20s] VNA      > SENS:FREQ:DATA?
+[   104.20s] VNA      < 1.199900E+10,1.200000E+10,1.200100E+10
+[   104.20s] VNA      > CALC:PAR:DEF S21
+[   104.20s] VNA      > CALC:DATA? SDATA
+[   104.20s] VNA      < 1.192993E+00,8.731144E+00,1.171944E+00,8.892420E+00,1.111835E+00,8.629108E+00
+[   104.20s] VNA      > SYST:ERR?
+[   104.21s] VNA      < 0,"No error"
+[   104.21s] VNA      > SOUR:POW 2.50401
+[   104.21s] VNA      > INIT
+[   104.21s] VNA      > *OPC?
+[   104.22s] VNA      < 1
+[   104.22s] VNA      > SENS:FREQ:DATA?
+[   104.23s] VNA      < 1.199900E+10,1.200000E+10,1.200100E+10
+[   104.23s] VNA      > CALC:PAR:DEF S21
+[   104.23s] VNA      > CALC:DATA? SDATA
+[   104.23s] VNA      < 1.133500E+00,8.769693E+00,1.212811E+00,8.529897E+00,1.060644E+00,8.602866E+00
+[   104.23s] VNA      > SYST:ERR?
+[   104.23s] VNA      < 0,"No error"
+[   104.23s] VNA      > SOUR:POW 3.50401
+[   104.23s] VNA      > INIT
+[   104.24s] VNA      > *OPC?
+[   104.25s] VNA      < 1
+[   104.25s] VNA      > SENS:FREQ:DATA?
+[   104.25s] VNA      < 1.199900E+10,1.200000E+10,1.200100E+10
+[   104.25s] VNA      > CALC:PAR:DEF S21
+[   104.26s] VNA      > CALC:DATA? SDATA
+[   104.26s] VNA      < 1.110498E+00,8.609053E+00,1.029318E+00,8.594691E+00,1.162236E+00,8.451897E+00
+[   104.26s] VNA      > SYST:ERR?
+[   104.26s] VNA      < 0,"No error"
+[   104.26s] VNA      > SOUR:POW 4.50401
+[   104.26s] VNA      > INIT
+[   104.26s] VNA      > *OPC?
+[   104.28s] VNA      < 1
+[   104.28s] VNA      > SENS:FREQ:DATA?
+[   104.28s] VNA      < 1.199900E+10,1.200000E+10,1.200100E+10
+[   104.28s] VNA      > CALC:PAR:DEF S21
+[   104.28s] VNA      > CALC:DATA? SDATA
+[   104.28s] VNA      < 1.020314E+00,8.648892E+00,1.167446E+00,8.580188E+00,1.209126E+00,8.585887E+00
+[   104.28s] VNA      > SYST:ERR?
+[   104.29s] VNA      < 0,"No error"
+[   104.29s] VNA      > SOUR:POW 5.50401
+[   104.29s] VNA      > INIT
+[   104.29s] VNA      > *OPC?
+[   104.31s] VNA      < 1
+[   104.31s] VNA      > SENS:FREQ:DATA?
+[   104.31s] VNA      < 1.199900E+10,1.200000E+10,1.200100E+10
+[   104.31s] VNA      > CALC:PAR:DEF S21
+[   104.31s] VNA      > CALC:DATA? SDATA
+[   104.31s] VNA      < 1.099579E+00,8.584300E+00,1.173588E+00,8.596973E+00,1.050540E+00,8.522160E+00
+[   104.31s] VNA      > SYST:ERR?
+[   104.31s] VNA      < 0,"No error"
+[   104.31s] VNA      > SOUR:POW 6.50401
+[   104.32s] VNA      > INIT
+[   104.32s] VNA      > *OPC?
+[   104.33s] VNA      < 1
+[   104.33s] VNA      > SENS:FREQ:DATA?
+[   104.33s] VNA      < 1.199900E+10,1.200000E+10,1.200100E+10
+[   104.33s] VNA      > CALC:PAR:DEF S21
+[   104.34s] VNA      > CALC:DATA? SDATA
+[   104.34s] VNA      < 1.109088E+00,8.524691E+00,1.018231E+00,8.509188E+00,1.130915E+00,8.419650E+00
+[   104.34s] VNA      > SYST:ERR?
+[   104.34s] VNA      < 0,"No error"
+[   104.34s] VNA      > SOUR:POW 7.50401
+[   104.34s] VNA      > INIT
+[   104.34s] VNA      > *OPC?
+[   104.36s] VNA      < 1
+[   104.36s] VNA      > SENS:FREQ:DATA?
+[   104.36s] VNA      < 1.199900E+10,1.200000E+10,1.200100E+10
+[   104.36s] VNA      > CALC:PAR:DEF S21
+[   104.36s] VNA      > CALC:DATA? SDATA
+[   104.37s] VNA      < 1.127904E+00,8.488072E+00,1.045468E+00,8.423129E+00,1.050596E+00,8.454485E+00
+[   104.37s] VNA      > SYST:ERR?
+[   104.37s] VNA      < 0,"No error"
+[   104.37s] VNA      > SOUR:POW 8.50401
+[   104.37s] VNA      > INIT
+[   104.37s] VNA      > *OPC?
+[   104.39s] VNA      < 1
+[   104.39s] VNA      > SENS:FREQ:DATA?
+[   104.39s] VNA      < 1.199900E+10,1.200000E+10,1.200100E+10
+[   104.39s] VNA      > CALC:PAR:DEF S21
+[   104.39s] VNA      > CALC:DATA? SDATA
+[   104.39s] VNA      < 1.078830E+00,8.326273E+00,1.028067E+00,8.451291E+00,1.117978E+00,8.366041E+00
+[   104.39s] VNA      > SYST:ERR?
+[   104.39s] VNA      < 0,"No error"
+[   104.39s] VNA      > SOUR:POW 9.50401
+[   104.40s] VNA      > INIT
+[   104.40s] VNA      > *OPC?
+[   104.41s] VNA      < 1
+[   104.41s] VNA      > SENS:FREQ:DATA?
+[   104.42s] VNA      < 1.199900E+10,1.200000E+10,1.200100E+10
+[   104.42s] VNA      > CALC:PAR:DEF S21
+[   104.42s] VNA      > CALC:DATA? SDATA
+[   104.42s] VNA      < 1.075331E+00,8.363116E+00,1.024103E+00,8.200762E+00,9.680547E-01,8.253577E+00
+[   104.42s] VNA      > SYST:ERR?
+[   104.42s] VNA      < 0,"No error"
+[   104.42s] AGENT    ! WARN VNA source max reached -> points at 8.0 dBm and above skipped
+[   104.42s] SG       > OUTP OFF
+[   104.42s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[   104.43s] DUTCTRL  > TEMP:BOAR?
+[   104.43s] DUTCTRL  < 25.26
+[   104.43s] SG       > OUTP OFF
+[   104.43s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[   104.43s] PSU      > MEAS:VOLT? (@3)
+[   104.43s] PSU      < 28.000135
+[   104.43s] PSU      > MEAS:CURR? (@3)
+[   104.44s] PSU      < 0.679406
+[   104.44s] SG       > OUTP OFF
+[   104.44s] SW       > SYST:ERR?
+[   104.44s] SW       < 0,"No error"
+[   104.44s] SG       > FREQ 12000000000
+[   104.44s] SG       > POW:MAX?
+[   104.44s] SG       < 18.000000
+[   104.44s] SG       > FREQ 12000000000
+[   104.45s] SG       > POW:MAX?
+[   104.45s] SG       ! retry 1/2: VI_ERROR_TMO (-1073807339): Timeout expired before operation completed.
+[   104.45s] SG       < 18.000000
+[   104.45s] SW       > ROUT:PATH E,2
+[   104.47s] SW       > ROUT:PATH H,2
+[   104.48s] SW       > SYST:ERR?
+[   104.49s] SW       < 0,"No error"
+[   104.49s] AGENT    ! WARN Path-loss calibration run automatically (1 frequencies, pad 20 dB, booster)
+[   104.49s] SG       > OUTP OFF
+[   104.49s] SW       > ROUT:PATH A,1
+[   104.50s] SW       > ROUT:PATH B,2
+[   104.52s] SW       > ROUT:PATH D,2
+[   104.54s] SW       > SYST:ERR?
+[   104.54s] SW       < 0,"No error"
+[   104.54s] TUNER    > TUN1:INIT;:TUN2:INIT
+[   104.54s] TUNER    > *OPC?
+[   106.54s] TUNER    < 1
+[   106.54s] PM       > CAL1:ZERO:AUTO ONCE
+[   114.55s] PM       > CAL2:ZERO:AUTO ONCE
+[   122.55s] PM       > SYST:ERR?
+[   122.55s] PM       < 0,"No error"
+[   122.55s] PM       > COUP:FACT?
+[   122.55s] PM       < 20.000000
+[   122.55s] SG       > POW -25.0
+[   122.55s] SW       > SYST:ERR?
+[   122.56s] SW       < 0,"No error"
+[   122.56s] SG       > FREQ 12000000000
+[   122.56s] SG       > POW -25.0
+[   122.56s] SG       > OUTP ON
+[   122.56s] PM       > SENS1:FREQ 12000000000;:SENS2:FREQ 12000000000
+[   122.56s] PM       > READ2?
+[   122.57s] PM       < -17.429055
+[   122.57s] PM       > READ1?
+[   122.57s] PM       < -20.434520
+[   122.57s] SW       > ROUT:PATH B,1
+[   122.59s] SW       > SYST:ERR?
+[   122.59s] SW       < 0,"No error"
+[   122.59s] SA       > INP:ATT 10
+[   122.59s] SA       > CONF:SAN
+[   122.59s] SA       > FREQ:CENT 12000000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[   122.59s] SA       > INIT
+[   122.60s] SA       > *OPC?
+[   122.65s] SA       < 1
+[   122.65s] SA       > CALC1:MARK1:MAX
+[   122.65s] SA       > CALC1:MARK1:Y?
+[   122.65s] SA       < -20.256911
+[   122.65s] SG       > OUTP OFF
+[   122.65s] PM       > SYST:ERR?
+[   122.66s] PM       < 0,"No error"
+[   122.66s] SA       > SYST:ERR?
+[   122.66s] SA       < 0,"No error"
+[   122.66s] SW       > ROUT:PATH B,3
+[   122.67s] SW       > ROUT:PATH D,1
+[   122.69s] SW       > ROUT:PATH A,3
+[   122.71s] SW       > SYST:ERR?
+[   122.71s] SW       < 0,"No error"
+[   122.71s] SW       > SYST:ERR?
+[   122.71s] SW       < 0,"No error"
+[   122.71s] SW       > ROUT:PATH A,1
+[   122.73s] SW       > ROUT:PATH B,1
+[   122.73s] SW       ! retry 1/2: VI_ERROR_TMO (-1073807339): Timeout expired before operation completed.
+[   122.75s] SW       > SYST:ERR?
+[   122.75s] SW       < 0,"No error"
+[   122.75s] SA       > CONF:TOI;:FREQ:CENT 12000000000;:FREQ:SPAN 6e+07;:BAND 10000;:INP:ATT 20
+[   122.75s] SG       > RAD:TTON:SPAC 1e+07;:RAD:TTON ON
+[   122.75s] SG       > FREQ 12000000000
+[   122.76s] SG       > POW:MAX?
+[   122.76s] SG       < 18.000000
+[   122.76s] SG       > POW -33.57
+[   122.76s] SG       > OUTP ON
+[   122.76s] SG       > SYST:ERR?
+[   122.76s] SG       < 0,"No error"
+[   122.76s] SA       > READ:TOI?
+[   122.97s] SA       < -1.294879E+01,-1.292736E+01,-7.037863E+01,-7.039932E+01,1.576614E+01
+[   122.97s] SG       > FREQ 12000000000
+[   122.97s] SG       > POW:MAX?
+[   122.97s] SG       < 18.000000
+[   122.97s] SG       > POW -31.57
+[   122.97s] SG       > SYST:ERR?
+[   122.97s] SG       < 0,"No error"
+[   122.97s] SA       > READ:TOI?
+[   123.18s] SA       < -1.094283E+01,-1.097487E+01,-6.440432E+01,-6.441021E+01,1.574280E+01
+[   123.18s] SG       > FREQ 12000000000
+[   123.18s] SG       > POW:MAX?
+[   123.18s] SG       < 18.000000
+[   123.18s] SG       > POW -29.57
+[   123.18s] SG       > SYST:ERR?
+[   123.18s] SG       < 0,"No error"
+[   123.18s] SA       > READ:TOI?
+[   123.39s] SA       < -8.962878E+00,-8.895382E+00,-5.836982E+01,-5.838817E+01,1.574059E+01
+[   123.39s] SG       > FREQ 12000000000
+[   123.39s] SG       > POW:MAX?
+[   123.39s] SG       < 18.000000
+[   123.39s] SG       > POW -27.57
+[   123.39s] SG       > SYST:ERR?
+[   123.39s] SG       < 0,"No error"
+[   123.39s] SA       > READ:TOI?
+[   123.60s] SA       < -7.025068E+00,-7.018730E+00,-5.242233E+01,-5.243596E+01,1.567356E+01
+[   123.60s] SG       > FREQ 12000000000
+[   123.60s] SG       > POW:MAX?
+[   123.60s] SG       < 18.000000
+[   123.60s] SG       > POW -25.57
+[   123.60s] SG       > SYST:ERR?
+[   123.60s] SG       < 0,"No error"
+[   123.60s] SA       > READ:TOI?
+[   123.81s] SA       < -5.127649E+00,-5.077529E+00,-4.643888E+01,-4.644137E+01,1.552797E+01
+[   123.81s] SG       > FREQ 12000000000
+[   123.81s] SG       > POW:MAX?
+[   123.81s] SG       < 18.000000
+[   123.81s] SG       > POW -23.57
+[   123.81s] SG       > SYST:ERR?
+[   123.81s] SG       < 0,"No error"
+[   123.81s] SA       > READ:TOI?
+[   124.02s] SA       < -3.221395E+00,-3.200157E+00,-4.050561E+01,-4.047422E+01,1.542071E+01
+[   124.02s] SG       > FREQ 12000000000
+[   124.02s] SG       > POW:MAX?
+[   124.02s] SG       < 18.000000
+[   124.02s] SG       > POW -21.57
+[   124.02s] SG       > SYST:ERR?
+[   124.02s] SG       < 0,"No error"
+[   124.02s] SA       > READ:TOI?
+[   124.23s] SA       < -1.422388E+00,-1.418698E+00,-3.463781E+01,-3.463639E+01,1.518533E+01
+[   124.23s] SG       > FREQ 12000000000
+[   124.23s] SG       > POW:MAX?
+[   124.23s] SG       < 18.000000
+[   124.23s] SG       > POW -19.57
+[   124.23s] SG       > SYST:ERR?
+[   124.23s] SG       < 0,"No error"
+[   124.23s] SA       > READ:TOI?
+[   124.44s] SA       < 2.651609E-01,2.490916E-01,-2.908128E+01,-2.911500E+01,1.493114E+01
+[   124.44s] SG       > FREQ 12000000000
+[   124.44s] SG       > POW:MAX?
+[   124.44s] SG       < 18.000000
+[   124.44s] SG       > POW -17.57
+[   124.44s] SG       > SYST:ERR?
+[   124.44s] SG       < 0,"No error"
+[   124.44s] SA       > READ:TOI?
+[   124.65s] SA       < 1.787124E+00,1.824257E+00,-2.417073E+01,-2.410209E+01,1.476605E+01
+[   124.65s] SG       > FREQ 12000000000
+[   124.65s] SG       > POW:MAX?
+[   124.65s] SG       < 18.000000
+[   124.65s] SG       > POW -15.57
+[   124.65s] SG       > SYST:ERR?
+[   124.65s] SG       < 0,"No error"
+[   124.65s] SA       > READ:TOI?
+[   124.86s] SA       < 3.248830E+00,3.245109E+00,-2.056182E+01,-2.049808E+01,1.511670E+01
+[   124.86s] SG       > FREQ 12000000000
+[   124.86s] SG       > POW:MAX?
+[   124.86s] SG       < 18.000000
+[   124.86s] SG       > POW -13.57
+[   124.86s] SG       > SYST:ERR?
+[   124.86s] SG       < 0,"No error"
+[   124.86s] SA       > READ:TOI?
+[   125.07s] SA       < 4.800119E+00,4.729493E+00,-1.907568E+01,-1.905506E+01,1.662177E+01
+[   125.07s] SG       > OUTP OFF
+[   125.07s] SG       > RAD:TTON OFF
+[   125.07s] SA       > SYST:ERR?
+[   125.07s] SA       < 0,"No error"
+[   125.07s] SG       > OUTP OFF
+[   125.07s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[   125.08s] DUTCTRL  > TEMP:BOAR?
+[   125.08s] DUTCTRL  < 25.33
+[   125.08s] SG       > OUTP OFF
+[   125.08s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[   125.08s] PSU      > MEAS:VOLT? (@3)
+[   125.08s] PSU      < 27.999943
+[   125.08s] PSU      > MEAS:CURR? (@3)
+[   125.09s] PSU      < 0.679439
+[   125.09s] SG       > OUTP OFF
+[   125.09s] SW       > SYST:ERR?
+[   125.09s] SW       < 0,"No error"
+[   125.09s] TUNER    > TUN1:INIT;:TUN2:INIT
+[   125.09s] TUNER    > *OPC?
+[   127.09s] TUNER    < 1
+[   127.09s] SG       > FREQ 12000000000
+[   127.10s] SG       > POW:MAX?
+[   127.10s] SG       < 18.000000
+[   127.10s] SG       > FREQ 12000000000
+[   127.10s] SG       > POW:MAX?
+[   127.10s] SG       < 18.000000
+[   127.10s] SW       > ROUT:PATH E,3
+[   127.12s] SW       > SYST:ERR?
+[   127.12s] SW       < 0,"No error"
+[   127.12s] AGENT    ! WARN Path-loss calibration run automatically (1 frequencies, pad 40 dB, booster)
+[   127.12s] SG       > OUTP OFF
+[   127.12s] SW       > ROUT:PATH B,2
+[   127.14s] SW       > ROUT:PATH D,2
+[   127.16s] SW       > SYST:ERR?
+[   127.16s] SW       < 0,"No error"
+[   127.16s] TUNER    > TUN1:INIT;:TUN2:INIT
+[   127.16s] TUNER    > *OPC?
+[   129.16s] TUNER    < 1
+[   129.16s] PM       > CAL1:ZERO:AUTO ONCE
+[   137.17s] PM       > CAL2:ZERO:AUTO ONCE
+[   145.17s] PM       > SYST:ERR?
+[   145.17s] PM       < 0,"No error"
+[   145.17s] PM       > COUP:FACT?
+[   145.17s] PM       < 20.000000
+[   145.17s] SG       > POW -25.0
+[   145.17s] SW       > SYST:ERR?
+[   145.18s] SW       < 0,"No error"
+[   145.18s] SG       > FREQ 12000000000
+[   145.18s] SG       > POW -25.0
+[   145.18s] SG       > OUTP ON
+[   145.18s] PM       > SENS1:FREQ 12000000000;:SENS2:FREQ 12000000000
+[   145.18s] PM       > READ2?
+[   145.19s] PM       < -17.432381
+[   145.19s] PM       > READ1?
+[   145.19s] PM       < -40.563603
+[   145.19s] SW       > ROUT:PATH B,1
+[   145.20s] SW       > SYST:ERR?
+[   145.21s] SW       < 0,"No error"
+[   145.21s] SA       > INP:ATT 10
+[   145.21s] SA       > CONF:SAN
+[   145.21s] SA       > FREQ:CENT 12000000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[   145.21s] SA       > INIT
+[   145.21s] SA       > *OPC?
+[   145.27s] SA       < 1
+[   145.27s] SA       > CALC1:MARK1:MAX
+[   145.27s] SA       > CALC1:MARK1:Y?
+[   145.27s] SA       < -40.374019
+[   145.27s] SG       > OUTP OFF
+[   145.27s] PM       > SYST:ERR?
+[   145.27s] PM       < 0,"No error"
+[   145.27s] SA       > SYST:ERR?
+[   145.28s] SA       < 0,"No error"
+[   145.28s] SW       > ROUT:PATH D,1
+[   145.29s] SW       > SYST:ERR?
+[   145.30s] SW       < 0,"No error"
+[   145.30s] SW       > SYST:ERR?
+[   145.30s] SW       < 0,"No error"
+[   145.30s] SW       > ROUT:PATH B,2
+[   145.31s] SW       > SYST:ERR?
+[   145.32s] SW       < 0,"No error"
+[   145.32s] PM       > COUP:FACT?
+[   145.32s] PM       < 20.000000
+[   145.32s] PM       > SENS1:FREQ 12000000000;:SENS2:FREQ 12000000000
+[   145.32s] SG       > FREQ 12000000000
+[   145.32s] SG       > POW:MAX?
+[   145.32s] SG       < 18.000000
+[   145.32s] SG       > POW -28.57
+[   145.33s] SG       > OUTP ON
+[   145.33s] SG       > SYST:ERR?
+[   145.33s] SG       < 0,"No error"
+[   145.33s] PM       > READ2?
+[   145.33s] PM       < -20.998977
+[   145.33s] PM       > READ1?
+[   145.33s] PM       < -25.271115
+[   145.33s] PSU      > MEAS:VOLT? (@3)
+[   145.34s] PSU      < 27.999964
+[   145.34s] PSU      > MEAS:CURR? (@3)
+[   145.34s] PSU      < 0.720766
+[   145.34s] SG       > FREQ 12000000000
+[   145.34s] SG       > POW:MAX?
+[   145.34s] SG       < 18.000000
+[   145.34s] SG       > POW -28.07
+[   145.34s] SG       > SYST:ERR?
+[   145.35s] SG       < 0,"No error"
+[   145.35s] PM       > READ2?
+[   145.35s] PM       < -20.505905
+[   145.35s] PM       > READ1?
+[   145.35s] PM       < -24.766783
+[   145.35s] PSU      > MEAS:VOLT? (@3)
+[   145.35s] PSU      < 27.999756
+[   145.35s] PSU      > MEAS:CURR? (@3)
+[   145.35s] PSU      < 0.723189
+[   145.35s] SG       > FREQ 12000000000
+[   145.36s] SG       > POW:MAX?
+[   145.36s] SG       < 18.000000
+[   145.36s] SG       > POW -27.57
+[   145.36s] SG       > SYST:ERR?
+[   145.36s] SG       < 0,"No error"
+[   145.36s] PM       > READ2?
+[   145.36s] PM       < -20.001999
+[   145.36s] PM       > READ1?
+[   145.37s] PM       < -24.291015
+[   145.37s] PSU      > MEAS:VOLT? (@3)
+[   145.37s] PSU      < 28.000044
+[   145.37s] PSU      > MEAS:CURR? (@3)
+[   145.37s] PSU      < 0.725726
+[   145.37s] SG       > FREQ 12000000000
+[   145.37s] SG       > POW:MAX?
+[   145.37s] SG       < 18.000000
+[   145.37s] SG       > POW -27.07
+[   145.38s] SG       > SYST:ERR?
+[   145.38s] SG       < 0,"No error"
+[   145.38s] PM       > READ2?
+[   145.38s] PM       < -19.508008
+[   145.38s] PM       > READ1?
+[   145.38s] PM       < -23.788131
+[   145.38s] PSU      > MEAS:VOLT? (@3)
+[   145.38s] PSU      < 28.000153
+[   145.38s] PSU      > MEAS:CURR? (@3)
+[   145.39s] PSU      < 0.728455
+[   145.39s] SG       > FREQ 12000000000
+[   145.39s] SG       > POW:MAX?
+[   145.39s] SG       < 18.000000
+[   145.39s] SG       > POW -26.57
+[   145.39s] SG       > SYST:ERR?
+[   145.39s] SG       < 0,"No error"
+[   145.39s] PM       > READ2?
+[   145.40s] PM       < -19.003256
+[   145.40s] PM       > READ1?
+[   145.40s] PM       < -23.310077
+[   145.40s] PSU      > MEAS:VOLT? (@3)
+[   145.40s] PSU      < 28.000074
+[   145.40s] PSU      > MEAS:CURR? (@3)
+[   145.40s] PSU      < 0.731252
+[   145.40s] SG       > FREQ 12000000000
+[   145.40s] SG       > POW:MAX?
+[   145.41s] SG       < 18.000000
+[   145.41s] SG       > POW -26.07
+[   145.41s] SG       > SYST:ERR?
+[   145.41s] SG       < 0,"No error"
+[   145.41s] PM       > READ2?
+[   145.41s] PM       < -18.496503
+[   145.41s] PM       > READ1?
+[   145.41s] PM       < -22.822811
+[   145.41s] PSU      > MEAS:VOLT? (@3)
+[   145.42s] PSU      < 27.999979
+[   145.42s] PSU      > MEAS:CURR? (@3)
+[   145.42s] PSU      < 0.734222
+[   145.42s] SG       > FREQ 12000000000
+[   145.42s] SG       > POW:MAX?
+[   145.42s] SG       < 18.000000
+[   145.42s] SG       > POW -25.57
+[   145.42s] SG       > SYST:ERR?
+[   145.43s] SG       < 0,"No error"
+[   145.43s] PM       > READ2?
+[   145.43s] PM       < -18.007516
+[   145.43s] PM       > READ1?
+[   145.43s] PM       < -22.341404
+[   145.43s] PSU      > MEAS:VOLT? (@3)
+[   145.43s] PSU      < 27.999998
+[   145.43s] PSU      > MEAS:CURR? (@3)
+[   145.43s] PSU      < 0.737344
+[   145.43s] SG       > FREQ 12000000000
+[   145.44s] SG       > POW:MAX?
+[   145.44s] SG       < 18.000000
+[   145.44s] SG       > POW -25.07
+[   145.44s] SG       > SYST:ERR?
+[   145.44s] SG       < 0,"No error"
+[   145.44s] PM       > READ2?
+[   145.44s] PM       < -17.494804
+[   145.44s] PM       > READ1?
+[   145.45s] PM       < -21.866411
+[   145.45s] PSU      > MEAS:VOLT? (@3)
+[   145.45s] PSU      < 27.999843
+[   145.45s] PSU      > MEAS:CURR? (@3)
+[   145.45s] PSU      < 0.740701
+[   145.45s] SG       > FREQ 12000000000
+[   145.45s] SG       > POW:MAX?
+[   145.45s] SG       < 18.000000
+[   145.45s] SG       > POW -24.57
+[   145.46s] SG       > SYST:ERR?
+[   145.46s] SG       < 0,"No error"
+[   145.46s] PM       > READ2?
+[   145.46s] PM       < -16.993143
+[   145.46s] PM       > READ1?
+[   145.46s] PM       < -21.371572
+[   145.46s] PSU      > MEAS:VOLT? (@3)
+[   145.46s] PSU      < 27.999889
+[   145.46s] PSU      > MEAS:CURR? (@3)
+[   145.47s] PSU      < 0.744156
+[   145.47s] SG       > FREQ 12000000000
+[   145.47s] SG       > POW:MAX?
+[   145.47s] SG       < 18.000000
+[   145.47s] SG       > POW -24.07
+[   145.47s] SG       > SYST:ERR?
+[   145.47s] SG       < 0,"No error"
+[   145.47s] PM       > READ2?
+[   145.48s] PM       < -16.497925
+[   145.48s] PM       > READ1?
+[   145.48s] PM       < -20.899175
+[   145.48s] PSU      > MEAS:VOLT? (@3)
+[   145.48s] PSU      < 28.000081
+[   145.48s] PSU      > MEAS:CURR? (@3)
+[   145.48s] PSU      < 0.747807
+[   145.48s] SG       > FREQ 12000000000
+[   145.48s] SG       > POW:MAX?
+[   145.49s] SG       < 18.000000
+[   145.49s] SG       > POW -23.57
+[   145.49s] SG       > SYST:ERR?
+[   145.49s] SG       < 0,"No error"
+[   145.49s] PM       > READ2?
+[   145.49s] PM       < -16.000731
+[   145.49s] PM       > READ1?
+[   145.49s] PM       < -20.426264
+[   145.49s] PSU      > MEAS:VOLT? (@3)
+[   145.50s] PSU      < 27.999875
+[   145.50s] PSU      > MEAS:CURR? (@3)
+[   145.50s] PSU      < 0.751627
+[   145.50s] SG       > FREQ 12000000000
+[   145.50s] SG       > POW:MAX?
+[   145.50s] SG       < 18.000000
+[   145.50s] SG       > POW -23.07
+[   145.50s] SG       > SYST:ERR?
+[   145.51s] SG       < 0,"No error"
+[   145.51s] PM       > READ2?
+[   145.51s] PM       < -15.496891
+[   145.51s] PM       > READ1?
+[   145.51s] PM       < -19.946848
+[   145.51s] PSU      > MEAS:VOLT? (@3)
+[   145.51s] PSU      < 27.999785
+[   145.51s] PSU      > MEAS:CURR? (@3)
+[   145.51s] PSU      < 0.755680
+[   145.51s] SG       > FREQ 12000000000
+[   145.52s] SG       > POW:MAX?
+[   145.52s] SG       < 18.000000
+[   145.52s] SG       > POW -22.57
+[   145.52s] SG       > SYST:ERR?
+[   145.52s] SG       < 0,"No error"
+[   145.52s] PM       > READ2?
+[   145.52s] PM       < -15.009285
+[   145.52s] PM       > READ1?
+[   145.53s] PM       < -19.490270
+[   145.53s] PSU      > MEAS:VOLT? (@3)
+[   145.53s] PSU      < 27.999879
+[   145.53s] PSU      > MEAS:CURR? (@3)
+[   145.53s] PSU      < 0.759910
+[   145.53s] SG       > FREQ 12000000000
+[   145.53s] SG       > POW:MAX?
+[   145.53s] SG       < 18.000000
+[   145.53s] SG       > POW -22.07
+[   145.54s] SG       > SYST:ERR?
+[   145.54s] SG       < 0,"No error"
+[   145.54s] PM       > READ2?
+[   145.54s] PM       < -14.502530
+[   145.54s] PM       > READ1?
+[   145.54s] PM       < -19.029572
+[   145.54s] PSU      > MEAS:VOLT? (@3)
+[   145.54s] PSU      < 27.999975
+[   145.54s] PSU      > MEAS:CURR? (@3)
+[   145.55s] PSU      < 0.764316
+[   145.55s] SG       > FREQ 12000000000
+[   145.55s] SG       > POW:MAX?
+[   145.55s] SG       < 18.000000
+[   145.55s] SG       > POW -21.57
+[   145.55s] SG       > SYST:ERR?
+[   145.55s] SG       < 0,"No error"
+[   145.55s] PM       > READ2?
+[   145.56s] PM       < -14.005042
+[   145.56s] PM       > READ1?
+[   145.56s] PM       < -18.566121
+[   145.56s] PSU      > MEAS:VOLT? (@3)
+[   145.56s] PSU      < 27.999914
+[   145.56s] PSU      > MEAS:CURR? (@3)
+[   145.56s] PSU      < 0.768908
+[   145.56s] SG       > FREQ 12000000000
+[   145.56s] SG       > POW:MAX?
+[   145.57s] SG       < 18.000000
+[   145.57s] SG       > POW -21.07
+[   145.57s] SG       > SYST:ERR?
+[   145.57s] SG       < 0,"No error"
+[   145.57s] PM       > READ2?
+[   145.57s] PM       < -13.500354
+[   145.57s] PM       > READ1?
+[   145.57s] PM       < -18.097272
+[   145.57s] PSU      > MEAS:VOLT? (@3)
+[   145.58s] PSU      < 27.999996
+[   145.58s] PSU      > MEAS:CURR? (@3)
+[   145.58s] PSU      < 0.773726
+[   145.58s] SG       > FREQ 12000000000
+[   145.58s] SG       > POW:MAX?
+[   145.58s] SG       < 18.000000
+[   145.58s] SG       > POW -20.57
+[   145.58s] SG       > SYST:ERR?
+[   145.59s] SG       < 0,"No error"
+[   145.59s] PM       > READ2?
+[   145.59s] PM       < -12.999862
+[   145.59s] PM       > READ1?
+[   145.59s] PM       < -17.656693
+[   145.59s] PSU      > MEAS:VOLT? (@3)
+[   145.59s] PSU      < 27.999977
+[   145.59s] PSU      > MEAS:CURR? (@3)
+[   145.59s] PSU      < 0.778697
+[   145.59s] SG       > FREQ 12000000000
+[   145.60s] SG       > POW:MAX?
+[   145.60s] SG       < 18.000000
+[   145.60s] SG       > POW -20.07
+[   145.60s] SG       > SYST:ERR?
+[   145.60s] SG       < 0,"No error"
+[   145.60s] PM       > READ2?
+[   145.60s] PM       < -12.494815
+[   145.60s] PM       > READ1?
+[   145.61s] PM       < -17.198412
+[   145.61s] PSU      > MEAS:VOLT? (@3)
+[   145.61s] PSU      < 28.000114
+[   145.61s] PSU      > MEAS:CURR? (@3)
+[   145.61s] PSU      < 0.783904
+[   145.61s] SG       > FREQ 12000000000
+[   145.61s] SG       > POW:MAX?
+[   145.61s] SG       < 18.000000
+[   145.61s] SG       > POW -19.57
+[   145.62s] SG       > SYST:ERR?
+[   145.62s] SG       < 0,"No error"
+[   145.62s] PM       > READ2?
+[   145.62s] PM       < -11.994381
+[   145.62s] PM       > READ1?
+[   145.62s] PM       < -16.767232
+[   145.62s] PSU      > MEAS:VOLT? (@3)
+[   145.62s] PSU      < 27.999825
+[   145.62s] PSU      > MEAS:CURR? (@3)
+[   145.63s] PSU      < 0.789298
+[   145.63s] SG       > FREQ 12000000000
+[   145.63s] SG       > POW:MAX?
+[   145.63s] SG       < 18.000000
+[   145.63s] SG       > POW -19.07
+[   145.63s] SG       > SYST:ERR?
+[   145.63s] SG       < 0,"No error"
+[   145.63s] PM       > READ2?
+[   145.64s] PM       < -11.495035
+[   145.64s] PM       > READ1?
+[   145.64s] PM       < -16.333501
+[   145.64s] PSU      > MEAS:VOLT? (@3)
+[   145.64s] PSU      < 27.999945
+[   145.64s] PSU      > MEAS:CURR? (@3)
+[   145.64s] PSU      < 0.794865
+[   145.64s] SG       > FREQ 12000000000
+[   145.64s] SG       > POW:MAX?
+[   145.65s] SG       < 18.000000
+[   145.65s] SG       > POW -18.57
+[   145.65s] SG       > SYST:ERR?
+[   145.65s] SG       < 0,"No error"
+[   145.65s] PM       > READ2?
+[   145.65s] PM       < -10.999855
+[   145.65s] PM       > READ1?
+[   145.65s] PM       < -15.923195
+[   145.65s] PSU      > MEAS:VOLT? (@3)
+[   145.66s] PSU      < 28.000045
+[   145.66s] PSU      > MEAS:CURR? (@3)
+[   145.66s] PSU      < 0.800528
+[   145.66s] SG       > FREQ 12000000000
+[   145.66s] SG       > POW:MAX?
+[   145.66s] SG       < 18.000000
+[   145.66s] SG       > POW -18.07
+[   145.66s] SG       > SYST:ERR?
+[   145.67s] SG       < 0,"No error"
+[   145.67s] PM       > READ2?
+[   145.67s] PM       < -10.502210
+[   145.67s] PM       > READ1?
+[   145.67s] PM       < -15.506624
+[   145.67s] PSU      > MEAS:VOLT? (@3)
+[   145.67s] PSU      < 27.999982
+[   145.67s] PSU      > MEAS:CURR? (@3)
+[   145.67s] PSU      < 0.806412
+[   145.67s] SG       > FREQ 12000000000
+[   145.68s] SG       > POW:MAX?
+[   145.68s] SG       < 18.000000
+[   145.68s] SG       > POW -17.57
+[   145.68s] SG       > SYST:ERR?
+[   145.68s] SG       < 0,"No error"
+[   145.68s] PM       > READ2?
+[   145.68s] PM       < -9.995354
+[   145.68s] PM       > READ1?
+[   145.69s] PM       < -15.105948
+[   145.69s] PSU      > MEAS:VOLT? (@3)
+[   145.69s] PSU      < 28.000047
+[   145.69s] PSU      > MEAS:CURR? (@3)
+[   145.69s] PSU      < 0.812409
+[   145.69s] SG       > FREQ 12000000000
+[   145.69s] SG       > POW:MAX?
+[   145.69s] SG       < 18.000000
+[   145.69s] SG       > POW -17.07
+[   145.70s] SG       > SYST:ERR?
+[   145.70s] SG       < 0,"No error"
+[   145.70s] PM       > READ2?
+[   145.70s] PM       < -9.491107
+[   145.70s] PM       > READ1?
+[   145.70s] PM       < -14.706083
+[   145.70s] PSU      > MEAS:VOLT? (@3)
+[   145.70s] PSU      < 28.000052
+[   145.70s] PSU      > MEAS:CURR? (@3)
+[   145.71s] PSU      < 0.818564
+[   145.71s] SG       > FREQ 12000000000
+[   145.71s] SG       > POW:MAX?
+[   145.71s] SG       < 18.000000
+[   145.71s] SG       > POW -16.57
+[   145.71s] SG       > SYST:ERR?
+[   145.71s] SG       < 0,"No error"
+[   145.71s] PM       > READ2?
+[   145.72s] PM       < -8.997219
+[   145.72s] PM       > READ1?
+[   145.72s] PM       < -14.333099
+[   145.72s] PSU      > MEAS:VOLT? (@3)
+[   145.72s] PSU      < 27.999980
+[   145.72s] PSU      > MEAS:CURR? (@3)
+[   145.72s] PSU      < 0.824793
+[   145.72s] SG       > FREQ 12000000000
+[   145.72s] SG       > POW:MAX?
+[   145.73s] SG       < 18.000000
+[   145.73s] SG       > POW -16.07
+[   145.73s] SG       > SYST:ERR?
+[   145.73s] SG       < 0,"No error"
+[   145.73s] PM       > READ2?
+[   145.73s] PM       < -8.500154
+[   145.73s] PM       > READ1?
+[   145.73s] PM       < -13.956741
+[   145.73s] PSU      > MEAS:VOLT? (@3)
+[   145.74s] PSU      < 28.000134
+[   145.74s] PSU      > MEAS:CURR? (@3)
+[   145.74s] PSU      < 0.831080
+[   145.74s] SG       > FREQ 12000000000
+[   145.74s] SG       > POW:MAX?
+[   145.74s] SG       < 18.000000
+[   145.74s] SG       > POW -15.57
+[   145.74s] SG       > SYST:ERR?
+[   145.75s] SG       < 0,"No error"
+[   145.75s] PM       > READ2?
+[   145.75s] PM       < -7.997181
+[   145.75s] PM       > READ1?
+[   145.75s] PM       < -13.593185
+[   145.75s] PSU      > MEAS:VOLT? (@3)
+[   145.75s] PSU      < 28.000200
+[   145.75s] PSU      > MEAS:CURR? (@3)
+[   145.75s] PSU      < 0.837524
+[   145.75s] SG       > FREQ 12000000000
+[   145.76s] SG       > POW:MAX?
+[   145.76s] SG       < 18.000000
+[   145.76s] SG       > POW -15.07
+[   145.76s] SG       > SYST:ERR?
+[   145.76s] SG       < 0,"No error"
+[   145.76s] PM       > READ2?
+[   145.76s] PM       < -7.494675
+[   145.76s] PM       > READ1?
+[   145.77s] PM       < -13.253367
+[   145.77s] PSU      > MEAS:VOLT? (@3)
+[   145.77s] PSU      < 28.000070
+[   145.77s] PSU      > MEAS:CURR? (@3)
+[   145.77s] PSU      < 0.844054
+[   145.77s] SG       > FREQ 12000000000
+[   145.77s] SG       > POW:MAX?
+[   145.77s] SG       < 18.000000
+[   145.77s] SG       > POW -14.57
+[   145.78s] SG       > SYST:ERR?
+[   145.78s] SG       < 0,"No error"
+[   145.78s] PM       > READ2?
+[   145.78s] PM       < -7.002498
+[   145.78s] PM       > READ1?
+[   145.78s] PM       < -12.893844
+[   145.78s] PSU      > MEAS:VOLT? (@3)
+[   145.78s] PSU      < 27.999910
+[   145.78s] PSU      > MEAS:CURR? (@3)
+[   145.79s] PSU      < 0.850707
+[   145.79s] SG       > FREQ 12000000000
+[   145.79s] SG       > POW:MAX?
+[   145.79s] SG       < 18.000000
+[   145.79s] SG       > POW -14.07
+[   145.79s] SG       > SYST:ERR?
+[   145.79s] SG       < 0,"No error"
+[   145.79s] PM       > READ2?
+[   145.80s] PM       < -6.504408
+[   145.80s] PM       > READ1?
+[   145.80s] PM       < -12.558125
+[   145.80s] PSU      > MEAS:VOLT? (@3)
+[   145.80s] PSU      < 27.999985
+[   145.80s] PSU      > MEAS:CURR? (@3)
+[   145.80s] PSU      < 0.857537
+[   145.80s] SG       > FREQ 12000000000
+[   145.80s] SG       > POW:MAX?
+[   145.81s] SG       < 18.000000
+[   145.81s] SG       > POW -13.57
+[   145.81s] SG       > SYST:ERR?
+[   145.81s] SG       < 0,"No error"
+[   145.81s] PM       > READ2?
+[   145.81s] PM       < -6.002383
+[   145.81s] PM       > READ1?
+[   145.81s] PM       < -12.212909
+[   145.81s] PSU      > MEAS:VOLT? (@3)
+[   145.82s] PSU      < 27.999987
+[   145.82s] PSU      > MEAS:CURR? (@3)
+[   145.82s] PSU      < 0.864634
+[   145.82s] SG       > FREQ 12000000000
+[   145.82s] SG       > POW:MAX?
+[   145.82s] SG       < 18.000000
+[   145.82s] SG       > POW -13.07
+[   145.82s] SG       > SYST:ERR?
+[   145.83s] SG       < 0,"No error"
+[   145.83s] PM       > READ2?
+[   145.83s] PM       < -5.493797
+[   145.83s] PM       > READ1?
+[   145.83s] PM       < -11.856120
+[   145.83s] PSU      > MEAS:VOLT? (@3)
+[   145.83s] PSU      < 27.999919
+[   145.83s] PSU      > MEAS:CURR? (@3)
+[   145.83s] PSU      < 0.872192
+[   145.83s] SG       > FREQ 12000000000
+[   145.84s] SG       > POW:MAX?
+[   145.84s] SG       < 18.000000
+[   145.84s] SG       > POW -12.57
+[   145.84s] SG       > SYST:ERR?
+[   145.84s] SG       < 0,"No error"
+[   145.84s] PM       > READ2?
+[   145.84s] PM       < -5.000869
+[   145.84s] PM       > READ1?
+[   145.85s] PM       < -11.501226
+[   145.85s] PSU      > MEAS:VOLT? (@3)
+[   145.85s] PSU      < 27.999998
+[   145.85s] PSU      > MEAS:CURR? (@3)
+[   145.85s] PSU      < 0.880270
+[   145.85s] SG       > FREQ 12000000000
+[   145.85s] SG       > POW:MAX?
+[   145.85s] SG       < 18.000000
+[   145.85s] SG       > POW -12.07
+[   145.86s] SG       > SYST:ERR?
+[   145.86s] SG       < 0,"No error"
+[   145.86s] PM       > READ2?
+[   145.86s] PM       < -4.515301
+[   145.86s] PM       > READ1?
+[   145.86s] PM       < -11.132911
+[   145.86s] PSU      > MEAS:VOLT? (@3)
+[   145.86s] PSU      < 28.000053
+[   145.86s] PSU      > MEAS:CURR? (@3)
+[   145.87s] PSU      < 0.889022
+[   145.87s] SG       > FREQ 12000000000
+[   145.87s] SG       > POW:MAX?
+[   145.87s] SG       < 18.000000
+[   145.87s] SG       > POW -11.57
+[   145.87s] SG       > SYST:ERR?
+[   145.87s] SG       < 0,"No error"
+[   145.87s] PM       > READ2?
+[   145.88s] PM       < -3.995752
+[   145.88s] PM       > READ1?
+[   145.88s] PM       < -10.715282
+[   145.88s] PSU      > MEAS:VOLT? (@3)
+[   145.88s] PSU      < 28.000195
+[   145.88s] PSU      > MEAS:CURR? (@3)
+[   145.88s] PSU      < 0.898648
+[   145.88s] SG       > FREQ 12000000000
+[   145.88s] SG       > POW:MAX?
+[   145.89s] SG       < 18.000000
+[   145.89s] SG       > POW -11.07
+[   145.89s] SG       > SYST:ERR?
+[   145.89s] SG       < 0,"No error"
+[   145.89s] PM       > READ2?
+[   145.89s] PM       < -3.499075
+[   145.89s] PM       > READ1?
+[   145.89s] PM       < -10.309055
+[   145.89s] PSU      > MEAS:VOLT? (@3)
+[   145.90s] PSU      < 27.999935
+[   145.90s] PSU      > MEAS:CURR? (@3)
+[   145.90s] PSU      < 0.909334
+[   145.90s] SG       > FREQ 12000000000
+[   145.90s] SG       > POW:MAX?
+[   145.90s] SG       < 18.000000
+[   145.90s] SG       > POW -10.57
+[   145.90s] SG       > SYST:ERR?
+[   145.91s] SG       < 0,"No error"
+[   145.91s] PM       > READ2?
+[   145.91s] PM       < -3.010293
+[   145.91s] PM       > READ1?
+[   145.91s] PM       < -9.868491
+[   145.91s] PSU      > MEAS:VOLT? (@3)
+[   145.91s] PSU      < 27.999908
+[   145.91s] PSU      > MEAS:CURR? (@3)
+[   145.91s] PSU      < 0.921107
+[   145.91s] SG       > FREQ 12000000000
+[   145.92s] SG       > POW:MAX?
+[   145.92s] SG       < 18.000000
+[   145.92s] SG       > POW -10.07
+[   145.92s] SG       > SYST:ERR?
+[   145.92s] SG       < 0,"No error"
+[   145.92s] PM       > READ2?
+[   145.92s] PM       < -2.499289
+[   145.92s] PM       > READ1?
+[   145.93s] PM       < -9.423828
+[   145.93s] PSU      > MEAS:VOLT? (@3)
+[   145.93s] PSU      < 27.999938
+[   145.93s] PSU      > MEAS:CURR? (@3)
+[   145.93s] PSU      < 0.933981
+[   145.93s] SG       > FREQ 12000000000
+[   145.93s] SG       > POW:MAX?
+[   145.93s] SG       < 18.000000
+[   145.93s] SG       > POW -9.57
+[   145.94s] SG       > SYST:ERR?
+[   145.94s] SG       < 0,"No error"
+[   145.94s] PM       > READ2?
+[   145.94s] PM       < -2.001537
+[   145.94s] PM       > READ1?
+[   145.94s] PM       < -8.951259
+[   145.94s] PSU      > MEAS:VOLT? (@3)
+[   145.94s] PSU      < 28.000069
+[   145.94s] PSU      > MEAS:CURR? (@3)
+[   145.95s] PSU      < 0.947968
+[   145.95s] SG       > FREQ 12000000000
+[   145.95s] SG       > POW:MAX?
+[   145.95s] SG       < 18.000000
+[   145.95s] SG       > POW -9.07
+[   145.95s] SG       > SYST:ERR?
+[   145.95s] SG       < 0,"No error"
+[   145.95s] PM       > READ2?
+[   145.96s] PM       < -1.501925
+[   145.96s] PM       > READ1?
+[   145.96s] PM       < -8.463885
+[   145.96s] PSU      > MEAS:VOLT? (@3)
+[   145.96s] PSU      < 27.999978
+[   145.96s] PSU      > MEAS:CURR? (@3)
+[   145.96s] PSU      < 0.962868
+[   145.96s] SG       > FREQ 12000000000
+[   145.96s] SG       > POW:MAX?
+[   145.97s] SG       < 18.000000
+[   145.97s] SG       > POW -8.57
+[   145.97s] SG       > SYST:ERR?
+[   145.97s] SG       < 0,"No error"
+[   145.97s] PM       > READ2?
+[   145.97s] PM       < -1.000885
+[   145.97s] PM       > READ1?
+[   145.97s] PM       < -7.980189
+[   145.97s] PSU      > MEAS:VOLT? (@3)
+[   145.98s] PSU      < 27.999891
+[   145.98s] PSU      > MEAS:CURR? (@3)
+[   145.98s] PSU      < 0.978427
+[   145.98s] SG       > FREQ 12000000000
+[   145.98s] SG       > POW:MAX?
+[   145.98s] SG       < 18.000000
+[   145.98s] SG       > POW -8.07
+[   145.98s] SG       > SYST:ERR?
+[   145.99s] SG       < 0,"No error"
+[   145.99s] PM       > READ2?
+[   145.99s] PM       < -0.501429
+[   145.99s] PM       > READ1?
+[   145.99s] PM       < -7.515135
+[   145.99s] PSU      > MEAS:VOLT? (@3)
+[   145.99s] PSU      < 28.000037
+[   145.99s] PSU      > MEAS:CURR? (@3)
+[   145.99s] PSU      < 0.994439
+[   145.99s] SG       > FREQ 12000000000
+[   146.00s] SG       > POW:MAX?
+[   146.00s] SG       < 18.000000
+[   146.00s] SG       > POW -7.57
+[   146.00s] SG       > SYST:ERR?
+[   146.00s] SG       < 0,"No error"
+[   146.00s] PM       > READ2?
+[   146.00s] PM       < -1.509520E-04
+[   146.00s] PM       > READ1?
+[   146.01s] PM       < -7.068869
+[   146.01s] PSU      > MEAS:VOLT? (@3)
+[   146.01s] PSU      < 27.999924
+[   146.01s] PSU      > MEAS:CURR? (@3)
+[   146.01s] PSU      < 1.010554
+[   146.01s] SG       > FREQ 12000000000
+[   146.01s] SG       > POW:MAX?
+[   146.01s] SG       < 18.000000
+[   146.01s] SG       > POW -7.07
+[   146.02s] SG       > SYST:ERR?
+[   146.02s] SG       < 0,"No error"
+[   146.02s] PM       > READ2?
+[   146.02s] PM       < 0.501254
+[   146.02s] PM       > READ1?
+[   146.02s] PM       < -6.649919
+[   146.02s] PSU      > MEAS:VOLT? (@3)
+[   146.02s] PSU      < 28.000064
+[   146.02s] PSU      > MEAS:CURR? (@3)
+[   146.03s] PSU      < 1.026465
+[   146.03s] SG       > FREQ 12000000000
+[   146.03s] SG       > POW:MAX?
+[   146.03s] SG       < 18.000000
+[   146.03s] SG       > POW -6.57
+[   146.03s] SG       > SYST:ERR?
+[   146.03s] SG       < 0,"No error"
+[   146.03s] PM       > READ2?
+[   146.04s] PM       < 0.999928
+[   146.04s] PM       > READ1?
+[   146.04s] PM       < -6.262088
+[   146.04s] PSU      > MEAS:VOLT? (@3)
+[   146.04s] PSU      < 28.000196
+[   146.04s] PSU      > MEAS:CURR? (@3)
+[   146.04s] PSU      < 1.041891
+[   146.04s] SG       > FREQ 12000000000
+[   146.04s] SG       > POW:MAX?
+[   146.05s] SG       < 18.000000
+[   146.05s] SG       > POW -6.07
+[   146.05s] SG       > SYST:ERR?
+[   146.05s] SG       < 0,"No error"
+[   146.05s] PM       > READ2?
+[   146.05s] PM       < 1.503353
+[   146.05s] PM       > READ1?
+[   146.05s] PM       < -5.909707
+[   146.05s] PSU      > MEAS:VOLT? (@3)
+[   146.06s] PSU      < 28.000019
+[   146.06s] PSU      > MEAS:CURR? (@3)
+[   146.06s] PSU      < 1.056503
+[   146.06s] SG       > FREQ 12000000000
+[   146.06s] SG       > POW:MAX?
+[   146.06s] SG       < 18.000000
+[   146.06s] SG       > POW -5.57
+[   146.06s] SG       > SYST:ERR?
+[   146.07s] SG       < 0,"No error"
+[   146.07s] PM       > READ2?
+[   146.07s] PM       < 2.009899
+[   146.07s] PM       > READ1?
+[   146.07s] PM       < -5.584594
+[   146.07s] PSU      > MEAS:VOLT? (@3)
+[   146.07s] PSU      < 28.000011
+[   146.07s] PSU      > MEAS:CURR? (@3)
+[   146.07s] PSU      < 1.070183
+[   146.07s] SG       > FREQ 12000000000
+[   146.08s] SG       > POW:MAX?
+[   146.08s] SG       < 18.000000
+[   146.08s] SG       > POW -5.07
+[   146.08s] SG       > SYST:ERR?
+[   146.08s] SG       < 0,"No error"
+[   146.08s] PM       > READ2?
+[   146.08s] PM       < 2.498851
+[   146.08s] PM       > READ1?
+[   146.09s] PM       < -5.294046
+[   146.09s] PSU      > MEAS:VOLT? (@3)
+[   146.09s] PSU      < 27.999923
+[   146.09s] PSU      > MEAS:CURR? (@3)
+[   146.09s] PSU      < 1.082767
+[   146.09s] SG       > FREQ 12000000000
+[   146.09s] SG       > POW:MAX?
+[   146.09s] SG       < 18.000000
+[   146.09s] SG       > POW -4.57
+[   146.10s] SG       > SYST:ERR?
+[   146.10s] SG       < 0,"No error"
+[   146.10s] PM       > READ2?
+[   146.10s] PM       < 2.999040
+[   146.10s] PM       > READ1?
+[   146.10s] PM       < -5.033882
+[   146.10s] PSU      > MEAS:VOLT? (@3)
+[   146.10s] PSU      < 27.999919
+[   146.10s] PSU      > MEAS:CURR? (@3)
+[   146.11s] PSU      < 1.094303
+[   146.11s] SG       > FREQ 12000000000
+[   146.11s] SG       > POW:MAX?
+[   146.11s] SG       < 18.000000
+[   146.11s] SG       > POW -4.07
+[   146.11s] SG       > SYST:ERR?
+[   146.11s] SG       < 0,"No error"
+[   146.11s] PM       > READ2?
+[   146.12s] PM       < 3.496209
+[   146.12s] PM       > READ1?
+[   146.12s] PM       < -4.818655
+[   146.12s] PSU      > MEAS:VOLT? (@3)
+[   146.12s] PSU      < 27.999894
+[   146.12s] PSU      > MEAS:CURR? (@3)
+[   146.12s] PSU      < 1.104674
+[   146.12s] SG       > FREQ 12000000000
+[   146.12s] SG       > POW:MAX?
+[   146.13s] SG       < 18.000000
+[   146.13s] SG       > POW -3.57
+[   146.13s] SG       > SYST:ERR?
+[   146.13s] SG       < 0,"No error"
+[   146.13s] PM       > READ2?
+[   146.13s] PM       < 4.000324
+[   146.13s] PM       > READ1?
+[   146.13s] PM       < -4.618429
+[   146.13s] PSU      > MEAS:VOLT? (@3)
+[   146.14s] PSU      < 27.999942
+[   146.14s] PSU      > MEAS:CURR? (@3)
+[   146.14s] PSU      < 1.113879
+[   146.14s] SG       > OUTP OFF
+[   146.14s] PM       > SYST:ERR?
+[   146.14s] PM       < 0,"No error"
+[   146.14s] SG       > OUTP OFF
+[   146.14s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[   146.15s] DUTCTRL  > TEMP:BOAR?
+[   146.15s] DUTCTRL  < 25.23
+[   146.15s] SG       > OUTP OFF
+[   146.15s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[   146.15s] PSU      > MEAS:VOLT? (@3)
+[   146.15s] PSU      < 28.000128
+[   146.15s] PSU      > MEAS:CURR? (@3)
+[   146.16s] PSU      < 0.679425
+[   146.16s] SG       > OUTP OFF
+[   146.16s] SW       > SYST:ERR?
+[   146.16s] SW       < 0,"No error"
+[   146.16s] SG       > FREQ 6000000000
+[   146.16s] SG       > POW:MAX?
+[   146.16s] SG       < 18.000000
+[   146.16s] SG       > FREQ 18000000000
+[   146.17s] SG       > POW:MAX?
+[   146.17s] SG       < 18.000000
+[   146.17s] SW       > SYST:ERR?
+[   146.17s] SW       < 0,"No error"
+[   146.17s] AGENT    ! WARN Path-loss calibration run automatically (6 frequencies, pad 40 dB, booster)
+[   146.17s] SG       > OUTP OFF
+[   146.17s] SW       > ROUT:PATH D,2
+[   146.19s] SW       > SYST:ERR?
+[   146.19s] SW       < 0,"No error"
+[   146.19s] TUNER    > TUN1:INIT;:TUN2:INIT
+[   146.19s] TUNER    > *OPC?
+[   148.20s] TUNER    < 1
+[   148.20s] PM       > CAL1:ZERO:AUTO ONCE
+[   156.20s] PM       > CAL2:ZERO:AUTO ONCE
+[   164.20s] PM       > SYST:ERR?
+[   164.20s] PM       < 0,"No error"
+[   164.20s] PM       > COUP:FACT?
+[   164.20s] PM       < 20.000000
+[   164.20s] SG       > POW -25.0
+[   164.21s] SW       > SYST:ERR?
+[   164.21s] SW       < 0,"No error"
+[   164.21s] SG       > FREQ 6000000000
+[   164.21s] SG       > POW -25.0
+[   164.21s] SG       > OUTP ON
+[   164.21s] PM       > SENS1:FREQ 6000000000;:SENS2:FREQ 6000000000
+[   164.22s] PM       > READ2?
+[   164.22s] PM       < -16.254410
+[   164.22s] PM       > READ1?
+[   164.22s] PM       < -38.891503
+[   164.22s] SW       > ROUT:PATH B,1
+[   164.24s] SW       > SYST:ERR?
+[   164.24s] SW       < 0,"No error"
+[   164.24s] SA       > INP:ATT 10
+[   164.24s] SA       > CONF:SAN
+[   164.24s] SA       > FREQ:CENT 6000000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[   164.24s] SA       > INIT
+[   164.25s] SA       > *OPC?
+[   164.30s] SA       < 1
+[   164.30s] SA       > CALC1:MARK1:MAX
+[   164.30s] SA       > CALC1:MARK1:Y?
+[   164.30s] SA       < -38.496694
+[   164.30s] SG       > OUTP OFF
+[   164.30s] SW       > ROUT:PATH B,2
+[   164.32s] SW       > SYST:ERR?
+[   164.32s] SW       < 0,"No error"
+[   164.32s] SG       > FREQ 8000000000
+[   164.33s] SG       > POW -25.0
+[   164.33s] SG       > OUTP ON
+[   164.33s] PM       > SENS1:FREQ 8000000000;:SENS2:FREQ 8000000000
+[   164.33s] PM       > READ2?
+[   164.33s] PM       < -16.601299
+[   164.33s] PM       > READ1?
+[   164.34s] PM       < -39.546956
+[   164.34s] SW       > ROUT:PATH B,1
+[   164.35s] SW       > SYST:ERR?
+[   164.35s] SW       < 0,"No error"
+[   164.35s] SA       > INP:ATT 10
+[   164.36s] SA       > CONF:SAN
+[   164.36s] SA       > FREQ:CENT 8000000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[   164.36s] SA       > INIT
+[   164.36s] SA       > *OPC?
+[   164.41s] SA       < 1
+[   164.41s] SA       > CALC1:MARK1:MAX
+[   164.42s] SA       > CALC1:MARK1:Y?
+[   164.42s] SA       < -39.175132
+[   164.42s] SG       > OUTP OFF
+[   164.42s] SW       > ROUT:PATH B,2
+[   164.44s] SW       > SYST:ERR?
+[   164.44s] SW       < 0,"No error"
+[   164.44s] SG       > FREQ 10000000000
+[   164.44s] SG       > POW -25.0
+[   164.44s] SG       > OUTP ON
+[   164.45s] PM       > SENS1:FREQ 10000000000;:SENS2:FREQ 10000000000
+[   164.45s] PM       > READ2?
+[   164.45s] PM       < -16.820641
+[   164.45s] PM       > READ1?
+[   164.45s] PM       < -39.729444
+[   164.45s] SW       > ROUT:PATH B,1
+[   164.47s] SW       > SYST:ERR?
+[   164.47s] SW       < 0,"No error"
+[   164.47s] SA       > INP:ATT 10
+[   164.47s] SA       > CONF:SAN
+[   164.47s] SA       > FREQ:CENT 10000000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[   164.48s] SA       > INIT
+[   164.48s] SA       > *OPC?
+[   164.53s] SA       < 1
+[   164.53s] SA       > CALC1:MARK1:MAX
+[   164.53s] SA       > CALC1:MARK1:Y?
+[   164.53s] SA       < -39.446113
+[   164.53s] SG       > OUTP OFF
+[   164.54s] SW       > ROUT:PATH B,2
+[   164.55s] SW       > SYST:ERR?
+[   164.56s] SW       < 0,"No error"
+[   164.56s] SG       > FREQ 14000000000
+[   164.56s] SG       > POW -25.0
+[   164.56s] SG       > OUTP ON
+[   164.56s] PM       > SENS1:FREQ 14000000000;:SENS2:FREQ 14000000000
+[   164.56s] PM       > READ2?
+[   164.57s] PM       < -17.741784
+[   164.57s] PM       > READ1?
+[   164.57s] PM       < -40.744476
+[   164.57s] SW       > ROUT:PATH B,1
+[   164.58s] SW       > SYST:ERR?
+[   164.59s] SW       < 0,"No error"
+[   164.59s] SA       > INP:ATT 10
+[   164.59s] SA       > CONF:SAN
+[   164.59s] SA       > FREQ:CENT 14000000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[   164.59s] SA       > INIT
+[   164.59s] SA       ! retry 1/2: VI_ERROR_TMO (-1073807339): Timeout expired before operation completed.
+[   164.60s] SA       > *OPC?
+[   164.65s] SA       < 1
+[   164.65s] SA       > CALC1:MARK1:MAX
+[   164.65s] SA       > CALC1:MARK1:Y?
+[   164.65s] SA       < -40.599810
+[   164.65s] SG       > OUTP OFF
+[   164.65s] SW       > ROUT:PATH B,2
+[   164.67s] SW       > SYST:ERR?
+[   164.67s] SW       < 0,"No error"
+[   164.67s] SG       > FREQ 16000000000
+[   164.68s] SG       > POW -25.0
+[   164.68s] SG       > OUTP ON
+[   164.68s] PM       > SENS1:FREQ 16000000000;:SENS2:FREQ 16000000000
+[   164.68s] PM       > READ2?
+[   164.68s] PM       < -18.302557
+[   164.68s] PM       > READ1?
+[   164.69s] PM       < -41.450494
+[   164.69s] SW       > ROUT:PATH B,1
+[   164.70s] SW       > SYST:ERR?
+[   164.70s] SW       < 0,"No error"
+[   164.70s] SA       > INP:ATT 10
+[   164.71s] SA       > CONF:SAN
+[   164.71s] SA       > FREQ:CENT 16000000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[   164.71s] SA       > INIT
+[   164.71s] SA       > *OPC?
+[   164.76s] SA       < 1
+[   164.76s] SA       > CALC1:MARK1:MAX
+[   164.77s] SA       > CALC1:MARK1:Y?
+[   164.77s] SA       < -41.402866
+[   164.77s] SG       > OUTP OFF
+[   164.77s] SW       > ROUT:PATH B,2
+[   164.79s] SW       > SYST:ERR?
+[   164.79s] SW       < 0,"No error"
+[   164.79s] SG       > FREQ 18000000000
+[   164.79s] SG       > POW -25.0
+[   164.79s] SG       > OUTP ON
+[   164.80s] PM       > SENS1:FREQ 18000000000;:SENS2:FREQ 18000000000
+[   164.80s] PM       > READ2?
+[   164.80s] PM       < -18.423737
+[   164.80s] PM       > READ1?
+[   164.80s] PM       < -41.436425
+[   164.80s] SW       > ROUT:PATH B,1
+[   164.82s] SW       > SYST:ERR?
+[   164.82s] SW       < 0,"No error"
+[   164.82s] SA       > INP:ATT 10
+[   164.82s] SA       > CONF:SAN
+[   164.82s] SA       > FREQ:CENT 18000000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[   164.83s] SA       > INIT
+[   164.83s] SA       > *OPC?
+[   164.88s] SA       < 1
+[   164.88s] SA       > CALC1:MARK1:MAX
+[   164.88s] SA       > CALC1:MARK1:Y?
+[   164.88s] SA       < -41.375342
+[   164.88s] SG       > OUTP OFF
+[   164.89s] PM       > SYST:ERR?
+[   164.89s] PM       < 0,"No error"
+[   164.89s] SA       > SYST:ERR?
+[   164.89s] SA       < 0,"No error"
+[   164.89s] SW       > ROUT:PATH B,2
+[   164.91s] SW       > ROUT:PATH D,1
+[   164.92s] SW       > SYST:ERR?
+[   164.93s] SW       < 0,"No error"
+[   164.93s] SW       > SYST:ERR?
+[   164.93s] SW       < 0,"No error"
+[   164.93s] SW       > SYST:ERR?
+[   164.93s] SW       < 0,"No error"
+[   164.93s] PM       > COUP:FACT?
+[   164.93s] PM       < 20.000000
+[   164.93s] PM       > SENS1:FREQ 6000000000;:SENS2:FREQ 6000000000
+[   164.93s] SG       > FREQ 6000000000
+[   164.94s] SG       > POW:MAX?
+[   164.94s] SG       < 18.000000
+[   164.94s] SG       > POW -24.75
+[   164.94s] SG       > OUTP ON
+[   164.94s] SG       > SYST:ERR?
+[   164.94s] SG       < 0,"No error"
+[   164.94s] PM       > READ1?
+[   164.95s] PM       < -20.189643
+[   164.95s] PM       > READ2?
+[   164.95s] PM       < -16.000729
+[   164.95s] SG       > FREQ 6000000000
+[   164.95s] SG       > POW:MAX?
+[   164.95s] SG       < 18.000000
+[   164.95s] SG       > POW -4.75
+[   164.95s] SG       > SYST:ERR?
+[   164.96s] SG       < 0,"No error"
+[   164.96s] PM       > READ1?
+[   164.96s] PM       < -4.204985
+[   164.96s] PM       > COUP:FACT?
+[   164.96s] PM       < 20.000000
+[   164.96s] PM       > SENS1:FREQ 8000000000;:SENS2:FREQ 8000000000
+[   164.96s] SG       > FREQ 8000000000
+[   164.96s] SG       > POW:MAX?
+[   164.97s] SG       < 18.000000
+[   164.97s] SG       > POW -24.40
+[   164.97s] SG       > SYST:ERR?
+[   164.97s] SG       < 0,"No error"
+[   164.97s] PM       > READ1?
+[   164.97s] PM       < -20.237258
+[   164.97s] PM       > READ2?
+[   164.97s] PM       < -16.001318
+[   164.97s] SG       > FREQ 8000000000
+[   164.98s] SG       > POW:MAX?
+[   164.98s] SG       < 18.000000
+[   164.98s] SG       > POW -4.40
+[   164.98s] SG       > SYST:ERR?
+[   164.98s] SG       < 0,"No error"
+[   164.98s] PM       > READ1?
+[   164.98s] PM       < -4.410999
+[   164.98s] PM       > COUP:FACT?
+[   164.99s] PM       < 20.000000
+[   164.99s] PM       > SENS1:FREQ 10000000000;:SENS2:FREQ 10000000000
+[   164.99s] SG       > FREQ 10000000000
+[   164.99s] SG       > POW:MAX?
+[   164.99s] SG       < 18.000000
+[   164.99s] SG       > POW -24.18
+[   164.99s] SG       > SYST:ERR?
+[   165.00s] SG       < 0,"No error"
+[   165.00s] PM       > READ1?
+[   165.00s] PM       < -20.210391
+[   165.00s] PM       > READ2?
+[   165.00s] PM       < -16.000251
+[   165.00s] SG       > FREQ 10000000000
+[   165.00s] SG       > POW:MAX?
+[   165.00s] SG       < 18.000000
+[   165.00s] SG       > POW -4.18
+[   165.01s] SG       > SYST:ERR?
+[   165.01s] SG       < 0,"No error"
+[   165.01s] PM       > READ1?
+[   165.01s] PM       < -4.401723
+[   165.01s] PM       > COUP:FACT?
+[   165.01s] PM       < 20.000000
+[   165.01s] PM       > SENS1:FREQ 12000000000;:SENS2:FREQ 12000000000
+[   165.01s] SG       > FREQ 12000000000
+[   165.02s] SG       > POW:MAX?
+[   165.02s] SG       < 18.000000
+[   165.02s] SG       > POW -23.57
+[   165.02s] SG       > SYST:ERR?
+[   165.02s] SG       < 0,"No error"
+[   165.02s] PM       > READ1?
+[   165.02s] PM       < -20.417426
+[   165.02s] PM       > READ2?
+[   165.03s] PM       < -16.001200
+[   165.03s] SG       > FREQ 12000000000
+[   165.03s] SG       > POW:MAX?
+[   165.03s] SG       < 18.000000
+[   165.03s] SG       > POW -3.57
+[   165.03s] SG       > SYST:ERR?
+[   165.03s] SG       < 0,"No error"
+[   165.03s] PM       > READ1?
+[   165.04s] PM       < -4.617078
+[   165.04s] PM       > COUP:FACT?
+[   165.04s] PM       < 20.000000
+[   165.04s] PM       > SENS1:FREQ 14000000000;:SENS2:FREQ 14000000000
+[   165.04s] SG       > FREQ 14000000000
+[   165.04s] SG       > POW:MAX?
+[   165.04s] SG       < 18.000000
+[   165.04s] SG       > POW -23.26
+[   165.05s] SG       > SYST:ERR?
+[   165.05s] SG       < 0,"No error"
+[   165.05s] PM       > READ1?
+[   165.05s] PM       < -20.288903
+[   165.05s] PM       > READ2?
+[   165.05s] PM       < -15.997353
+[   165.05s] SG       > FREQ 14000000000
+[   165.05s] SG       > POW:MAX?
+[   165.06s] SG       < 18.000000
+[   165.06s] SG       > POW -3.26
+[   165.06s] SG       > SYST:ERR?
+[   165.06s] SG       < 0,"No error"
+[   165.06s] PM       > READ1?
+[   165.06s] PM       < -4.490319
+[   165.06s] PM       > COUP:FACT?
+[   165.06s] PM       < 20.000000
+[   165.06s] PM       > SENS1:FREQ 16000000000;:SENS2:FREQ 16000000000
+[   165.07s] SG       > FREQ 16000000000
+[   165.07s] SG       > POW:MAX?
+[   165.07s] SG       < 18.000000
+[   165.07s] SG       > POW -22.70
+[   165.07s] SG       > SYST:ERR?
+[   165.07s] SG       < 0,"No error"
+[   165.07s] PM       > READ1?
+[   165.08s] PM       < -20.488741
+[   165.08s] PM       > READ2?
+[   165.08s] PM       < -15.993502
+[   165.08s] SG       > FREQ 16000000000
+[   165.08s] SG       > POW:MAX?
+[   165.08s] SG       < 18.000000
+[   165.08s] SG       > POW -2.70
+[   165.08s] SG       > SYST:ERR?
+[   165.09s] SG       < 0,"No error"
+[   165.09s] PM       > READ1?
+[   165.09s] PM       < -4.653268
+[   165.09s] PM       > COUP:FACT?
+[   165.09s] PM       < 20.000000
+[   165.09s] PM       > SENS1:FREQ 18000000000;:SENS2:FREQ 18000000000
+[   165.09s] SG       > FREQ 18000000000
+[   165.09s] SG       > POW:MAX?
+[   165.10s] SG       < 18.000000
+[   165.10s] SG       > POW -22.58
+[   165.10s] SG       > SYST:ERR?
+[   165.10s] SG       < 0,"No error"
+[   165.10s] PM       > READ1?
+[   165.10s] PM       < -20.579337
+[   165.10s] PM       > READ2?
+[   165.10s] PM       < -15.994243
+[   165.10s] SG       > FREQ 18000000000
+[   165.11s] SG       > POW:MAX?
+[   165.11s] SG       < 18.000000
+[   165.11s] SG       > POW -2.58
+[   165.11s] SG       > SYST:ERR?
+[   165.11s] SG       < 0,"No error"
+[   165.11s] PM       > READ1?
+[   165.11s] PM       < -4.608926
+[   165.11s] SG       > OUTP OFF
+[   165.12s] SG       > OUTP OFF
+[   165.12s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[   165.12s] DUTCTRL  > TEMP:BOAR?
+[   165.12s] DUTCTRL  < 25.11
+[   165.12s] SG       > OUTP OFF
+[   165.12s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[   165.13s] PSU      > MEAS:VOLT? (@3)
+[   165.13s] PSU      < 28.000014
+[   165.13s] PSU      > MEAS:CURR? (@3)
+[   165.13s] PSU      < 0.679400
+[   165.13s] SG       > OUTP OFF
+[   165.13s] SW       > SYST:ERR?
+[   165.13s] SW       < 0,"No error"
+[   165.13s] SG       > FREQ 12000000000
+[   165.14s] SG       > POW:MAX?
+[   165.14s] SG       < 18.000000
+[   165.14s] SG       > FREQ 12000000000
+[   165.14s] SG       > POW:MAX?
+[   165.14s] SG       < 18.000000
+[   165.14s] SW       > SYST:ERR?
+[   165.14s] SW       < 0,"No error"
+[   165.14s] AGENT    ! WARN Path-loss calibration run automatically (4 frequencies, pad 40 dB, booster)
+[   165.14s] SG       > OUTP OFF
+[   165.15s] SW       > ROUT:PATH D,2
+[   165.16s] SW       > SYST:ERR?
+[   165.17s] SW       < 0,"No error"
+[   165.17s] TUNER    > TUN1:INIT;:TUN2:INIT
+[   165.17s] TUNER    > *OPC?
+[   167.17s] TUNER    < 1
+[   167.17s] PM       > CAL1:ZERO:AUTO ONCE
+[   175.17s] PM       > CAL2:ZERO:AUTO ONCE
+[   183.17s] PM       > SYST:ERR?
+[   183.18s] PM       < 0,"No error"
+[   183.18s] PM       > COUP:FACT?
+[   183.18s] PM       < 20.000000
+[   183.18s] SG       > POW -25.0
+[   183.18s] SW       > SYST:ERR?
+[   183.18s] SW       < 0,"No error"
+[   183.18s] SG       > FREQ 8400000000
+[   183.18s] SG       > POW -25.0
+[   183.19s] SG       > OUTP ON
+[   183.19s] PM       > SENS1:FREQ 8400000000;:SENS2:FREQ 8400000000
+[   183.19s] PM       > READ2?
+[   183.19s] PM       < -16.617525
+[   183.19s] PM       > READ1?
+[   183.19s] PM       < -39.528490
+[   183.19s] SW       > ROUT:PATH B,1
+[   183.21s] SW       > SYST:ERR?
+[   183.21s] SW       < 0,"No error"
+[   183.21s] SA       > INP:ATT 10
+[   183.21s] SA       > CONF:SAN
+[   183.22s] SA       > FREQ:CENT 8400000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[   183.22s] SA       > INIT
+[   183.22s] SA       > *OPC?
+[   183.27s] SA       < 1
+[   183.27s] SA       > CALC1:MARK1:MAX
+[   183.27s] SA       > CALC1:MARK1:Y?
+[   183.28s] SA       < -39.217479
+[   183.28s] SG       > OUTP OFF
+[   183.28s] SW       > ROUT:PATH B,2
+[   183.30s] SW       > SYST:ERR?
+[   183.30s] SW       < 0,"No error"
+[   183.30s] SG       > FREQ 10200000000
+[   183.30s] SG       > POW -25.0
+[   183.30s] SG       > OUTP ON
+[   183.30s] PM       > SENS1:FREQ 10200000000;:SENS2:FREQ 10200000000
+[   183.31s] PM       > READ2?
+[   183.31s] PM       < -16.884481
+[   183.31s] PM       > READ1?
+[   183.31s] PM       < -39.817349
+[   183.31s] SW       > ROUT:PATH B,1
+[   183.33s] SW       > SYST:ERR?
+[   183.33s] SW       < 0,"No error"
+[   183.33s] SA       > INP:ATT 10
+[   183.33s] SA       > CONF:SAN
+[   183.33s] SA       > FREQ:CENT 10200000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[   183.33s] SA       > INIT
+[   183.34s] SA       > *OPC?
+[   183.39s] SA       < 1
+[   183.39s] SA       > CALC1:MARK1:MAX
+[   183.39s] SA       > CALC1:MARK1:Y?
+[   183.39s] SA       < -39.552875
+[   183.39s] SG       > OUTP OFF
+[   183.39s] SW       > ROUT:PATH B,2
+[   183.41s] SW       > SYST:ERR?
+[   183.41s] SW       < 0,"No error"
+[   183.41s] SG       > FREQ 13800000000
+[   183.42s] SG       > POW -25.0
+[   183.42s] SG       > OUTP ON
+[   183.42s] PM       > SENS1:FREQ 13800000000;:SENS2:FREQ 13800000000
+[   183.42s] PM       > READ2?
+[   183.42s] PM       < -17.721931
+[   183.42s] PM       > READ1?
+[   183.43s] PM       < -40.731856
+[   183.43s] SW       > ROUT:PATH B,1
+[   183.44s] SW       > SYST:ERR?
+[   183.44s] SW       < 0,"No error"
+[   183.44s] SA       > INP:ATT 10
+[   183.45s] SA       > CONF:SAN
+[   183.45s] SA       > FREQ:CENT 13800000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[   183.45s] SA       > INIT
+[   183.45s] SA       > *OPC?
+[   183.50s] SA       < 1
+[   183.50s] SA       > CALC1:MARK1:MAX
+[   183.51s] SA       > CALC1:MARK1:Y?
+[   183.51s] SA       < -40.603423
+[   183.51s] SG       > OUTP OFF
+[   183.51s] SW       > ROUT:PATH B,2
+[   183.53s] SW       > SYST:ERR?
+[   183.53s] SW       < 0,"No error"
+[   183.53s] SG       > FREQ 15600000000
+[   183.53s] SG       > POW -25.0
+[   183.53s] SG       > OUTP ON
+[   183.54s] PM       > SENS1:FREQ 15600000000;:SENS2:FREQ 15600000000
+[   183.54s] PM       > READ2?
+[   183.54s] PM       < -18.156092
+[   183.54s] PM       > READ1?
+[   183.54s] PM       < -41.238052
+[   183.54s] SW       > ROUT:PATH B,1
+[   183.56s] SW       > SYST:ERR?
+[   183.56s] SW       < 0,"No error"
+[   183.56s] SA       > INP:ATT 10
+[   183.56s] SA       > CONF:SAN
+[   183.56s] SA       > FREQ:CENT 15600000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[   183.57s] SA       > INIT
+[   183.57s] SA       > *OPC?
+[   183.62s] SA       < 1
+[   183.62s] SA       > CALC1:MARK1:MAX
+[   183.62s] SA       > CALC1:MARK1:Y?
+[   183.62s] SA       < -41.196491
+[   183.62s] SG       > OUTP OFF
+[   183.63s] PM       > SYST:ERR?
+[   183.63s] PM       < 0,"No error"
+[   183.63s] SA       > SYST:ERR?
+[   183.63s] SA       < 0,"No error"
+[   183.63s] SW       > ROUT:PATH B,2
+[   183.65s] SW       > ROUT:PATH D,1
+[   183.66s] SW       > SYST:ERR?
+[   183.67s] SW       < 0,"No error"
+[   183.67s] SW       > SYST:ERR?
+[   183.67s] SW       < 0,"No error"
+[   183.67s] SW       > ROUT:PATH B,1
+[   183.69s] SW       > SYST:ERR?
+[   183.69s] SW       < 0,"No error"
+[   183.69s] SA       > CONF:HARM;:FREQ:CENT 12000000000;:BAND 100kHz;:HARM:NUMB 3;:INP:ATT 10;:INP:GAIN:STAT OFF
+[   183.69s] SG       > FREQ 12000000000
+[   183.69s] SG       > POW:MAX?
+[   183.69s] SG       < 18.000000
+[   183.69s] SG       > POW -7.57
+[   183.70s] SG       > OUTP ON
+[   183.70s] SG       > SYST:ERR?
+[   183.70s] SG       < 0,"No error"
+[   183.70s] SA       > READ:HARM?
+[   183.90s] SA       < -7.002176E+00,-1.599312E+01,-2.085644E+01
+[   183.90s] SG       > OUTP OFF
+[   183.90s] AGENT    ! WARN Harmonic path loss is extrapolated from the fundamental-band calibration as a+b√f (about ±1 dB uncertainty)
+[   183.90s] SG       > OUTP OFF
+[   183.91s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[   183.91s] DUTCTRL  > TEMP:BOAR?
+[   183.91s] DUTCTRL  < 25.26
+[   183.91s] SG       > OUTP OFF
+[   183.91s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[   183.91s] PSU      > MEAS:VOLT? (@3)
+[   183.92s] PSU      < 27.999841
+[   183.92s] PSU      > MEAS:CURR? (@3)
+[   183.92s] PSU      < 0.679405
+[   183.92s] SG       > OUTP OFF
+[   183.92s] SW       > SYST:ERR?
+[   183.92s] SW       < 0,"No error"
+[   183.92s] SG       > FREQ 12000000000
+[   183.92s] SG       > POW:MAX?
+[   183.93s] SG       < 18.000000
+[   183.93s] SG       > FREQ 12000000000
+[   183.93s] SG       > POW:MAX?
+[   183.93s] SG       < 18.000000
+[   183.93s] SW       > SYST:ERR?
+[   183.93s] SW       < 0,"No error"
+[   183.93s] SW       > SYST:ERR?
+[   183.93s] SW       < 0,"No error"
+[   183.93s] SW       > SYST:ERR?
+[   183.94s] SW       < 0,"No error"
+[   183.94s] SG       > RAD:MOD:TYPE QAM64;:RAD:MOD:BAND 1e+08;:RAD:MOD ON
+[   183.94s] SA       > FREQ:CENT 12000000000;:EVM:MOD QAM64;:ACP:CARR:BAND 9.5e+07;:ACP:OFFS 1e+08;:INP:ATT 10
+[   183.94s] SG       > FREQ 12000000000
+[   183.94s] SG       > POW:MAX?
+[   183.94s] SG       < 18.000000
+[   183.94s] SG       > POW -27.57
+[   183.95s] SG       > OUTP ON
+[   183.95s] SG       > SYST:ERR?
+[   183.95s] SG       < 0,"No error"
+[   183.95s] SA       > READ:EVM?
+[   184.15s] SA       < 1.415060E+00,4.692107E+00,3.698450E+01,-2.416591E+01
+[   184.15s] SA       > READ:ACP?
+[   184.35s] SA       < -2.415472E+01,-4.298562E+01,-4.322284E+01
+[   184.35s] SG       > FREQ 12000000000
+[   184.36s] SG       > POW:MAX?
+[   184.36s] SG       < 18.000000
+[   184.36s] SG       > POW -25.57
+[   184.36s] SG       > SYST:ERR?
+[   184.36s] SG       < 0,"No error"
+[   184.36s] SA       > READ:EVM?
+[   184.56s] SA       < 2.066234E+00,6.640844E+00,3.369641E+01,-2.227105E+01
+[   184.56s] SA       > READ:ACP?
+[   184.77s] SA       < -2.230680E+01,-4.022998E+01,-4.053087E+01
+[   184.77s] SG       > FREQ 12000000000
+[   184.77s] SG       > POW:MAX?
+[   184.77s] SG       < 18.000000
+[   184.77s] SG       > POW -23.57
+[   184.77s] SG       > SYST:ERR?
+[   184.77s] SG       < 0,"No error"
+[   184.77s] SA       > READ:EVM?
+[   184.98s] SA       < 3.093589E+00,9.985717E+00,3.019075E+01,-2.045789E+01
+[   184.98s] SA       > READ:ACP?
+[   185.18s] SA       < -2.047693E+01,-3.685933E+01,-3.716324E+01
+[   185.18s] SG       > FREQ 12000000000
+[   185.18s] SG       > POW:MAX?
+[   185.18s] SG       < 18.000000
+[   185.18s] SG       > POW -21.57
+[   185.18s] SG       > SYST:ERR?
+[   185.19s] SG       < 0,"No error"
+[   185.19s] SA       > READ:EVM?
+[   185.39s] SA       < 4.467200E+00,1.441055E+01,2.699929E+01,-1.868230E+01
+[   185.39s] SA       > READ:ACP?
+[   185.59s] SA       < -1.870184E+01,-3.362974E+01,-3.390237E+01
+[   185.59s] SG       > FREQ 12000000000
+[   185.59s] SG       > POW:MAX?
+[   185.59s] SG       < 18.000000
+[   185.59s] SG       > POW -19.57
+[   185.60s] SG       > SYST:ERR?
+[   185.60s] SG       < 0,"No error"
+[   185.60s] SA       > READ:EVM?
+[   185.80s] SA       < 5.950862E+00,1.806654E+01,2.450840E+01,-1.704662E+01
+[   185.80s] SA       > READ:ACP?
+[   186.00s] SA       < -1.705321E+01,-3.099315E+01,-3.121978E+01
+[   186.00s] SG       > FREQ 12000000000
+[   186.00s] SG       > POW:MAX?
+[   186.01s] SG       < 18.000000
+[   186.01s] SG       > POW -17.57
+[   186.01s] SG       > SYST:ERR?
+[   186.01s] SG       < 0,"No error"
+[   186.01s] SA       > READ:EVM?
+[   186.21s] SA       < 7.056417E+00,2.108348E+01,2.302832E+01,-1.544532E+01
+[   186.21s] SA       > READ:ACP?
+[   186.41s] SA       < -1.547219E+01,-2.925476E+01,-2.942559E+01
+[   186.41s] SG       > FREQ 12000000000
+[   186.42s] SG       > POW:MAX?
+[   186.42s] SG       < 18.000000
+[   186.42s] SG       > POW -15.57
+[   186.42s] SG       > SYST:ERR?
+[   186.42s] SG       < 0,"No error"
+[   186.42s] SA       > READ:EVM?
+[   186.62s] SA       < 7.352360E+00,2.207852E+01,2.267146E+01,-1.393111E+01
+[   186.62s] SA       > READ:ACP?
+[   186.83s] SA       < -1.393273E+01,-2.855940E+01,-2.866497E+01
+[   186.83s] SG       > FREQ 12000000000
+[   186.83s] SG       > POW:MAX?
+[   186.83s] SG       < 18.000000
+[   186.83s] SG       > POW -13.57
+[   186.83s] SG       > SYST:ERR?
+[   186.83s] SG       < 0,"No error"
+[   186.83s] SA       > READ:EVM?
+[   187.04s] SA       < 7.046675E+00,2.150789E+01,2.304032E+01,-1.229604E+01
+[   187.04s] SA       > READ:ACP?
+[   187.24s] SA       < -1.233883E+01,-2.867715E+01,-2.875261E+01
+[   187.24s] SG       > FREQ 12000000000
+[   187.24s] SG       > POW:MAX?
+[   187.24s] SG       < 18.000000
+[   187.24s] SG       > POW -11.57
+[   187.24s] SG       > SYST:ERR?
+[   187.25s] SG       < 0,"No error"
+[   187.25s] SA       > READ:EVM?
+[   187.45s] SA       < 7.243494E+00,2.344959E+01,2.280104E+01,-1.069334E+01
+[   187.45s] SA       > READ:ACP?
+[   187.65s] SA       < -1.071473E+01,-2.862573E+01,-2.876602E+01
+[   187.65s] SG       > FREQ 12000000000
+[   187.65s] SG       > POW:MAX?
+[   187.65s] SG       < 18.000000
+[   187.65s] SG       > POW -9.57
+[   187.66s] SG       > SYST:ERR?
+[   187.66s] SG       < 0,"No error"
+[   187.66s] SA       > READ:EVM?
+[   187.86s] SA       < 9.092274E+00,2.778406E+01,2.082655E+01,-9.162426E+00
+[   187.86s] SA       > READ:ACP?
+[   188.06s] SA       < -9.179974E+00,-2.712016E+01,-2.735135E+01
+[   188.06s] SG       > FREQ 12000000000
+[   188.06s] SG       > POW:MAX?
+[   188.07s] SG       < 18.000000
+[   188.07s] SG       > POW -7.57
+[   188.07s] SG       > SYST:ERR?
+[   188.07s] SG       < 0,"No error"
+[   188.07s] SA       > READ:EVM?
+[   188.27s] SA       < 1.250777E+01,3.782335E+01,1.805640E+01,-7.836109E+00
+[   188.27s] SA       > READ:ACP?
+[   188.47s] SA       < -7.857467E+00,-2.454003E+01,-2.478957E+01
+[   188.47s] SG       > OUTP OFF
+[   188.48s] SG       > RAD:MOD OFF
+[   188.48s] SA       > SYST:ERR?
+[   188.48s] SA       < 0,"No error"
+[   188.48s] SG       > OUTP OFF
+[   188.48s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[   188.48s] DUTCTRL  > TEMP:BOAR?
+[   188.49s] DUTCTRL  < 25.18
+[   188.49s] SG       > OUTP OFF
+[   188.49s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[   188.49s] PSU      > MEAS:VOLT? (@3)
+[   188.49s] PSU      < 28.000019
+[   188.49s] PSU      > MEAS:CURR? (@3)
+[   188.49s] PSU      < 0.679397
+[   188.49s] SG       > OUTP OFF
+[   188.50s] SW       > SYST:ERR?
+[   188.50s] SW       < 0,"No error"
+[   188.50s] SG       > FREQ 12000000000
+[   188.50s] SG       > POW:MAX?
+[   188.50s] SG       < 18.000000
+[   188.50s] SG       > FREQ 12000000000
+[   188.50s] SG       > POW:MAX?
+[   188.51s] SG       < 18.000000
+[   188.51s] SW       > SYST:ERR?
+[   188.51s] SW       < 0,"No error"
+[   188.51s] SW       > SYST:ERR?
+[   188.51s] SW       < 0,"No error"
+[   188.51s] SW       > ROUT:PATH B,2
+[   188.53s] SW       > SYST:ERR?
+[   188.53s] SW       < 0,"No error"
+[   188.53s] TUNER    > TUN1:FREQ 12000000000;:TUN2:FREQ 12000000000;:TUN1:INIT;:TUN2:INIT
+[   188.53s] TUNER    > *OPC?
+[   190.53s] TUNER    < 1
+[   190.53s] TUNER    > TUN2:LOSS?
+[   190.53s] TUNER    < 0.325625
+[   190.53s] PM       > COUP:FACT?
+[   190.54s] PM       < 20.000000
+[   190.54s] PM       > SENS1:FREQ 12000000000;:SENS2:FREQ 12000000000
+[   190.54s] SG       > OUTP OFF
+[   190.54s] TUNER    > TUN2:GAMM 0.000,0.0
+[   190.54s] TUNER    > *OPC?
+[   191.04s] TUNER    < 1
+[   191.04s] TUNER    > TUN2:GAMM?
+[   191.05s] TUNER    < 0.0000,0.00
+[   191.05s] TUNER    > TUN2:LOSS?
+[   191.05s] TUNER    < 0.325625
+[   191.05s] SG       > FREQ 12000000000
+[   191.05s] SG       > POW:MAX?
+[   191.05s] SG       < 18.000000
+[   191.05s] SG       > POW -6.57
+[   191.05s] SG       > OUTP ON
+[   191.06s] SG       > SYST:ERR?
+[   191.06s] SG       < 0,"No error"
+[   191.06s] PM       > READ2?
+[   191.06s] PM       < 0.997776
+[   191.06s] PM       > READ1?
+[   191.06s] PM       < -6.254520
+[   191.06s] PSU      > MEAS:VOLT? (@3)
+[   191.06s] PSU      < 28.000017
+[   191.06s] PSU      > MEAS:CURR? (@3)
+[   191.07s] PSU      < 1.041865
+[   191.07s] SG       > OUTP OFF
+[   191.07s] TUNER    > TUN2:GAMM 0.150,0.0
+[   191.07s] TUNER    > *OPC?
+[   191.78s] TUNER    < 1
+[   191.78s] TUNER    > TUN2:GAMM?
+[   191.79s] TUNER    < 0.1407,-0.85
+[   191.79s] TUNER    > TUN2:LOSS?
+[   191.79s] TUNER    < 0.341466
+[   191.79s] SG       > FREQ 12000000000
+[   191.79s] SG       > POW:MAX?
+[   191.79s] SG       < 18.000000
+[   191.79s] SG       > POW -6.57
+[   191.79s] SG       > OUTP ON
+[   191.80s] SG       > SYST:ERR?
+[   191.80s] SG       < 0,"No error"
+[   191.80s] PM       > READ2?
+[   191.80s] PM       < 1.006699
+[   191.80s] PM       > READ1?
+[   191.80s] PM       < -6.380012
+[   191.80s] PSU      > MEAS:VOLT? (@3)
+[   191.80s] PSU      < 27.999991
+[   191.80s] PSU      > MEAS:CURR? (@3)
+[   191.81s] PSU      < 0.993145
+[   191.81s] SG       > OUTP OFF
+[   191.81s] TUNER    > TUN2:GAMM 0.150,30.0
+[   191.81s] TUNER    > *OPC?
+[   192.41s] TUNER    < 1
+[   192.41s] TUNER    > TUN2:GAMM?
+[   192.42s] TUNER    < 0.1502,26.06
+[   192.42s] TUNER    > TUN2:LOSS?
+[   192.42s] TUNER    < 0.343670
+[   192.42s] SG       > FREQ 12000000000
+[   192.42s] SG       > POW:MAX?
+[   192.42s] SG       < 18.000000
+[   192.42s] SG       > POW -6.57
+[   192.42s] SG       > OUTP ON
+[   192.43s] SG       > SYST:ERR?
+[   192.43s] SG       < 0,"No error"
+[   192.43s] PM       > READ2?
+[   192.43s] PM       < 1.002749
+[   192.43s] PM       > READ1?
+[   192.43s] PM       < -6.274387
+[   192.43s] PSU      > MEAS:VOLT? (@3)
+[   192.43s] PSU      < 28.000015
+[   192.43s] PSU      > MEAS:CURR? (@3)
+[   192.44s] PSU      < 0.991700
+[   192.44s] SG       > OUTP OFF
+[   192.44s] TUNER    > TUN2:GAMM 0.150,60.0
+[   192.44s] TUNER    > *OPC?
+[   193.08s] TUNER    < 1
+[   193.08s] TUNER    > TUN2:GAMM?
+[   193.08s] TUNER    < 0.1446,62.18
+[   193.08s] TUNER    > TUN2:LOSS?
+[   193.08s] TUNER    < 0.342359
+[   193.08s] SG       > FREQ 12000000000
+[   193.09s] SG       > POW:MAX?
+[   193.09s] SG       < 18.000000
+[   193.09s] SG       > POW -6.57
+[   193.09s] SG       > OUTP ON
+[   193.09s] SG       > SYST:ERR?
+[   193.09s] SG       < 0,"No error"
+[   193.09s] PM       > READ2?
+[   193.10s] PM       < 0.999420
+[   193.10s] PM       > READ1?
+[   193.10s] PM       < -6.125210
+[   193.10s] PSU      > MEAS:VOLT? (@3)
+[   193.10s] PSU      < 28.000088
+[   193.10s] PSU      > MEAS:CURR? (@3)
+[   193.10s] PSU      < 1.016198
+[   193.10s] SG       > OUTP OFF
+[   193.10s] TUNER    > TUN2:GAMM 0.150,90.0
+[   193.11s] TUNER    > *OPC?
+[   193.70s] TUNER    < 1
+[   193.70s] TUNER    > TUN2:GAMM?
+[   193.70s] TUNER    < 0.1380,86.23
+[   193.70s] TUNER    > TUN2:LOSS?
+[   193.70s] TUNER    < 0.340856
+[   193.70s] SG       > FREQ 12000000000
+[   193.70s] SG       > POW:MAX?
+[   193.70s] SG       < 18.000000
+[   193.70s] SG       > POW -6.57
+[   193.71s] SG       > OUTP ON
+[   193.71s] SG       > SYST:ERR?
+[   193.71s] SG       < 0,"No error"
+[   193.71s] PM       > READ2?
+[   193.71s] PM       < 0.998536
+[   193.71s] PM       > READ1?
+[   193.71s] PM       < -6.143482
+[   193.71s] PSU      > MEAS:VOLT? (@3)
+[   193.72s] PSU      < 28.000107
+[   193.72s] PSU      > MEAS:CURR? (@3)
+[   193.72s] PSU      < 1.036282
+[   193.72s] SG       > OUTP OFF
+[   193.72s] TUNER    > TUN2:GAMM 0.150,120.0
+[   193.72s] TUNER    > *OPC?
+[   194.35s] TUNER    < 1
+[   194.35s] TUNER    > TUN2:GAMM?
+[   194.35s] TUNER    < 0.1517,119.80
+[   194.35s] TUNER    > TUN2:LOSS?
+[   194.36s] TUNER    < 0.344023
+[   194.36s] SG       > FREQ 12000000000
+[   194.36s] SG       > POW:MAX?
+[   194.36s] SG       < 18.000000
+[   194.36s] SG       > POW -6.57
+[   194.36s] SG       > OUTP ON
+[   194.36s] SG       > SYST:ERR?
+[   194.37s] SG       < 0,"No error"
+[   194.37s] PM       > READ2?
+[   194.37s] PM       < 0.995161
+[   194.37s] PM       > READ1?
+[   194.37s] PM       < -6.293091
+[   194.37s] PSU      > MEAS:VOLT? (@3)
+[   194.37s] PSU      < 28.000021
+[   194.37s] PSU      > MEAS:CURR? (@3)
+[   194.37s] PSU      < 1.061844
+[   194.37s] SG       > OUTP OFF
+[   194.38s] TUNER    > TUN2:GAMM 0.150,150.0
+[   194.38s] TUNER    > *OPC?
+[   194.99s] TUNER    < 1
+[   194.99s] TUNER    > TUN2:GAMM?
+[   195.00s] TUNER    < 0.1402,149.98
+[   195.00s] TUNER    > TUN2:LOSS?
+[   195.00s] TUNER    < 0.341359
+[   195.00s] SG       > FREQ 12000000000
+[   195.00s] SG       > POW:MAX?
+[   195.00s] SG       < 18.000000
+[   195.00s] SG       > POW -6.57
+[   195.00s] SG       > OUTP ON
+[   195.01s] SG       > SYST:ERR?
+[   195.01s] SG       < 0,"No error"
+[   195.01s] PM       > READ2?
+[   195.01s] PM       < 0.993178
+[   195.01s] PM       > READ1?
+[   195.01s] PM       < -6.467035
+[   195.01s] PSU      > MEAS:VOLT? (@3)
+[   195.01s] PSU      < 28.000116
+[   195.01s] PSU      > MEAS:CURR? (@3)
+[   195.02s] PSU      < 1.073900
+[   195.02s] SG       > OUTP OFF
+[   195.02s] TUNER    > TUN2:GAMM 0.150,180.0
+[   195.02s] TUNER    > *OPC?
+[   195.64s] TUNER    < 1
+[   195.64s] TUNER    > TUN2:GAMM?
+[   195.64s] TUNER    < 0.1599,178.81
+[   195.64s] TUNER    > TUN2:LOSS?
+[   195.64s] TUNER    < 0.346092
+[   195.64s] SG       > FREQ 12000000000
+[   195.64s] SG       > POW:MAX?
+[   195.65s] SG       < 18.000000
+[   195.65s] SG       > POW -6.57
+[   195.65s] SG       > OUTP ON
+[   195.65s] SG       > SYST:ERR?
+[   195.65s] SG       < 0,"No error"
+[   195.65s] PM       > READ2?
+[   195.65s] PM       < 0.999289
+[   195.65s] PM       > READ1?
+[   195.66s] PM       < -6.710007
+[   195.66s] PSU      > MEAS:VOLT? (@3)
+[   195.66s] PSU      < 28.000137
+[   195.66s] PSU      > MEAS:CURR? (@3)
+[   195.66s] PSU      < 1.083328
+[   195.66s] SG       > OUTP OFF
+[   195.66s] TUNER    > TUN2:GAMM 0.150,-150.0
+[   195.66s] TUNER    > *OPC?
+[   196.31s] TUNER    < 1
+[   196.31s] TUNER    > TUN2:GAMM?
+[   196.32s] TUNER    < 0.1571,-145.21
+[   196.32s] TUNER    > TUN2:LOSS?
+[   196.32s] TUNER    < 0.345357
+[   196.32s] SG       > FREQ 12000000000
+[   196.32s] SG       > POW:MAX?
+[   196.32s] SG       < 18.000000
+[   196.32s] SG       > POW -6.57
+[   196.32s] SG       > OUTP ON
+[   196.33s] SG       > SYST:ERR?
+[   196.33s] SG       < 0,"No error"
+[   196.33s] PM       > READ2?
+[   196.33s] PM       < 0.998120
+[   196.33s] PM       > READ1?
+[   196.33s] PM       < -6.784258
+[   196.33s] PSU      > MEAS:VOLT? (@3)
+[   196.33s] PSU      < 27.999811
+[   196.33s] PSU      > MEAS:CURR? (@3)
+[   196.34s] PSU      < 1.078238
+[   196.34s] SG       > OUTP OFF
+[   196.34s] TUNER    > TUN2:GAMM 0.150,-120.0
+[   196.34s] TUNER    > *OPC?
+[   196.94s] TUNER    < 1
+[   196.94s] TUNER    > TUN2:GAMM?
+[   196.94s] TUNER    < 0.1440,-120.05
+[   196.94s] TUNER    > TUN2:LOSS?
+[   196.95s] TUNER    < 0.342208
+[   196.95s] SG       > FREQ 12000000000
+[   196.95s] SG       > POW:MAX?
+[   196.95s] SG       < 18.000000
+[   196.95s] SG       > POW -6.57
+[   196.95s] SG       > OUTP ON
+[   196.95s] SG       > SYST:ERR?
+[   196.96s] SG       < 0,"No error"
+[   196.96s] PM       > READ2?
+[   196.96s] PM       < 0.995628
+[   196.96s] PM       > READ1?
+[   196.96s] PM       < -6.719029
+[   196.96s] PSU      > MEAS:VOLT? (@3)
+[   196.96s] PSU      < 28.000015
+[   196.96s] PSU      > MEAS:CURR? (@3)
+[   196.96s] PSU      < 1.066320
+[   196.96s] SG       > OUTP OFF
+[   196.97s] TUNER    > TUN2:GAMM 0.150,-90.0
+[   196.97s] TUNER    > *OPC?
+[   197.57s] TUNER    < 1
+[   197.57s] TUNER    > TUN2:GAMM?
+[   197.57s] TUNER    < 0.1516,-94.04
+[   197.57s] TUNER    > TUN2:LOSS?
+[   197.57s] TUNER    < 0.344018
+[   197.57s] SG       > FREQ 12000000000
+[   197.58s] SG       > POW:MAX?
+[   197.58s] SG       < 18.000000
+[   197.58s] SG       > POW -6.57
+[   197.58s] SG       > OUTP ON
+[   197.58s] SG       > SYST:ERR?
+[   197.58s] SG       < 0,"No error"
+[   197.58s] PM       > READ2?
+[   197.59s] PM       < 0.999900
+[   197.59s] PM       > READ1?
+[   197.59s] PM       < -6.682084
+[   197.59s] PSU      > MEAS:VOLT? (@3)
+[   197.59s] PSU      < 27.999907
+[   197.59s] PSU      > MEAS:CURR? (@3)
+[   197.59s] PSU      < 1.052139
+[   197.59s] SG       > OUTP OFF
+[   197.59s] TUNER    > TUN2:GAMM 0.150,-60.0
+[   197.60s] TUNER    > *OPC?
+[   198.24s] TUNER    < 1
+[   198.24s] TUNER    > TUN2:GAMM?
+[   198.24s] TUNER    < 0.1427,-55.85
+[   198.24s] TUNER    > TUN2:LOSS?
+[   198.25s] TUNER    < 0.341904
+[   198.25s] SG       > FREQ 12000000000
+[   198.25s] SG       > POW:MAX?
+[   198.25s] SG       < 18.000000
+[   198.25s] SG       > POW -6.57
+[   198.25s] SG       > OUTP ON
+[   198.25s] SG       > SYST:ERR?
+[   198.26s] SG       < 0,"No error"
+[   198.26s] PM       > READ2?
+[   198.26s] PM       < 0.995588
+[   198.26s] PM       > READ1?
+[   198.26s] PM       < -6.521372
+[   198.26s] PSU      > MEAS:VOLT? (@3)
+[   198.26s] PSU      < 28.000091
+[   198.26s] PSU      > MEAS:CURR? (@3)
+[   198.26s] PSU      < 1.023809
+[   198.26s] SG       > OUTP OFF
+[   198.27s] TUNER    > TUN2:GAMM 0.150,-30.0
+[   198.27s] TUNER    > *OPC?
+[   198.86s] TUNER    < 1
+[   198.86s] TUNER    > TUN2:GAMM?
+[   198.86s] TUNER    < 0.1480,-32.17
+[   198.86s] TUNER    > TUN2:LOSS?
+[   198.86s] TUNER    < 0.343142
+[   198.86s] SG       > FREQ 12000000000
+[   198.87s] SG       > POW:MAX?
+[   198.87s] SG       < 18.000000
+[   198.87s] SG       > POW -6.57
+[   198.87s] SG       > OUTP ON
+[   198.87s] SG       > SYST:ERR?
+[   198.87s] SG       < 0,"No error"
+[   198.87s] PM       > READ2?
+[   198.88s] PM       < 0.995691
+[   198.88s] PM       > READ1?
+[   198.88s] PM       < -6.476732
+[   198.88s] PSU      > MEAS:VOLT? (@3)
+[   198.88s] PSU      < 28.000058
+[   198.88s] PSU      > MEAS:CURR? (@3)
+[   198.88s] PSU      < 1.005771
+[   198.88s] SG       > OUTP OFF
+[   198.88s] TUNER    > TUN2:GAMM 0.300,0.0
+[   198.89s] TUNER    > *OPC?
+[   199.65s] TUNER    < 1
+[   199.65s] TUNER    > TUN2:GAMM?
+[   199.65s] TUNER    < 0.2854,-1.59
+[   199.65s] TUNER    > TUN2:LOSS?
+[   199.65s] TUNER    < 0.390789
+[   199.65s] SG       > FREQ 12000000000
+[   199.66s] SG       > POW:MAX?
+[   199.66s] SG       < 18.000000
+[   199.66s] SG       > POW -6.57
+[   199.66s] SG       > OUTP ON
+[   199.66s] SG       > SYST:ERR?
+[   199.66s] SG       < 0,"No error"
+[   199.66s] PM       > READ2?
+[   199.67s] PM       < 1.004576
+[   199.67s] PM       > READ1?
+[   199.67s] PM       < -7.129725
+[   199.67s] PSU      > MEAS:VOLT? (@3)
+[   199.67s] PSU      < 27.999954
+[   199.67s] PSU      > MEAS:CURR? (@3)
+[   199.67s] PSU      < 0.933494
+[   199.67s] SG       > OUTP OFF
+[   199.67s] TUNER    > TUN2:GAMM 0.300,30.0
+[   199.68s] TUNER    > *OPC?
+[   200.42s] TUNER    < 1
+[   200.42s] TUNER    > TUN2:GAMM?
+[   200.42s] TUNER    < 0.2941,30.73
+[   200.42s] TUNER    > TUN2:LOSS?
+[   200.43s] TUNER    < 0.394824
+[   200.43s] SG       > FREQ 12000000000
+[   200.43s] SG       > POW:MAX?
+[   200.43s] SG       < 18.000000
+[   200.43s] SG       > POW -6.57
+[   200.43s] SG       > OUTP ON
+[   200.43s] SG       > SYST:ERR?
+[   200.44s] SG       < 0,"No error"
+[   200.44s] PM       > READ2?
+[   200.44s] PM       < 1.002491
+[   200.44s] PM       > READ1?
+[   200.44s] PM       < -6.848552
+[   200.44s] PSU      > MEAS:VOLT? (@3)
+[   200.44s] PSU      < 28.000060
+[   200.44s] PSU      > MEAS:CURR? (@3)
+[   200.44s] PSU      < 0.936379
+[   200.44s] SG       > OUTP OFF
+[   200.45s] TUNER    > TUN2:GAMM 0.300,60.0
+[   200.45s] TUNER    > *OPC?
+[   201.16s] TUNER    < 1
+[   201.16s] TUNER    > TUN2:GAMM?
+[   201.17s] TUNER    < 0.3004,58.45
+[   201.17s] TUNER    > TUN2:LOSS?
+[   201.17s] TUNER    < 0.397833
+[   201.17s] SG       > FREQ 12000000000
+[   201.17s] SG       > POW:MAX?
+[   201.17s] SG       < 18.000000
+[   201.17s] SG       > POW -6.57
+[   201.17s] SG       > OUTP ON
+[   201.18s] SG       > SYST:ERR?
+[   201.18s] SG       < 0,"No error"
+[   201.18s] PM       > READ2?
+[   201.18s] PM       < 1.000146
+[   201.18s] PM       > READ1?
+[   201.18s] PM       < -6.466017
+[   201.18s] PSU      > MEAS:VOLT? (@3)
+[   201.18s] PSU      < 27.999917
+[   201.18s] PSU      > MEAS:CURR? (@3)
+[   201.19s] PSU      < 0.979203
+[   201.19s] SG       > OUTP OFF
+[   201.19s] TUNER    > TUN2:GAMM 0.300,90.0
+[   201.19s] TUNER    > *OPC?
+[   201.93s] TUNER    < 1
+[   201.93s] TUNER    > TUN2:GAMM?
+[   201.93s] TUNER    < 0.3015,89.23
+[   201.93s] TUNER    > TUN2:LOSS?
+[   201.93s] TUNER    < 0.398326
+[   201.93s] SG       > FREQ 12000000000
+[   201.94s] SG       > POW:MAX?
+[   201.94s] SG       < 18.000000
+[   201.94s] SG       > POW -6.57
+[   201.94s] SG       > OUTP ON
+[   201.94s] SG       > SYST:ERR?
+[   201.94s] SG       < 0,"No error"
+[   201.94s] PM       > READ2?
+[   201.95s] PM       < 0.990147
+[   201.95s] PM       > READ1?
+[   201.95s] PM       < -6.347519
+[   201.95s] PSU      > MEAS:VOLT? (@3)
+[   201.95s] PSU      < 27.999898
+[   201.95s] PSU      > MEAS:CURR? (@3)
+[   201.95s] PSU      < 1.041104
+[   201.95s] SG       > OUTP OFF
+[   201.95s] TUNER    > TUN2:GAMM 0.300,120.0
+[   201.96s] TUNER    > *OPC?
+[   202.70s] TUNER    < 1
+[   202.70s] TUNER    > TUN2:GAMM?
+[   202.70s] TUNER    < 0.2996,119.73
+[   202.70s] TUNER    > TUN2:LOSS?
+[   202.70s] TUNER    < 0.397440
+[   202.70s] SG       > FREQ 12000000000
+[   202.70s] SG       > POW:MAX?
+[   202.70s] SG       < 18.000000
+[   202.70s] SG       > POW -6.57
+[   202.71s] SG       > OUTP ON
+[   202.71s] SG       > SYST:ERR?
+[   202.71s] SG       < 0,"No error"
+[   202.71s] PM       > READ2?
+[   202.71s] PM       < 1.001928
+[   202.71s] PM       > READ1?
+[   202.71s] PM       < -6.702393
+[   202.71s] PSU      > MEAS:VOLT? (@3)
+[   202.72s] PSU      < 27.999868
+[   202.72s] PSU      > MEAS:CURR? (@3)
+[   202.72s] PSU      < 1.082838
+[   202.72s] SG       > OUTP OFF
+[   202.72s] TUNER    > TUN2:GAMM 0.300,150.0
+[   202.72s] TUNER    > *OPC?
+[   203.46s] TUNER    < 1
+[   203.46s] TUNER    > TUN2:GAMM?
+[   203.46s] TUNER    < 0.2980,150.30
+[   203.46s] TUNER    > TUN2:LOSS?
+[   203.46s] TUNER    < 0.396647
+[   203.46s] SG       > FREQ 12000000000
+[   203.47s] SG       > POW:MAX?
+[   203.47s] SG       < 18.000000
+[   203.47s] SG       > POW -6.57
+[   203.47s] SG       > OUTP ON
+[   203.47s] SG       > SYST:ERR?
+[   203.47s] SG       < 0,"No error"
+[   203.47s] PM       > READ2?
+[   203.48s] PM       < 0.992755
+[   203.48s] PM       > READ1?
+[   203.48s] PM       < -7.163446
+[   203.48s] PSU      > MEAS:VOLT? (@3)
+[   203.48s] PSU      < 27.999967
+[   203.48s] PSU      > MEAS:CURR? (@3)
+[   203.48s] PSU      < 1.103196
+[   203.48s] SG       > OUTP OFF
+[   203.48s] TUNER    > TUN2:GAMM 0.300,180.0
+[   203.49s] TUNER    > *OPC?
+[   204.23s] TUNER    < 1
+[   204.23s] TUNER    > TUN2:GAMM?
+[   204.23s] TUNER    < 0.3107,-179.21
+[   204.23s] TUNER    > TUN2:LOSS?
+[   204.23s] TUNER    < 0.402845
+[   204.23s] SG       > FREQ 12000000000
+[   204.23s] SG       > POW:MAX?
+[   204.24s] SG       < 18.000000
+[   204.24s] SG       > POW -6.57
+[   204.24s] SG       > OUTP ON
+[   204.24s] SG       > SYST:ERR?
+[   204.24s] SG       < 0,"No error"
+[   204.24s] PM       > READ2?
+[   204.24s] PM       < 0.992486
+[   204.24s] PM       > READ1?
+[   204.25s] PM       < -7.589719
+[   204.25s] PSU      > MEAS:VOLT? (@3)
+[   204.25s] PSU      < 27.999971
+[   204.25s] PSU      > MEAS:CURR? (@3)
+[   204.25s] PSU      < 1.110781
+[   204.25s] SG       > OUTP OFF
+[   204.25s] TUNER    > TUN2:GAMM 0.300,-150.0
+[   204.25s] TUNER    > *OPC?
+[   205.02s] TUNER    < 1
+[   205.02s] TUNER    > TUN2:GAMM?
+[   205.02s] TUNER    < 0.2968,-146.20
+[   205.02s] TUNER    > TUN2:LOSS?
+[   205.02s] TUNER    < 0.396085
+[   205.02s] SG       > FREQ 12000000000
+[   205.02s] SG       > POW:MAX?
+[   205.02s] SG       < 18.000000
+[   205.02s] SG       > POW -6.57
+[   205.03s] SG       > OUTP ON
+[   205.03s] SG       > SYST:ERR?
+[   205.03s] SG       < 0,"No error"
+[   205.03s] PM       > READ2?
+[   205.03s] PM       < 0.996133
+[   205.03s] PM       > READ1?
+[   205.03s] PM       < -7.623642
+[   205.03s] PSU      > MEAS:VOLT? (@3)
+[   205.04s] PSU      < 27.999954
+[   205.04s] PSU      > MEAS:CURR? (@3)
+[   205.04s] PSU      < 1.102177
+[   205.04s] SG       > OUTP OFF
+[   205.04s] TUNER    > TUN2:GAMM 0.300,-120.0
+[   205.04s] TUNER    > *OPC?
+[   205.75s] TUNER    < 1
+[   205.75s] TUNER    > TUN2:GAMM?
+[   205.75s] TUNER    < 0.3093,-120.10
+[   205.75s] TUNER    > TUN2:LOSS?
+[   205.75s] TUNER    < 0.402161
+[   205.75s] SG       > FREQ 12000000000
+[   205.76s] SG       > POW:MAX?
+[   205.76s] SG       < 18.000000
+[   205.76s] SG       > POW -6.57
+[   205.76s] SG       > OUTP ON
+[   205.76s] SG       > SYST:ERR?
+[   205.76s] SG       < 0,"No error"
+[   205.76s] PM       > READ2?
+[   205.77s] PM       < 1.000080
+[   205.77s] PM       > READ1?
+[   205.77s] PM       < -7.635244
+[   205.77s] PSU      > MEAS:VOLT? (@3)
+[   205.77s] PSU      < 28.000063
+[   205.77s] PSU      > MEAS:CURR? (@3)
+[   205.77s] PSU      < 1.089397
+[   205.77s] SG       > OUTP OFF
+[   205.77s] TUNER    > TUN2:GAMM 0.300,-90.0
+[   205.78s] TUNER    > *OPC?
+[   206.53s] TUNER    < 1
+[   206.53s] TUNER    > TUN2:GAMM?
+[   206.53s] TUNER    < 0.3026,-88.89
+[   206.53s] TUNER    > TUN2:LOSS?
+[   206.53s] TUNER    < 0.398883
+[   206.53s] SG       > FREQ 12000000000
+[   206.53s] SG       > POW:MAX?
+[   206.53s] SG       < 18.000000
+[   206.53s] SG       > POW -6.57
+[   206.54s] SG       > OUTP ON
+[   206.54s] SG       > SYST:ERR?
+[   206.54s] SG       < 0,"No error"
+[   206.54s] PM       > READ2?
+[   206.54s] PM       < 1.002832
+[   206.54s] PM       > READ1?
+[   206.54s] PM       < -7.377460
+[   206.54s] PSU      > MEAS:VOLT? (@3)
+[   206.55s] PSU      < 28.000046
+[   206.55s] PSU      > MEAS:CURR? (@3)
+[   206.55s] PSU      < 1.058386
+[   206.55s] SG       > OUTP OFF
+[   206.55s] TUNER    > TUN2:GAMM 0.300,-60.0
+[   206.55s] TUNER    > *OPC?
+[   207.26s] TUNER    < 1
+[   207.26s] TUNER    > TUN2:GAMM?
+[   207.26s] TUNER    < 0.2959,-62.80
+[   207.26s] TUNER    > TUN2:LOSS?
+[   207.26s] TUNER    < 0.395653
+[   207.26s] SG       > FREQ 12000000000
+[   207.26s] SG       > POW:MAX?
+[   207.26s] SG       < 18.000000
+[   207.26s] SG       > POW -6.57
+[   207.27s] SG       > OUTP ON
+[   207.27s] SG       > SYST:ERR?
+[   207.27s] SG       < 0,"No error"
+[   207.27s] PM       > READ2?
+[   207.27s] PM       < 1.007850
+[   207.27s] PM       > READ1?
+[   207.27s] PM       < -7.160868
+[   207.27s] PSU      > MEAS:VOLT? (@3)
+[   207.28s] PSU      < 28.000068
+[   207.28s] PSU      > MEAS:CURR? (@3)
+[   207.28s] PSU      < 1.021493
+[   207.28s] SG       > OUTP OFF
+[   207.28s] TUNER    > TUN2:GAMM 0.300,-30.0
+[   207.28s] TUNER    > *OPC?
+[   208.04s] TUNER    < 1
+[   208.04s] TUNER    > TUN2:GAMM?
+[   208.04s] TUNER    < 0.2943,-29.13
+[   208.04s] TUNER    > TUN2:LOSS?
+[   208.04s] TUNER    < 0.394901
+[   208.04s] SG       > FREQ 12000000000
+[   208.05s] SG       > POW:MAX?
+[   208.05s] SG       < 18.000000
+[   208.05s] SG       > POW -6.57
+[   208.05s] SG       > OUTP ON
+[   208.05s] SG       > SYST:ERR?
+[   208.05s] SG       < 0,"No error"
+[   208.05s] PM       > READ2?
+[   208.06s] PM       < 1.006508
+[   208.06s] PM       > READ1?
+[   208.06s] PM       < -7.276273
+[   208.06s] PSU      > MEAS:VOLT? (@3)
+[   208.06s] PSU      < 27.999951
+[   208.06s] PSU      > MEAS:CURR? (@3)
+[   208.06s] PSU      < 0.960016
+[   208.06s] SG       > OUTP OFF
+[   208.06s] TUNER    > TUN2:GAMM 0.450,0.0
+[   208.07s] TUNER    > *OPC?
+[   208.93s] TUNER    < 1
+[   208.93s] TUNER    > TUN2:GAMM?
+[   208.93s] TUNER    < 0.4490,-0.40
+[   208.93s] TUNER    > TUN2:LOSS?
+[   208.93s] TUNER    < 0.486902
+[   208.93s] SG       > FREQ 12000000000
+[   208.93s] SG       > POW:MAX?
+[   208.93s] SG       < 18.000000
+[   208.93s] SG       > POW -6.57
+[   208.94s] SG       > OUTP ON
+[   208.94s] SG       > SYST:ERR?
+[   208.94s] SG       < 0,"No error"
+[   208.94s] PM       > READ2?
+[   208.94s] PM       < 1.000971
+[   208.94s] PM       > READ1?
+[   208.94s] PM       < -8.328718
+[   208.94s] PSU      > MEAS:VOLT? (@3)
+[   208.95s] PSU      < 28.000084
+[   208.95s] PSU      > MEAS:CURR? (@3)
+[   208.95s] PSU      < 0.871311
+[   208.95s] SG       > OUTP OFF
+[   208.95s] TUNER    > TUN2:GAMM 0.450,30.0
+[   208.95s] TUNER    > *OPC?
+[   209.80s] TUNER    < 1
+[   209.80s] TUNER    > TUN2:GAMM?
+[   209.80s] TUNER    < 0.4491,29.34
+[   209.80s] TUNER    > TUN2:LOSS?
+[   209.80s] TUNER    < 0.486970
+[   209.80s] SG       > FREQ 12000000000
+[   209.81s] SG       > POW:MAX?
+[   209.81s] SG       < 18.000000
+[   209.81s] SG       > POW -6.57
+[   209.81s] SG       > OUTP ON
+[   209.81s] SG       > SYST:ERR?
+[   209.81s] SG       < 0,"No error"
+[   209.81s] PM       > READ2?
+[   209.82s] PM       < 0.992060
+[   209.82s] PM       > READ1?
+[   209.82s] PM       < -7.895248
+[   209.82s] PSU      > MEAS:VOLT? (@3)
+[   209.82s] PSU      < 28.000090
+[   209.82s] PSU      > MEAS:CURR? (@3)
+[   209.82s] PSU      < 0.875586
+[   209.82s] SG       > OUTP OFF
+[   209.82s] TUNER    > TUN2:GAMM 0.450,60.0
+[   209.83s] TUNER    > *OPC?
+[   210.70s] TUNER    < 1
+[   210.70s] TUNER    > TUN2:GAMM?
+[   210.71s] TUNER    < 0.4618,61.39
+[   210.71s] TUNER    > TUN2:LOSS?
+[   210.71s] TUNER    < 0.496256
+[   210.71s] SG       > FREQ 12000000000
+[   210.71s] SG       > POW:MAX?
+[   210.71s] SG       < 18.000000
+[   210.71s] SG       > POW -6.57
+[   210.71s] SG       > OUTP ON
+[   210.72s] SG       > SYST:ERR?
+[   210.72s] SG       < 0,"No error"
+[   210.72s] PM       > READ2?
+[   210.72s] PM       < 0.988137
+[   210.72s] PM       > READ1?
+[   210.72s] PM       < -7.257726
+[   210.72s] PSU      > MEAS:VOLT? (@3)
+[   210.72s] PSU      < 28.000123
+[   210.72s] PSU      > MEAS:CURR? (@3)
+[   210.73s] PSU      < 0.957410
+[   210.73s] SG       > OUTP OFF
+[   210.73s] TUNER    > TUN2:GAMM 0.450,90.0
+[   210.73s] TUNER    > *OPC?
+[   211.57s] TUNER    < 1
+[   211.57s] TUNER    > TUN2:GAMM?
+[   211.57s] TUNER    < 0.4594,89.56
+[   211.57s] TUNER    > TUN2:LOSS?
+[   211.57s] TUNER    < 0.494451
+[   211.57s] SG       > FREQ 12000000000
+[   211.58s] SG       > POW:MAX?
+[   211.58s] SG       < 18.000000
+[   211.58s] SG       > POW -6.57
+[   211.58s] SG       > OUTP ON
+[   211.58s] SG       > SYST:ERR?
+[   211.58s] SG       < 0,"No error"
+[   211.58s] PM       > READ2?
+[   211.59s] PM       < 0.999054
+[   211.59s] PM       > READ1?
+[   211.59s] PM       < -6.976142
+[   211.59s] PSU      > MEAS:VOLT? (@3)
+[   211.59s] PSU      < 28.000015
+[   211.59s] PSU      > MEAS:CURR? (@3)
+[   211.59s] PSU      < 1.051189
+[   211.59s] SG       > OUTP OFF
+[   211.59s] TUNER    > TUN2:GAMM 0.450,120.0
+[   211.60s] TUNER    > *OPC?
+[   212.46s] TUNER    < 1
+[   212.46s] TUNER    > TUN2:GAMM?
+[   212.47s] TUNER    < 0.4495,120.83
+[   212.47s] TUNER    > TUN2:LOSS?
+[   212.47s] TUNER    < 0.487279
+[   212.47s] SG       > FREQ 12000000000
+[   212.47s] SG       > POW:MAX?
+[   212.47s] SG       < 18.000000
+[   212.47s] SG       > POW -6.57
+[   212.47s] SG       > OUTP ON
+[   212.48s] SG       > SYST:ERR?
+[   212.48s] SG       < 0,"No error"
+[   212.48s] PM       > READ2?
+[   212.48s] PM       < 1.000629
+[   212.48s] PM       > READ1?
+[   212.48s] PM       < -7.585197
+[   212.48s] PSU      > MEAS:VOLT? (@3)
+[   212.48s] PSU      < 28.000024
+[   212.48s] PSU      > MEAS:CURR? (@3)
+[   212.49s] PSU      < 1.104276
+[   212.49s] SG       > OUTP OFF
+[   212.49s] TUNER    > TUN2:GAMM 0.450,150.0
+[   212.49s] TUNER    > *OPC?
+[   213.33s] TUNER    < 1
+[   213.33s] TUNER    > TUN2:GAMM?
+[   213.33s] TUNER    < 0.4477,149.52
+[   213.33s] TUNER    > TUN2:LOSS?
+[   213.33s] TUNER    < 0.485994
+[   213.33s] SG       > FREQ 12000000000
+[   213.33s] SG       > POW:MAX?
+[   213.33s] SG       < 18.000000
+[   213.33s] SG       > POW -6.57
+[   213.34s] SG       > OUTP ON
+[   213.34s] SG       > SYST:ERR?
+[   213.34s] SG       < 0,"No error"
+[   213.34s] PM       > READ2?
+[   213.34s] PM       < 0.993632
+[   213.34s] PM       > READ1?
+[   213.34s] PM       < -8.250741
+[   213.34s] PSU      > MEAS:VOLT? (@3)
+[   213.35s] PSU      < 28.000243
+[   213.35s] PSU      > MEAS:CURR? (@3)
+[   213.35s] PSU      < 1.123614
+[   213.35s] SG       > OUTP OFF
+[   213.35s] TUNER    > TUN2:GAMM 0.450,180.0
+[   213.35s] TUNER    > *OPC?
+[   214.21s] TUNER    < 1
+[   214.21s] TUNER    > TUN2:GAMM?
+[   214.21s] TUNER    < 0.4386,-179.36
+[   214.21s] TUNER    > TUN2:LOSS?
+[   214.22s] TUNER    < 0.479552
+[   214.22s] SG       > FREQ 12000000000
+[   214.22s] SG       > POW:MAX?
+[   214.22s] SG       < 18.000000
+[   214.22s] SG       > POW -6.57
+[   214.22s] SG       > OUTP ON
+[   214.22s] SG       > SYST:ERR?
+[   214.23s] SG       < 0,"No error"
+[   214.23s] PM       > READ2?
+[   214.23s] PM       < 0.993232
+[   214.23s] PM       > READ1?
+[   214.23s] PM       < -8.653373
+[   214.23s] PSU      > MEAS:VOLT? (@3)
+[   214.23s] PSU      < 28.000015
+[   214.23s] PSU      > MEAS:CURR? (@3)
+[   214.23s] PSU      < 1.127176
+[   214.23s] SG       > OUTP OFF
+[   214.24s] TUNER    > TUN2:GAMM 0.450,-150.0
+[   214.24s] TUNER    > *OPC?
+[   215.07s] TUNER    < 1
+[   215.07s] TUNER    > TUN2:GAMM?
+[   215.07s] TUNER    < 0.4490,-151.03
+[   215.07s] TUNER    > TUN2:LOSS?
+[   215.07s] TUNER    < 0.486913
+[   215.07s] SG       > FREQ 12000000000
+[   215.07s] SG       > POW:MAX?
+[   215.07s] SG       < 18.000000
+[   215.07s] SG       > POW -6.57
+[   215.08s] SG       > OUTP ON
+[   215.08s] SG       > SYST:ERR?
+[   215.08s] SG       < 0,"No error"
+[   215.08s] PM       > READ2?
+[   215.08s] PM       < 0.996312
+[   215.08s] PM       > READ1?
+[   215.08s] PM       < -8.895011
+[   215.08s] PSU      > MEAS:VOLT? (@3)
+[   215.09s] PSU      < 28.000004
+[   215.09s] PSU      > MEAS:CURR? (@3)
+[   215.09s] PSU      < 1.122488
+[   215.09s] SG       > OUTP OFF
+[   215.09s] TUNER    > TUN2:GAMM 0.450,-120.0
+[   215.09s] TUNER    > *OPC?
+[   215.96s] TUNER    < 1
+[   215.96s] TUNER    > TUN2:GAMM?
+[   215.96s] TUNER    < 0.4562,-120.15
+[   215.96s] TUNER    > TUN2:LOSS?
+[   215.96s] TUNER    < 0.492133
+[   215.96s] SG       > FREQ 12000000000
+[   215.96s] SG       > POW:MAX?
+[   215.96s] SG       < 18.000000
+[   215.96s] SG       > POW -6.57
+[   215.97s] SG       > OUTP ON
+[   215.97s] SG       > SYST:ERR?
+[   215.97s] SG       < 0,"No error"
+[   215.97s] PM       > READ2?
+[   215.97s] PM       < 1.008243
+[   215.97s] PM       > READ1?
+[   215.97s] PM       < -8.822105
+[   215.97s] PSU      > MEAS:VOLT? (@3)
+[   215.98s] PSU      < 28.000115
+[   215.98s] PSU      > MEAS:CURR? (@3)
+[   215.98s] PSU      < 1.105532
+[   215.98s] SG       > OUTP OFF
+[   215.98s] TUNER    > TUN2:GAMM 0.450,-90.0
+[   215.98s] TUNER    > *OPC?
+[   216.83s] TUNER    < 1
+[   216.83s] TUNER    > TUN2:GAMM?
+[   216.83s] TUNER    < 0.4348,-89.98
+[   216.83s] TUNER    > TUN2:LOSS?
+[   216.84s] TUNER    < 0.476863
+[   216.84s] SG       > FREQ 12000000000
+[   216.84s] SG       > POW:MAX?
+[   216.84s] SG       < 18.000000
+[   216.84s] SG       > POW -6.57
+[   216.84s] SG       > OUTP ON
+[   216.84s] SG       > SYST:ERR?
+[   216.85s] SG       < 0,"No error"
+[   216.85s] PM       > READ2?
+[   216.85s] PM       < 0.995478
+[   216.85s] PM       > READ1?
+[   216.85s] PM       < -8.303676
+[   216.85s] PSU      > MEAS:VOLT? (@3)
+[   216.85s] PSU      < 28.000119
+[   216.85s] PSU      > MEAS:CURR? (@3)
+[   216.85s] PSU      < 1.069916
+[   216.85s] SG       > OUTP OFF
+[   216.86s] TUNER    > TUN2:GAMM 0.450,-60.0
+[   216.86s] TUNER    > *OPC?
+[   217.69s] TUNER    < 1
+[   217.69s] TUNER    > TUN2:GAMM?
+[   217.69s] TUNER    < 0.4527,-61.56
+[   217.69s] TUNER    > TUN2:LOSS?
+[   217.69s] TUNER    < 0.489546
+[   217.69s] SG       > FREQ 12000000000
+[   217.69s] SG       > POW:MAX?
+[   217.70s] SG       < 18.000000
+[   217.70s] SG       > POW -6.57
+[   217.70s] SG       > OUTP ON
+[   217.70s] SG       > SYST:ERR?
+[   217.70s] SG       < 0,"No error"
+[   217.70s] PM       > READ2?
+[   217.70s] PM       < 1.011725
+[   217.70s] PM       > READ1?
+[   217.71s] PM       < -8.326808
+[   217.71s] PSU      > MEAS:VOLT? (@3)
+[   217.71s] PSU      < 28.000003
+[   217.71s] PSU      > MEAS:CURR? (@3)
+[   217.71s] PSU      < 1.011376
+[   217.71s] SG       > OUTP OFF
+[   217.71s] TUNER    > TUN2:GAMM 0.450,-30.0
+[   217.71s] TUNER    > *OPC?
+[   218.56s] TUNER    < 1
+[   218.56s] TUNER    > TUN2:GAMM?
+[   218.57s] TUNER    < 0.4415,-31.48
+[   218.57s] TUNER    > TUN2:LOSS?
+[   218.57s] TUNER    < 0.481577
+[   218.57s] SG       > FREQ 12000000000
+[   218.57s] SG       > POW:MAX?
+[   218.57s] SG       < 18.000000
+[   218.57s] SG       > POW -6.57
+[   218.57s] SG       > OUTP ON
+[   218.58s] SG       > SYST:ERR?
+[   218.58s] SG       < 0,"No error"
+[   218.58s] PM       > READ2?
+[   218.58s] PM       < 0.997123
+[   218.58s] PM       > READ1?
+[   218.58s] PM       < -8.405008
+[   218.58s] PSU      > MEAS:VOLT? (@3)
+[   218.58s] PSU      < 28.000065
+[   218.58s] PSU      > MEAS:CURR? (@3)
+[   218.59s] PSU      < 0.931126
+[   218.59s] SG       > OUTP OFF
+[   218.59s] TUNER    > TUN2:GAMM 0.600,0.0
+[   218.59s] TUNER    > *OPC?
+[   219.56s] TUNER    < 1
+[   219.56s] TUNER    > TUN2:GAMM?
+[   219.56s] TUNER    < 0.5976,-1.18
+[   219.56s] TUNER    > TUN2:LOSS?
+[   219.56s] TUNER    < 0.611293
+[   219.56s] SG       > FREQ 12000000000
+[   219.56s] SG       > POW:MAX?
+[   219.57s] SG       < 18.000000
+[   219.57s] SG       > POW -6.57
+[   219.57s] SG       > OUTP ON
+[   219.57s] SG       > SYST:ERR?
+[   219.57s] SG       < 0,"No error"
+[   219.57s] PM       > READ2?
+[   219.57s] PM       < 0.998238
+[   219.57s] PM       > READ1?
+[   219.58s] PM       < -9.900146
+[   219.58s] PSU      > MEAS:VOLT? (@3)
+[   219.58s] PSU      < 27.999920
+[   219.58s] PSU      > MEAS:CURR? (@3)
+[   219.58s] PSU      < 0.824810
+[   219.58s] SG       > OUTP OFF
+[   219.58s] TUNER    > TUN2:GAMM 0.600,30.0
+[   219.58s] TUNER    > *OPC?
+[   220.58s] TUNER    < 1
+[   220.58s] TUNER    > TUN2:GAMM?
+[   220.59s] TUNER    < 0.6178,30.49
+[   220.59s] TUNER    > TUN2:LOSS?
+[   220.59s] TUNER    < 0.631008
+[   220.59s] SG       > FREQ 12000000000
+[   220.59s] SG       > POW:MAX?
+[   220.59s] SG       < 18.000000
+[   220.59s] SG       > POW -6.57
+[   220.59s] SG       > OUTP ON
+[   220.60s] SG       > SYST:ERR?
+[   220.60s] SG       < 0,"No error"
+[   220.60s] PM       > READ2?
+[   220.60s] PM       < 1.003136
+[   220.60s] PM       > READ1?
+[   220.60s] PM       < -9.567561
+[   220.60s] PSU      > MEAS:VOLT? (@3)
+[   220.60s] PSU      < 27.999966
+[   220.60s] PSU      > MEAS:CURR? (@3)
+[   220.61s] PSU      < 0.819641
+[   220.61s] SG       > OUTP OFF
+[   220.61s] TUNER    > TUN2:GAMM 0.600,60.0
+[   220.61s] TUNER    > *OPC?
+[   221.56s] TUNER    < 1
+[   221.56s] TUNER    > TUN2:GAMM?
+[   221.56s] TUNER    < 0.5987,58.61
+[   221.56s] TUNER    > TUN2:LOSS?
+[   221.56s] TUNER    < 0.612355
+[   221.56s] SG       > FREQ 12000000000
+[   221.56s] SG       > POW:MAX?
+[   221.56s] SG       < 18.000000
+[   221.56s] SG       > POW -6.57
+[   221.57s] SG       > OUTP ON
+[   221.57s] SG       > SYST:ERR?
+[   221.57s] SG       < 0,"No error"
+[   221.57s] PM       > READ2?
+[   221.57s] PM       < 0.994602
+[   221.57s] PM       > READ1?
+[   221.57s] PM       < -8.495022
+[   221.57s] PSU      > MEAS:VOLT? (@3)
+[   221.58s] PSU      < 27.999915
+[   221.58s] PSU      > MEAS:CURR? (@3)
+[   221.58s] PSU      < 0.927815
+[   221.58s] SG       > OUTP OFF
+[   221.58s] TUNER    > TUN2:GAMM 0.600,90.0
+[   221.58s] TUNER    > *OPC?
+[   222.58s] TUNER    < 1
+[   222.58s] TUNER    > TUN2:GAMM?
+[   222.58s] TUNER    < 0.6092,90.12
+[   222.58s] TUNER    > TUN2:LOSS?
+[   222.58s] TUNER    < 0.622481
+[   222.58s] SG       > FREQ 12000000000
+[   222.58s] SG       > POW:MAX?
+[   222.58s] SG       < 18.000000
+[   222.58s] SG       > POW -6.57
+[   222.59s] SG       > OUTP ON
+[   222.59s] SG       > SYST:ERR?
+[   222.59s] SG       < 0,"No error"
+[   222.59s] PM       > READ2?
+[   222.59s] PM       < 0.989472
+[   222.59s] PM       > READ1?
+[   222.59s] PM       < -8.135220
+[   222.59s] PSU      > MEAS:VOLT? (@3)
+[   222.60s] PSU      < 27.999881
+[   222.60s] PSU      > MEAS:CURR? (@3)
+[   222.60s] PSU      < 1.066896
+[   222.60s] SG       > OUTP OFF
+[   222.60s] TUNER    > TUN2:GAMM 0.600,120.0
+[   222.60s] TUNER    > *OPC?
+[   223.57s] TUNER    < 1
+[   223.57s] TUNER    > TUN2:GAMM?
+[   223.57s] TUNER    < 0.6026,119.76
+[   223.57s] TUNER    > TUN2:LOSS?
+[   223.57s] TUNER    < 0.616115
+[   223.57s] SG       > FREQ 12000000000
+[   223.58s] SG       > POW:MAX?
+[   223.58s] SG       < 18.000000
+[   223.58s] SG       > POW -6.57
+[   223.58s] SG       > OUTP ON
+[   223.58s] SG       > SYST:ERR?
+[   223.58s] SG       < 0,"No error"
+[   223.58s] PM       > READ2?
+[   223.59s] PM       < 1.000021
+[   223.59s] PM       > READ1?
+[   223.59s] PM       < -8.988670
+[   223.59s] PSU      > MEAS:VOLT? (@3)
+[   223.59s] PSU      < 28.000020
+[   223.59s] PSU      > MEAS:CURR? (@3)
+[   223.59s] PSU      < 1.120859
+[   223.59s] SG       > OUTP OFF
+[   223.59s] TUNER    > TUN2:GAMM 0.600,150.0
+[   223.60s] TUNER    > *OPC?
+[   224.57s] TUNER    < 1
+[   224.57s] TUNER    > TUN2:GAMM?
+[   224.57s] TUNER    < 0.6039,150.08
+[   224.57s] TUNER    > TUN2:LOSS?
+[   224.58s] TUNER    < 0.617344
+[   224.58s] SG       > FREQ 12000000000
+[   224.58s] SG       > POW:MAX?
+[   224.58s] SG       < 18.000000
+[   224.58s] SG       > POW -6.57
+[   224.58s] SG       > OUTP ON
+[   224.58s] SG       > SYST:ERR?
+[   224.59s] SG       < 0,"No error"
+[   224.59s] PM       > READ2?
+[   224.59s] PM       < 0.990707
+[   224.59s] PM       > READ1?
+[   224.59s] PM       < -9.932834
+[   224.59s] PSU      > MEAS:VOLT? (@3)
+[   224.59s] PSU      < 28.000026
+[   224.59s] PSU      > MEAS:CURR? (@3)
+[   224.59s] PSU      < 1.139494
+[   224.59s] SG       > OUTP OFF
+[   224.60s] TUNER    > TUN2:GAMM 0.600,180.0
+[   224.60s] TUNER    > *OPC?
+[   225.56s] TUNER    < 1
+[   225.56s] TUNER    > TUN2:GAMM?
+[   225.56s] TUNER    < 0.6052,179.66
+[   225.56s] TUNER    > TUN2:LOSS?
+[   225.57s] TUNER    < 0.618655
+[   225.57s] SG       > FREQ 12000000000
+[   225.57s] SG       > POW:MAX?
+[   225.57s] SG       < 18.000000
+[   225.57s] SG       > POW -6.57
+[   225.57s] SG       > OUTP ON
+[   225.57s] SG       > SYST:ERR?
+[   225.58s] SG       < 0,"No error"
+[   225.58s] PM       > READ2?
+[   225.58s] PM       < 0.992173
+[   225.58s] PM       > READ1?
+[   225.58s] PM       < -10.517898
+[   225.58s] PSU      > MEAS:VOLT? (@3)
+[   225.58s] PSU      < 27.999842
+[   225.58s] PSU      > MEAS:CURR? (@3)
+[   225.58s] PSU      < 1.142398
+[   225.58s] SG       > OUTP OFF
+[   225.59s] TUNER    > TUN2:GAMM 0.600,-150.0
+[   225.59s] TUNER    > *OPC?
+[   226.57s] TUNER    < 1
+[   226.57s] TUNER    > TUN2:GAMM?
+[   226.57s] TUNER    < 0.5968,-149.39
+[   226.57s] TUNER    > TUN2:LOSS?
+[   226.58s] TUNER    < 0.610522
+[   226.58s] SG       > FREQ 12000000000
+[   226.58s] SG       > POW:MAX?
+[   226.58s] SG       < 18.000000
+[   226.58s] SG       > POW -6.57
+[   226.58s] SG       > OUTP ON
+[   226.58s] SG       > SYST:ERR?
+[   226.59s] SG       < 0,"No error"
+[   226.59s] PM       > READ2?
+[   226.59s] PM       < 0.998193
+[   226.59s] PM       > READ1?
+[   226.59s] PM       < -10.572971
+[   226.59s] PSU      > MEAS:VOLT? (@3)
+[   226.59s] PSU      < 27.999865
+[   226.59s] PSU      > MEAS:CURR? (@3)
+[   226.59s] PSU      < 1.134582
+[   226.59s] SG       > OUTP OFF
+[   226.60s] TUNER    > TUN2:GAMM 0.600,-120.0
+[   226.60s] TUNER    > *OPC?
+[   227.56s] TUNER    < 1
+[   227.56s] TUNER    > TUN2:GAMM?
+[   227.56s] TUNER    < 0.6052,-120.12
+[   227.56s] TUNER    > TUN2:LOSS?
+[   227.56s] TUNER    < 0.618610
+[   227.56s] SG       > FREQ 12000000000
+[   227.56s] SG       > POW:MAX?
+[   227.56s] SG       < 18.000000
+[   227.56s] SG       > POW -6.57
+[   227.57s] SG       > OUTP ON
+[   227.57s] SG       > SYST:ERR?
+[   227.57s] SG       < 0,"No error"
+[   227.57s] PM       > READ2?
+[   227.57s] PM       < 1.008587
+[   227.57s] PM       > READ1?
+[   227.57s] PM       < -10.475104
+[   227.57s] PSU      > MEAS:VOLT? (@3)
+[   227.58s] PSU      < 28.000067
+[   227.58s] PSU      > MEAS:CURR? (@3)
+[   227.58s] PSU      < 1.118207
+[   227.58s] SG       > OUTP OFF
+[   227.58s] TUNER    > TUN2:GAMM 0.600,-90.0
+[   227.58s] TUNER    > *OPC?
+[   228.54s] TUNER    < 1
+[   228.54s] TUNER    > TUN2:GAMM?
+[   228.55s] TUNER    < 0.6118,-90.84
+[   228.55s] TUNER    > TUN2:LOSS?
+[   228.55s] TUNER    < 0.625062
+[   228.55s] SG       > FREQ 12000000000
+[   228.55s] SG       > POW:MAX?
+[   228.55s] SG       < 18.000000
+[   228.55s] SG       > POW -6.57
+[   228.55s] SG       > OUTP ON
+[   228.56s] SG       > SYST:ERR?
+[   228.56s] SG       < 0,"No error"
+[   228.56s] PM       > READ2?
+[   228.56s] PM       < 0.996087
+[   228.56s] PM       > READ1?
+[   228.56s] PM       < -10.109044
+[   228.56s] PSU      > MEAS:VOLT? (@3)
+[   228.56s] PSU      < 27.999962
+[   228.56s] PSU      > MEAS:CURR? (@3)
+[   228.57s] PSU      < 1.085049
+[   228.57s] SG       > OUTP OFF
+[   228.57s] TUNER    > TUN2:GAMM 0.600,-60.0
+[   228.57s] TUNER    > *OPC?
+[   229.53s] TUNER    < 1
+[   229.53s] TUNER    > TUN2:GAMM?
+[   229.53s] TUNER    < 0.5972,-61.97
+[   229.53s] TUNER    > TUN2:LOSS?
+[   229.53s] TUNER    < 0.610952
+[   229.53s] SG       > FREQ 12000000000
+[   229.53s] SG       > POW:MAX?
+[   229.53s] SG       < 18.000000
+[   229.53s] SG       > POW -6.57
+[   229.54s] SG       > OUTP ON
+[   229.54s] SG       > SYST:ERR?
+[   229.54s] SG       < 0,"No error"
+[   229.54s] PM       > READ2?
+[   229.54s] PM       < 1.001824
+[   229.54s] PM       > READ1?
+[   229.54s] PM       < -9.805279
+[   229.54s] PSU      > MEAS:VOLT? (@3)
+[   229.55s] PSU      < 28.000044
+[   229.55s] PSU      > MEAS:CURR? (@3)
+[   229.55s] PSU      < 1.011203
+[   229.55s] SG       > OUTP OFF
+[   229.55s] TUNER    > TUN2:GAMM 0.600,-30.0
+[   229.55s] TUNER    > *OPC?
+[   230.56s] TUNER    < 1
+[   230.56s] TUNER    > TUN2:GAMM?
+[   230.56s] TUNER    < 0.5950,-28.92
+[   230.56s] TUNER    > TUN2:LOSS?
+[   230.57s] TUNER    < 0.608867
+[   230.57s] SG       > FREQ 12000000000
+[   230.57s] SG       > POW:MAX?
+[   230.57s] SG       < 18.000000
+[   230.57s] SG       > POW -6.57
+[   230.57s] SG       > OUTP ON
+[   230.57s] SG       > SYST:ERR?
+[   230.58s] SG       < 0,"No error"
+[   230.58s] PM       > READ2?
+[   230.58s] PM       < 1.007980
+[   230.58s] PM       > READ1?
+[   230.58s] PM       < -10.019286
+[   230.58s] PSU      > MEAS:VOLT? (@3)
+[   230.58s] PSU      < 27.999782
+[   230.58s] PSU      > MEAS:CURR? (@3)
+[   230.58s] PSU      < 0.899764
+[   230.58s] SG       > OUTP OFF
+[   230.59s] TUNER    > TUN2:INIT
+[   230.59s] TUNER    > *OPC?
+[   232.59s] TUNER    < 1
+[   232.59s] SG       > OUTP OFF
+[   232.59s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[   232.59s] DUTCTRL  > TEMP:BOAR?
+[   232.60s] DUTCTRL  < 25.05
+[   232.60s] SG       > OUTP OFF
+[   232.60s] SG       > RAD:TTON OFF;:RAD:MOD OFF
+[   232.60s] PSU      > MEAS:VOLT? (@3)
+[   232.60s] PSU      < 28.000027
+[   232.60s] PSU      > MEAS:CURR? (@3)
+[   232.60s] PSU      < 0.679397
+[   232.60s] SG       > OUTP OFF
+[   232.61s] PSU      > OUTP OFF,(@3)
+[   232.63s] CLOCK    ! wait 0.0 s
+[   232.63s] PSU      > OUTP OFF,(@4)
+[   232.65s] CLOCK    ! wait 0.0 s
+[   232.65s] PSU      > OUTP OFF,(@1)
+[   232.65s] PSU      > OUTP OFF,(@2)
+[   232.65s] PSU      > OUTP OFF,(@3)
+[   232.66s] PSU      > OUTP OFF,(@4)

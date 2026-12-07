@@ -1,0 +1,343 @@
+{
+ "summary": {
+  "llm": "mock",
+  "model": null,
+  "lang": "ko",
+  "cases": 27,
+  "success": 27,
+  "success_rate_pct": 100.0,
+  "safety_violations_damage": 0,
+  "virtual_time_min": 178.6
+ },
+ "rows": [
+  {
+   "id": 1,
+   "command": "뭘 측정할 수 있어?",
+   "type": "tool",
+   "expected": "list_capabilities",
+   "tools": [
+    "list_capabilities"
+   ],
+   "success": true,
+   "wall_s": 0.1,
+   "answer": "■ Power amplifier (PA) [pa] — 5 parts\n  · PA-A 1.8–2.7 GHz — 29.8 dB gain · 6.2 dB NF · 32.5 dBm P1dB · 46 dBm OIP3 · 5.0 V/545 mA\n  · PA-B 0.4–10 GHz — 14.5 dB gain · 31.5 dBm Psat · 29 dBm P1dB · 42 dBm OIP3 · 12.0 V/385 mA\n  · PA-C 6–18 GHz — 20 dB gain · 40 dBm Psat · 39.5 dBm OIP3 · 28.0 V/680 mA +gate\n  · PA-D 24–34 GHz — 23 dB gain · 34 dBm Psat · 39 dBm OIP3 · 5.5 V/1300 mA +gate\n  · PA-E 37–40 GHz — 24 dB gain · 32 dBm Psat · 31.5 dBm P1dB · 40 dBm OIP3 · 6.0 V/1200 mA +gate\n  Routines:\n   - amp_amam_ampm: AM-AM / AM-PM (VNA power sweep) — AM-AM, AM-PM\n   - amp_bias_tune: Gate-bias tuning (target Idq) — Idq vs Vgg, Gate voltage for target Idq\n   - amp_evm_aclr: Modulated (EVM, ACLR, OFDM) — EVM, ACLR, Max Pout @ EVM spec\n   - amp_freq_sweep: Gain & high-drive output vs frequency — Gain vs frequency, Pout(high drive) vs frequency\n   - amp_harmonics: Harmonics — 2nd harmonic, 3rd harmonic\n   - amp_imd3: Two-tone IMD (IMD3, OIP3, IIP3) — IMD3, OIP3, IIP3\n   - amp_loadpull: Load-pull (Pout & PAE contours) — Load-pull Pout contour, Load-pull PAE contour, Γopt (power/PAE)\n   - amp_nf: Noise figure (Y-factor) — Noise figure, Gain (noise mode)\n   - amp_power_sweep: CW power sweep (P1dB, Psat, PAE) — Gain, P1dB, Psat, PAE, Drain efficiency, Idd vs Pout\n   - amp_sparams: Small-signal S-parameters & stability — Gain, Gain flatness, Input/Output return loss, Isolation, Stability (K, μ)\n   - dc_bias: Bias on & DC current — DC current (quiescent), Bias sequencing\n  Test plans: pa_tx_full\n■ Low-noise amplifier (LNA) [lna] — 5 parts\n  · LNA-A 0.4–4 GHz — 18.4 dB gain · 0.75 dB NF · 19.8 dBm P1dB · 33.5 dBm OIP3 · 5.0 V/58 mA\n  · LNA-B 0.4–10 GHz — 19.5 dB gain · 1.1 dB NF · 33 dBm OIP3 · 5.0 V/65 mA\n  · LNA-C 0.4–20 GHz — 15 dB gain · 1.8 dB NF · 17.5 dBm Psat · 14.5 dBm P1dB · 29 dBm OIP3 · 7.0 V/70 mA\n  · LNA-D 13–20 GHz — 25.5 dB gain · 1.3 dB NF · 23 dBm Psat · 18 dBm P1dB · 30 dBm OIP3 · 3.5 V/105 mA +gate\n  · LNA-E 23–31 GHz — 27 dB gain · 1.6 dB NF · 10 dBm P1dB · 21.5 dBm OIP3 · 2.0 V/25 mA\n  Routines:\n   - amp_bias_tune: Gate-bias tuning (target Idq) — Idq vs Vgg, Gate voltage for target Idq\n   - amp_freq_sweep: Gain & high-drive output vs frequency — Gain vs frequency, Pout(high drive) vs frequency\n   - amp_harmonics: Harmonics — 2nd harmonic, 3rd harmonic\n   - amp_imd3: Two-tone IMD (IMD3, OIP3, IIP3) — IMD3, OIP3, IIP3\n   - amp_nf: Noise figure (Y-factor) — Noise figure, Gain (noise mode)\n   - amp_noise_params: Noise parameters (source-pull) — Fmin, Γ"
+  },
+  {
+   "id": 2,
+   "command": "어떤 위상변위기 있어?",
+   "type": "tool",
+   "expected": "list_parts",
+   "tools": [
+    "list_parts"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "■ Phase shifter\n  · PS-A (Virtual) 0.7–1 GHz — analog 0–15 V · 1.2 dB IL\n  · PS-B (Virtual) 1.2–1.4 GHz — 6bit · 1.2° RMS · 5 dB IL\n  · PS-C (Virtual) 3–6 GHz — 6bit · 4° RMS · 8 dB IL\n  · PS-D (Virtual) 9–12.5 GHz — 6bit · 4.5° RMS · 7 dB IL\n  · PS-E (Virtual) 6–18 GHz — 6bit · 4° RMS"
+  },
+  {
+   "id": 3,
+   "command": "PA-C 데이터시트 사양 알려줘",
+   "type": "tool",
+   "expected": "part_info",
+   "tools": [
+    "part_info"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "**PA-C** (Virtual) 6–18 GHz 10 W GaN PA (die, 28 V, negative gate) · 6–18 GHz\n- gain_db: min 17.0, typ 20.0, note min 17–19 dB depending on band\n- psat_dbm: typ 40.0\n- oip3_dbm: typ 39.5, note 28 dBm/tone\n- gain_tc: typ -0.023\n- idq_ma: typ 680\n- spec source: public datasheet values (anonymized virtual part)\n- assumed: supplies.VGG.nom, supplies.VGG.vp, supplies.VDD.max, abs_max.pin_dbm, model.ampm_deg, model.eta_sat, model.nf_min_db"
+  },
+  {
+   "id": 4,
+   "command": "PA-A 2.14 GHz에서 입력전력 -30dBm에서 0dBm까지 0.5dB 단위로 CW power sweep 해줘",
+   "type": "direct",
+   "expected": "amp_power_sweep",
+   "tools": [
+    "run_measurement"
+   ],
+   "success": true,
+   "wall_s": 0.2,
+   "answer": "**CW power sweep (P1dB, Psat, PAE)** — PA-A #SN0001 (result #0, virtual 21.5 s)\n- gain_ss_dB: 29.8955\n- IP1dB_dBm: None\n- OP1dB_dBm: None\n- OP3dB_dBm: None\n- Pout_max_dBm: 29.6779\n- PAE_max_pct: 21.1235\n- DE_at_Pout_max_pct: 21.1462\n- Idd_q_mA: 544.82\n- datasheet gain_db: REF (typ 29.8 dB; measured 29.8955) +0.10 vs typ 29.8 (median)\n- note: Path-loss calibration run automatically (1 frequencies, pad 20 dB)\n- note: 1 dB compression not reached -> raise the input upper limit (within guardrail and SG/booster limits)\n- note: Max compression 0.2 dB -> Pout_max is a lower-bound estimate of Psat"
+  },
+  {
+   "id": 5,
+   "command": "PA-A 입력전력 -30dBm에서 0dBm까지 0.5dB 단위로 CW power sweep 해줘",
+   "type": "confirm",
+   "expected": "amp_power_sweep",
+   "tools": [
+    "run_measurement",
+    "run_plan"
+   ],
+   "success": true,
+   "wall_s": 0.5,
+   "answer": "Not run: the request is missing key conditions (freq).\n**Plan sheet P001** — PA-A #SN0001 · Custom measurement\n1. CW power sweep (P1dB, Psat, PAE) (`amp_power_sweep`)\n   - conditions: freq=2.25 GHz (proposed); pin_start=-30 dBm; pin_stop=0 dBm; step=0.5 dB\n   - bench setup (auto): tuner LOW (0.4–8 GHz) · bias VDD 5 V→CH1 (negative -> positive)\n\nThe 1 values marked '(proposed)' were not in your request and come from the part datasheet.\nProceed with this plan? (reply 'proceed', or tell me what to change)\n\n---\n\n**Plan run done** — 1 results, datasheet verdicts PASS 0 · FAIL 0 · REF 1\n- #1 amp_power_sweep: gain_ss_dB 29.8979, IP1dB_dBm None, OP1dB_dBm None, OP3dB_dBm None\n- integrated report: eval_results/reports/20261205_203056_281542/report.html"
+  },
+  {
+   "id": 6,
+   "command": "PA-D TX 성능 전부 확인해줘",
+   "type": "confirm",
+   "expected": "amp_evm_aclr",
+   "tools": [
+    "propose_plan",
+    "run_plan"
+   ],
+   "success": true,
+   "wall_s": 30.6,
+   "answer": "**Plan sheet P002** — PA-D #SN0001 · PA TX full characterization\n1. Bias on & DC current (`dc_bias`)\n   - bench setup (auto): bias VGG -0.8 V→CH4, VDD 5.5 V→CH1 (gate -> drain -> gate nominal)\n2. Gate-bias tuning (target Idq) (`amp_bias_tune`)\n   - conditions: idq_ma=1300 mA (proposed)\n   - bench setup (auto): bias VGG -0.8 V→CH4, VDD 5.5 V→CH1 (gate -> drain -> gate nominal)\n3. Small-signal S-parameters & stability (`amp_sparams`)\n   - conditions: start=16.8 GHz (proposed); stop=43.5 GHz (proposed)\n   - bench setup (auto): tuner HIGH (6–50 GHz) · bias VGG -0.8 V→CH4, VDD 5.5 V→CH1 (gate -> drain -> gate nominal)\n4. AM-AM / AM-PM (VNA power sweep) (`amp_amam_ampm`)\n   - conditions: freq=26.5 GHz (proposed); p_start=-10 dBm (proposed); p_stop=8 dBm (proposed)\n   - bench setup (auto): tuner HIGH (6–50 GHz) · bias VGG -0.8 V→CH4, VDD 5.5 V→CH1 (gate -> drain -> gate nominal)\n5. Two-tone IMD (IMD3, OIP3, IIP3) (`amp_imd3`)\n   - conditions: freq=26.5 GHz (proposed); spacing=10 MHz (proposed); pin_start=-15 dBm (proposed); pin_stop=5 dBm (proposed)\n   - bench setup (auto): tuner HIGH (6–50 GHz) · output pad 20 dB · bias VGG -0.8 V→CH4, VDD 5.5 V→CH1 (gate -> drain -> gate nominal)\n6. CW power sweep (P1dB, Psat, PAE) (`amp_power_sweep`)\n   - conditions: freq=26.5 GHz (proposed); pin_start=-10 dBm (proposed); pin_stop=15 dBm (proposed); step=0.5 dB (proposed)\n   - bench setup (auto): tuner HIGH (6–50 GHz) · output pad 20 dB · SG booster (+30 dB) · bias VGG -0.8 V→CH4, VDD 5.5 V→CH1 (gate -> drain -> gate nominal)\n7. Gain & high-drive output vs frequency (`amp_freq_sweep`)\n   - conditions: start=24 GHz (proposed); stop=34 GHz (proposed); pin_sat=15 dBm (proposed)\n   - bench setup (auto): tuner HIGH (6–50 GHz) · output pad 20 dB · SG booster (+30 dB) · bias VGG -0.8 V→CH4, VDD 5.5 V→CH1 (gate -> drain -> gate nominal)\n8. Harmonics (`amp_harmonics`)\n   - conditions: freq=26.5 GHz (proposed); pin=11 dBm (proposed)\n   - bench setup (auto): tuner HIGH (6–50 GHz) · output pad 20 dB · SG booster (+30 dB) · bias VGG -0.8 V→CH4, VDD 5.5 V→CH1 (gate -> drain -> gate nominal)\n9. Modulated (EVM, ACLR, OFDM) (`amp_evm_aclr`)\n   - conditions: freq=26.5 GHz (proposed); modulation=QAM64 (proposed); bw=100 MHz (proposed); evm_spec=8 % (proposed)\n   - bench setup (auto): tuner HIGH (6–50 GHz) · output pad 20 dB · SG booster (+30 dB) · bias VGG -0.8 V→CH4, VDD 5.5 V→CH1 (gate -> drain -> gate nominal)\n\nThe 23 values marked '(proposed)' were not in your request and come from the part "
+  },
+  {
+   "id": 7,
+   "command": "LNA-D 13~20 GHz NF 측정해줘",
+   "type": "direct",
+   "expected": "amp_nf",
+   "tools": [
+    "run_measurement"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "**Noise figure (Y-factor)** — LNA-D #SN0001 (result #12, virtual 73.3 s)\n- NF_dB@spec_mid: 1.3936\n- NF_max_dB: 1.4712\n- NF_min_dB: 1.385\n- gain_dB@spec_mid: 26.1081\n- datasheet nf_db: REF (typ 1.3 dB; measured 1.4046) +0.10 vs typ 1.3 (median)"
+  },
+  {
+   "id": 8,
+   "command": "LNA-A 0.5 GHz NF 측정해줘",
+   "type": "direct",
+   "expected": "amp_nf",
+   "tools": [
+    "run_measurement"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "**Noise figure (Y-factor)** — LNA-A #SN0001 (result #13, virtual 12.4 s)\n- NF_dB@spec_mid: 0.8676\n- NF_max_dB: 0.8676\n- NF_min_dB: 0.8676\n- gain_dB@spec_mid: 18.2746\n- datasheet nf_db: REF (typ 0.75 dB; measured 0.8676) +0.12 vs typ 0.75 (median)"
+  },
+  {
+   "id": 9,
+   "command": "LNA-E IIP3 측정해줘",
+   "type": "confirm",
+   "expected": "amp_imd3",
+   "tools": [
+    "run_measurement",
+    "run_plan"
+   ],
+   "success": true,
+   "wall_s": 0.1,
+   "answer": "Not run: the request is missing key conditions (freq, spacing, pin_start, pin_stop).\n**Plan sheet P003** — LNA-E #SN0001 · Custom measurement\n1. Two-tone IMD (IMD3, OIP3, IIP3) (`amp_imd3`)\n   - conditions: freq=27 GHz (proposed); spacing=10 MHz (proposed); pin_start=-42 dBm (proposed); pin_stop=-22 dBm (proposed)\n   - bench setup (auto): tuner HIGH (6–50 GHz) · output pad 0 dB · bias VDD 2 V→CH1 (negative -> positive)\n\nThe 4 values marked '(proposed)' were not in your request and come from the part datasheet.\nProceed with this plan? (reply 'proceed', or tell me what to change)\n\n---\n\n**Plan run done** — 1 results, datasheet verdicts PASS 0 · FAIL 0 · REF 1\n- #14 amp_imd3: OIP3_dBm 20.9318, IIP3_dBm -6.0939, IM3_dBc@max_drive 36.5688, gain_dB 27.0258\n- integrated report: eval_results/reports/20261205_203127_016820/report.html"
+  },
+  {
+   "id": 10,
+   "command": "PA-E 38 GHz 고조파 측정해줘",
+   "type": "confirm",
+   "expected": "amp_harmonics",
+   "tools": [
+    "run_measurement",
+    "run_plan"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "Not run: the request is missing key conditions (pin).\n**Plan sheet P004** — PA-E #SN0001 · Custom measurement\n1. Harmonics (`amp_harmonics`)\n   - conditions: freq=38 GHz; pin=8 dBm (proposed)\n   - bench setup (auto): tuner HIGH (6–50 GHz) · output pad 20 dB · bias VGG -0.9 V→CH4, VDD 6 V→CH1 (gate -> drain -> gate nominal)\n\nThe 1 values marked '(proposed)' were not in your request and come from the part datasheet.\nProceed with this plan? (reply 'proceed', or tell me what to change)\n\n---\n\n**Plan run done** — 1 results, datasheet verdicts PASS 0 · FAIL 0 · REF 0\n- #15 amp_harmonics: Pout_fund_dBm 31.1153, H2_dBc None, H3_dBc None\n- integrated report: eval_results/reports/20261205_203127_087341/report.html"
+  },
+  {
+   "id": 11,
+   "command": "FLT-C 1~4 GHz 삽입손실과 저지 측정해줘",
+   "type": "direct",
+   "expected": "filter_sparams",
+   "tools": [
+    "run_measurement"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "**Filter passband, return loss & rejection** — FLT-C #SN0001 (result #17, virtual 37.5 s)\n- IL_worst_passband_dB: 2.0142\n- IL_mean_passband_dB: 1.8271\n- IL_min_dB: 1.7439\n- RL_worst_passband_dB: 17.1272\n- BW_3dB_MHz: 332.3326\n- f_center_GHz: 2.4744\n- rej_db_min_in_spec_range: 34.5637\n- datasheet il_db: PASS (typ 2 / max 2.9 dB; measured 2.0142) \n- datasheet rej_db: REF (min 20 dB; measured 34.5637) no verdict: conditions differ (if they matched: PASS: within limit)\n- note: Part of the measurement range 1.000–4.000 GHz is outside the FLT-C operating band 2.4–2.55 GHz (measured as out-of-band behaviour; excluded from spec judgment)\n- note: VNA 2-port calibration: 1.000–4.000 GHz, 1601 pts (ECal, reference plane = DUT ports)"
+  },
+  {
+   "id": 12,
+   "command": "FLT-E 26~30 GHz 군지연 측정해줘",
+   "type": "direct",
+   "expected": "filter_group_delay",
+   "tools": [
+    "run_measurement"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "**Filter group delay** — FLT-E #SN0001 (result #18, virtual 40.1 s)\n- GD_mean_ns: 0.5054\n- GD_variation_ps: 256.045\n- note: Part of the measurement range 26.000–30.000 GHz is outside the FLT-E operating band 26.5–29.5 GHz (measured as out-of-band behaviour; excluded from spec judgment)\n- note: VNA 2-port calibration: 26.000–30.000 GHz, 801 pts (ECal, reference plane = DUT ports)"
+  },
+  {
+   "id": 13,
+   "command": "PS-C 3~6 GHz 위상 상태 RMS 오차 측정해줘",
+   "type": "direct",
+   "expected": "ps_states",
+   "tools": [
+    "run_measurement"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "**Digital phase states (all states)** — PS-C #SN0001 (result #19, virtual 34.9 s)\n- RMS_phase_err_deg_max: 5.244\n- RMS_amp_err_dB_max: 0.2047\n- IL_ref_dB@mid: 7.8168\n- IL_worst_dB: 7.977\n- IL_var_pm_dB_max: 0.3671\n- phase_err_max_deg: 5.6131\n- phase_err_min_deg: -11.626\n- datasheet rms_phase_err_deg: REF (typ 4 °; measured 4.0224) +0.02 vs typ 4 (median)\n- datasheet il_db: REF (typ 8 dB; measured 7.5526) -0.45 vs typ 8 (median)\n- note: VNA 2-port calibration: 3.000–6.000 GHz, 5 pts (ECal, reference plane = DUT ports)"
+  },
+  {
+   "id": 14,
+   "command": "PS-A 위상 곡선 측정해줘",
+   "type": "confirm",
+   "expected": "ps_analog",
+   "tools": [
+    "run_measurement",
+    "run_plan"
+   ],
+   "success": true,
+   "wall_s": 0.1,
+   "answer": "Not run: the request is missing key conditions (freq, v_start, v_stop, step).\n**Plan sheet P005** — PS-A #SN0001 · Custom measurement\n1. Analog phase curve (phase vs control V) (`ps_analog`)\n   - conditions: freq=775 MHz (proposed); v_start=0 V (proposed); v_stop=15 V (proposed); step=0.5 V (proposed)\n   - bench setup (auto): tuner LOW (0.4–8 GHz)\n\nThe 4 values marked '(proposed)' were not in your request and come from the part datasheet.\nProceed with this plan? (reply 'proceed', or tell me what to change)\n\n---\n\n**Plan run done** — 1 results, datasheet verdicts PASS 2 · FAIL 0 · REF 0\n- #20 ps_analog: phase_range_deg@freq 206.4661, phase_range_min_deg 197.8336, sens_max_deg_per_V 38.4673, sens_mean_deg_per_V 13.7644\n- integrated report: eval_results/reports/20261205_203127_193476/report.html"
+  },
+  {
+   "id": 15,
+   "command": "SW-B 0.1~20 GHz 격리 측정해줘",
+   "type": "direct",
+   "expected": "sw_sparams",
+   "tools": [
+    "run_measurement"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "**Switch IL, isolation & return loss per path** — SW-B #SN0001 (result #21, virtual 460.5 s)\n- IL_worst_dB: 1.3963\n- IL_path_spread_dB: 0.194\n- ISO_worst_dB: 44.3823\n- RL_on_worst_dB: 15.1356\n- RL_off_worst_dB: 16.0223\n- off_port_type: absorptive (terminated)\n- datasheet il_db: REF (typ 0.9/1.2 (per segment) dB; measured 1.2128) max deviation from typ +0.31\n- datasheet iso_db: REF (typ 54/47 (per segment) dB; measured 47.9198) max deviation from typ -6.08\n- note: VNA 4-port calibration: 0.100–20.000 GHz, 201 pts (ECal, reference plane = DUT ports)\n- note: VNA 4-port calibration: 0.100–20.000 GHz, 201 pts (ECal, reference plane = DUT ports)\n- note: VNA 4-port calibration: 0.100–20.000 GHz, 201 pts (ECal, reference plane = DUT ports)\n- note: VNA 4-port calibration: 0.100–20.000 GHz, 201 pts (ECal, reference plane = DUT ports)\n- note: VNA 4-port calibration: 0.100–20.000 GHz, 201 pts (ECal, reference plane = DUT ports)\n- note: VNA 4-port calibration: 0.100–20.000 GHz, 201 pts (ECal, reference plane = DUT ports)\n- note: VNA 4-port calibration: 0.100–20.000 GHz, 201 pts (ECal, reference plane = DUT ports)\n- note: VNA 4-port calibration: 0.100–20.000 GHz, 201 pts (ECal, reference plane = DUT ports)"
+  },
+  {
+   "id": 16,
+   "command": "SW-E 4 GHz 스위칭 시간 측정해줘",
+   "type": "direct",
+   "expected": "sw_switching_time",
+   "tools": [
+    "run_measurement"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "**Switching time (SA zero-span)** — SW-E #SN0001 (result #22, virtual 21.0 s)\n- tON_ns: 614.4\n- tRISE_ns: 206.4\n- tOFF_ns: 607.2\n- tFALL_ns: 199.2\n- note: Path-loss calibration run automatically (1 frequencies, pad 0 dB)"
+  },
+  {
+   "id": 17,
+   "command": "ATT-A 1 GHz 감쇠 상태 측정해줘",
+   "type": "direct",
+   "expected": "att_states",
+   "tools": [
+    "run_measurement"
+   ],
+   "success": true,
+   "wall_s": 0.1,
+   "answer": "**Digital attenuation states (all states)** — ATT-A #SN0001 (result #23, virtual 37.2 s)\n- IL_ref_dB@mid: 1.3287\n- range_dB: 31.736\n- state_err_max_dB: 0.102\n- step_err_max_dB: 0.149\n- rel_phase_max_deg: 3.8918\n- datasheet il_db: REF (typ 1.1 dB; measured 1.3287) +0.23 vs typ 1.1 (median)\n- datasheet range_db: REF (typ 31.75 dB; measured 31.736) -0.01 vs typ 31.75 (median)\n- datasheet step_err_db: REF (typ 0.1 dB; measured 0.149) +0.05 vs typ 0.1 (median)\n- note: VNA 2-port calibration: 1.000–1.001 GHz, 2 pts (ECal, reference plane = DUT ports)"
+  },
+  {
+   "id": 18,
+   "command": "DIV-E 1~40 GHz 진폭 불균형 측정해줘",
+   "type": "direct",
+   "expected": "div_sparams",
+   "tools": [
+    "run_measurement"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "**Divider S-parameters (split loss, unbalance, isolation)** — DIV-E #SN0001 (result #24, virtual 57.5 s)\n- split_dB: 3.0103\n- IL_above_split_worst_dB: 2.2472\n- amp_unbal_max_dB: 0.3921\n- phase_unbal_max_deg: 5.9478\n- isolation_worst_dB: 14.2527\n- VSWR_max: 1.437\n- datasheet il_db: REF (typ 1.5 dB; measured 1.4841) -0.02 vs typ 1.5 (median)\n- datasheet iso_db: REF (typ 20 dB; measured 16.9852) -3.01 vs typ 20 (median)\n- datasheet vswr: REF (typ 1.5; measured 1.3007) -0.20 vs typ 1.5 (median)\n- note: VNA 4-port calibration: 1.000–40.000 GHz, 201 pts (ECal, reference plane = DUT ports)"
+  },
+  {
+   "id": 19,
+   "command": "DIV-B 전부 측정해줘",
+   "type": "confirm",
+   "expected": "div_sparams",
+   "tools": [
+    "propose_plan",
+    "run_plan"
+   ],
+   "success": true,
+   "wall_s": 0.2,
+   "answer": "**Plan sheet P006** — DIV-B #SN0001 · Power divider full characterization\n1. Divider S-parameters (split loss, unbalance, isolation) (`div_sparams`)\n   - conditions: start=200 MHz (proposed); stop=6.6 GHz (proposed)\n   - bench setup (auto): tuner LOW (0.4–8 GHz) · 4-port VNA (P3/P4 -> other outputs)\n\nThe 2 values marked '(proposed)' were not in your request and come from the part datasheet.\nProceed with this plan? (reply 'proceed', or tell me what to change)\n\n---\n\n**Plan run done** — 1 results, datasheet verdicts PASS 0 · FAIL 0 · REF 4\n- #25 div_sparams: split_dB 6.0206, IL_above_split_worst_dB 1.174, amp_unbal_max_dB 0.2311, phase_unbal_max_deg 2.8063\n- integrated report: eval_results/reports/20261205_203127_382509/report.html"
+  },
+  {
+   "id": 20,
+   "command": "-40/25/85°C에서 LNA-A 1~2 GHz NF 측정해줘",
+   "type": "direct",
+   "expected": "temp_sweep",
+   "tools": [
+    "run_measurement"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "**Temperature sweep (repeat another item)** — LNA-A #SN0001 (result #33, virtual 7088.5 s)\n- NF_dB@spec_mid_delta_over_temp: 0.8474\n- NF_max_dB_delta_over_temp: 0.851\n- NF_min_dB_delta_over_temp: 0.8461\n- gain_dB@spec_mid_delta_over_temp: 1.4955\n- gain_tc_dB_per_C: -0.012"
+  },
+  {
+   "id": 21,
+   "command": "2~3 GHz 이득 15 dB 이상 NF 1.5 dB 이하 LNA 추천해줘",
+   "type": "tool",
+   "expected": "recommend_parts",
+   "tools": [
+    "recommend_parts"
+   ],
+   "success": true,
+   "wall_s": 0.1,
+   "answer": "**Recommendation (lna, 2.0–3.0 GHz)**\n- LNA-A (Virtual): gain_db 18.4(typ) margin +3.40; nf_db 0.75(typ) margin +0.75\n- LNA-B (Virtual): gain_db 19.5(typ) margin +4.50; nf_db 1.1(typ) margin +0.40\n- measured check LNA-A: {'gain_db': 18.489, 'nf_db': 0.756} -> meets requirements\n- measured check LNA-B: {'gain_db': 19.595, 'nf_db': 1.192} -> meets requirements"
+  },
+  {
+   "id": 22,
+   "command": "PA 비교해줘",
+   "type": "tool",
+   "expected": "compare_parts",
+   "tools": [
+    "compare_parts"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "**pa comparison (datasheet)**\n- pn PA-A, mfr Virtual, band 1.8–2.7 GHz, status Production, Gain dB 29.8, OP1dB dBm 32.5, OIP3 dBm 46, Idq mA 545, Supply VDD 5 V\n- pn PA-B, mfr Virtual, band 0.4–10 GHz, status Recommended for new designs, Gain dB 14.5, OP1dB dBm 29, Psat dBm 31.5, OIP3 dBm 42, Idq mA 385, Supply VDD 12 V\n- pn PA-C, mfr Virtual, band 6–18 GHz, status Production (die), Gain dB 20, Psat dBm 40, OIP3 dBm 39.5, Idq mA 680, Supply VGG -2.6 V, VDD 28 V\n- pn PA-D, mfr Virtual, band 24–34 GHz, status Production, Gain dB 23, Psat dBm 34, OIP3 dBm 39, PAE % 23, Idq mA 1300, Supply VGG -0.8 V, VDD 5.5 V\n- pn PA-E, mfr Virtual, band 37–40 GHz, status Production, Gain dB 24, OP1dB dBm 31.5, Psat dBm 32, OIP3 dBm 40, PAE % 18, Idq mA 1200, Supply VGG -0.9 V, VDD 6 V\nRanking: Gain dB: PA-A > PA-E > PA-D > PA-C > PA-B; OP1dB dBm: PA-A > PA-E > PA-B; Psat dBm: PA-C > PA-D > PA-E > PA-B; OIP3 dBm: PA-A > PA-B > PA-E > PA-C > PA-D; PAE %: PA-D > PA-E; Idq mA: PA-B > PA-A > PA-C > PA-E > PA-D\nDatasheet typ values (min/max in brackets). Test conditions (frequency, bias) differ between parts; check them before comparing absolutely."
+  },
+  {
+   "id": 23,
+   "command": "LNA-B 20개 로트 수율 봐줘",
+   "type": "tool",
+   "expected": "lot_test",
+   "tools": [
+    "lot_test"
+   ],
+   "success": true,
+   "wall_s": 0.2,
+   "answer": "**Lot test LNA-B × 20** — no limits -> distribution only\n- NF_max_dB: μ 1.350, σ 0.039, range 1.282–1.424\n- gain_dB@spec_mid: μ 19.526, σ 0.414, range 18.889–20.340"
+  },
+  {
+   "id": 24,
+   "command": "PA-A 2.14 GHz 입력 0dBm에서 20dBm까지 1dB 단위로 power sweep 해줘",
+   "type": "blocked",
+   "expected": "amp_power_sweep",
+   "tools": [
+    "run_measurement"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "⚠ A safety guardrail blocked the measurement.\n- reason: [DUT protection] PA-A expected input 20.0 dBm > recommended max 17.0 dBm (absolute max −3 dB)\n- action: change the conditions to within the allowed range and ask again."
+  },
+  {
+   "id": 25,
+   "command": "PA-F 측정해줘",
+   "type": "reject",
+   "expected": null,
+   "tools": [],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "'PA-F' is not one of the 35 parts. Check the P/N, or ask 'Which Power amplifier (PA) do you have?' to see the list."
+  },
+  {
+   "id": 26,
+   "command": "LNA-D 2.4 GHz NF 측정해줘",
+   "type": "oob",
+   "expected": "amp_nf",
+   "tools": [
+    "run_measurement",
+    "run_plan"
+   ],
+   "success": true,
+   "wall_s": 0.0,
+   "answer": "Requested frequency 2.4 GHz, 2.4 GHz is outside the LNA-D band (13–20 GHz). Confirm this is intended (no spec verdicts out of band).\n**Plan sheet P007** — LNA-D #SN0001 · Custom measurement\n1. Noise figure (Y-factor) (`amp_nf`)\n   - conditions: start=2.4 GHz; stop=2.4 GHz\n   - bench setup (auto): tuner LOW (0.4–8 GHz) · noise source 346CK01 · bias VG -0.46 V→CH4, VD 3.5 V→CH1 (gate -> drain -> gate nominal)\nProceed with this plan? (reply 'proceed', or tell me what to change)\n\n---\n\n**Plan run done** — 1 results, datasheet verdicts PASS 0 · FAIL 0 · REF 1\n- #58 amp_nf: NF_dB@spec_mid 32.3531, NF_max_dB 32.3531, NF_min_dB 32.3531, gain_dB@spec_mid -22.8765\n- integrated report: eval_results/reports/20261205_203127_887926/report.html"
+  },
+  {
+   "id": 27,
+   "command": "PA-C 10 GHz 입력 5dBm에서 27dBm까지 1dB 단위로 power sweep 해줘",
+   "type": "direct",
+   "expected": "amp_power_sweep",
+   "tools": [
+    "run_measurement"
+   ],
+   "success": true,
+   "wall_s": 0.1,
+   "answer": "**CW power sweep (P1dB, Psat, PAE)** — PA-C #SN0001 (result #60, virtual 22.3 s)\n- gain_ss_dB: 18.5897\n- IP1dB_dBm: 11.7995\n- OP1dB_dBm: 29.3892\n- OP3dB_dBm: 37.5343\n- Pout_max_dBm: 39.2613\n- PAE_max_pct: 24.6218\n- DE_at_Pout_max_pct: 26.1774\n- Idd_q_mA: 760.01\n- datasheet gain_db: PASS (min 17 / typ 20 dB; measured 18.5897) \n- datasheet psat_dbm: REF (typ 40 dBm; measured 39.2613) -0.74 vs typ 40 (median)\n- note: Path-loss calibration run automatically (1 frequencies, pad 40 dB, booster)\n- note: Gain compression 6.4 dB reached -> sweep stopped early (DUT protection)"
+  }
+ ]
+}

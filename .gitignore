@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Generated reports (large; regenerate with the CLI)
+reports/
+eval_results/reports/
+
+# Secrets / local
+.env
+*.key
+.streamlit/secrets.toml
+
+# Local dev log (Korean)
+PROGRESS.md

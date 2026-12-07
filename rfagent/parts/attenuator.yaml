@@ -1,0 +1,105 @@
+# 5 attenuators. model.ctrl: digital(bits, lsb_db) | vva (DAC voltage) | fixed.
+category: attenuator
+parts:
+- pn: ATT-A
+  mfr: Virtual
+  title: 0.1–6 GHz 7-bit 0.25 dB digital attenuator
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.1e9, 6.0e9]
+  supplies:
+    VDD: {ch: 1, nom: 3.3, max: 5.5, i_nom: 0.0003, i_lim: 0.01}
+  control: {type: digital, bits: 7, lsb_db: 0.25}
+  abs_max: {pin_dbm: 30.0}
+  cond: {vdd: 3.3, temp: 25, f: [1.0e9, 1.0e9]}
+  specs:
+    il_db: {typ: 1.1, note: "1 GHz"}
+    range_db: {typ: 31.75}
+    step_err_db: {typ: 0.1, note: "±"}
+    ip1db_dbm: {typ: 31.0}
+    iip3_dbm: {typ: 54.0}
+    settle_ns: {typ: 250.0}
+  model: {ctrl: digital, bits: 7, lsb_db: 0.25, il_db: 1.1, il_slope_db_per_ghz: 0.12, bit_err_pct: 0.6, rel_phase_deg_per_db_ghz: 0.12, iip3_dbm: 54.0, ip1db_dbm: 31.0, ton_ns: 250.0, trise_ns: 60.0}
+  assumed: [supplies.VDD.nom, abs_max.pin_dbm, model.il_slope_db_per_ghz]
+  sigma: {bit_err_pct: 0.15, il_db: 0.08}
+
+- pn: ATT-B
+  mfr: Virtual
+  title: 0.1–13 GHz 6-bit 0.5 dB GaAs digital attenuator (VEE −3 to −5 V)
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.1e9, 13.0e9]
+  supplies:
+    VEE: {ch: 4, nom: -3.0, min: -5.5, max: 0.0, i_nom: 0.0005, i_lim: 0.01}
+  control: {type: digital, bits: 6, lsb_db: 0.5}
+  abs_max: {pin_dbm: 25.0}
+  cond: {vee: -3.0, temp: 25, f: [0.1e9, 13.0e9]}
+  specs:
+    il_db: {typ: 2.8, note: "4 GHz; <4 dB over the full band", f: [3.5e9, 4.5e9]}
+    range_db: {typ: 31.5}
+    state_err_db: {formula: [0.2, 4.0], note: "±(0.2 dB + 4 % × attenuation setting)"}
+    step_err_db: {typ: 0.5, note: "±"}
+    ip01db_dbm: {typ: 22.0}
+    iip3_dbm: {typ: 45.0}
+    rel_phase_deg: {typ: 30.0, note: "6 GHz", f: [5.5e9, 6.5e9]}
+  model: {ctrl: digital, bits: 6, lsb_db: 0.5, il_db: 2.5, il_slope_db_per_ghz: 0.12, bit_err_pct: 2.5, rel_phase_deg_per_db_ghz: 0.16, iip3_dbm: 45.0, ip1db_dbm: 24.0, ton_ns: 60.0, trise_ns: 20.0}
+  assumed: [model.ton_ns, model.trise_ns, model.il_slope_db_per_ghz]
+  sigma: {bit_err_pct: 0.6, il_db: 0.15}
+
+- pn: ATT-C
+  mfr: Virtual
+  title: 9 kHz–40 GHz 6-bit 0.5 dB SOI digital attenuator
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.01e9, 40.0e9]
+  supplies:
+    VSS: {ch: 4, nom: -3.3, min: -3.6, max: 0.0, i_nom: 0.0003, i_lim: 0.01}
+    VDD: {ch: 1, nom: 3.3, max: 3.6, i_nom: 0.0003, i_lim: 0.01}
+  control: {type: digital, bits: 6, lsb_db: 0.5}
+  abs_max: {pin_dbm: 31.0}
+  cond: {vdd: 3.3, temp: 25, f: [0.01e9, 40.0e9]}
+  specs:
+    il_db: {typ: [[0.01e9, 10e9, 1.6], [10e9, 20e9, 2.4], [20e9, 30e9, 3.4], [30e9, 40e9, 4.6]]}
+    range_db: {typ: 31.5}
+    state_err_db: {formula: [0.4, 3.0], note: "±(0.4 dB + 3%)"}
+    step_err_db: {typ: 0.25, note: "± (±0.65 at high frequency)"}
+    ip01db_dbm: {typ: 30.0}
+  model: {ctrl: digital, bits: 6, lsb_db: 0.5, il_db: 1.4, il_slope_db_per_ghz: 0.08, bit_err_pct: 1.2, rel_phase_deg_per_db_ghz: 0.05, iip3_dbm: 50.0, ip1db_dbm: 32.0, ton_ns: 400.0, trise_ns: 100.0}
+  assumed: [supplies.VSS.nom, specs.il_db.f, model.iip3_dbm, model.ton_ns, model.trise_ns]
+  sigma: {bit_err_pct: 0.3, il_db: 0.1}
+
+- pn: ATT-D
+  mfr: Virtual
+  title: DC–18 GHz GaAs voltage-variable attenuator (VVA)
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.01e9, 18.0e9]
+  control: {type: analog, dac: 2, v_min: -3.0, v_max: 0.0}
+  abs_max: {pin_dbm: 25.0, vctl_min: -5.0}
+  cond: {temp: 25, f: [0.01e9, 18.0e9]}
+  specs:
+    range_db: {typ: 30.0}
+    il_db: {typ: 3.3}
+  model: {ctrl: vva, il_db: 2.6, il_slope_db_per_ghz: 0.06, range_db: 32.0, v_mid: -1.2, v_width: 0.22, iip3_dbm: 25.0, ip1db_dbm: 12.0, ton_ns: 50, trise_ns: 20}
+  assumed: [abs_max.pin_dbm, model.v_mid, model.v_width, model.iip3_dbm, model.ip1db_dbm]
+  sigma: {v_mid: 0.05, il_db: 0.12}
+
+- pn: ATT-E
+  mfr: Virtual
+  title: DC–18 GHz fixed 10 dB attenuator (2 W, SMA)
+  status: Active
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.01e9, 18.0e9]
+  power_w: 2.0
+  control: {type: none}
+  cond: {temp: 25, f: [0.01e9, 18.0e9]}
+  specs:
+    atten_db: {min: 9.4, typ: 10.0, max: 10.6}
+  model: {ctrl: fixed, atten_db: 10.0, atten_slope_db_per_ghz: 0.015, vswr_max: 1.25, iip3_dbm: 70.0}
+  assumed: [model.atten_slope_db_per_ghz, model.vswr_max]
+  sigma: {atten_db: 0.12}

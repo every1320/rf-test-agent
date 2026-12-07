@@ -1,0 +1,1040 @@
+{
+ "plan": {
+  "plan_id": "P001",
+  "title": "PA TX full characterization",
+  "pn": "PA-C",
+  "serial": "SN0001",
+  "part": {
+   "pn": "PA-C",
+   "mfr": "Virtual",
+   "category": "pa",
+   "title": "6–18 GHz 10 W GaN PA (die, 28 V, negative gate)",
+   "band": "6–18 GHz",
+   "key_specs": "20 dB gain · 40 dBm Psat · 39.5 dBm OIP3 · 28.0 V/680 mA +gate",
+   "status": "Production (die)"
+  },
+  "steps": [
+   {
+    "routine": "dc_bias",
+    "title": "Bias on & DC current",
+    "risk": 1,
+    "params": [
+     {
+      "name": "vdd",
+      "value": 28.0,
+      "unit": "V",
+      "display": "28 V",
+      "source": "auto",
+      "key": false,
+      "desc": "drain/main supply (nominal if empty)"
+     },
+     {
+      "name": "vgg",
+      "value": null,
+      "unit": "V",
+      "display": "-",
+      "source": "default",
+      "key": false,
+      "desc": "gate voltage (gate devices; nominal or tuned value if empty)"
+     }
+    ],
+    "args": {
+     "vdd": 28.0,
+     "vgg": null
+    },
+    "equipment": "bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+   },
+   {
+    "routine": "amp_bias_tune",
+    "title": "Gate-bias tuning (target Idq)",
+    "risk": 1,
+    "params": [
+     {
+      "name": "idq_ma",
+      "value": 680,
+      "unit": "mA",
+      "display": "680 mA",
+      "source": "auto",
+      "key": true,
+      "desc": "target quiescent current"
+     },
+     {
+      "name": "tol_pct",
+      "value": 1.0,
+      "unit": "%",
+      "display": "1 %",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     }
+    ],
+    "args": {
+     "idq_ma": 680,
+     "tol_pct": 1.0
+    },
+    "equipment": "bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+   },
+   {
+    "routine": "amp_sparams",
+    "title": "Small-signal S-parameters & stability",
+    "risk": 1,
+    "params": [
+     {
+      "name": "start",
+      "value": 4199999999.9999995,
+      "unit": "Hz",
+      "display": "4.2 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "stop",
+      "value": 23400000000.0,
+      "unit": "Hz",
+      "display": "23.4 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "points",
+      "value": 401,
+      "unit": "pts",
+      "display": "401 pts",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     },
+     {
+      "name": "power",
+      "value": -30.0,
+      "unit": "dBm",
+      "display": "-30 dBm",
+      "source": "auto",
+      "key": false,
+      "desc": "VNA port power"
+     },
+     {
+      "name": "vdd",
+      "value": 28.0,
+      "unit": "V",
+      "display": "28 V",
+      "source": "auto",
+      "key": false,
+      "desc": ""
+     }
+    ],
+    "args": {
+     "start": 4199999999.9999995,
+     "stop": 23400000000.0,
+     "points": 401,
+     "power": -30.0,
+     "vdd": 28.0
+    },
+    "equipment": "tuner LOW (0.4–8 GHz) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+   },
+   {
+    "routine": "amp_amam_ampm",
+    "title": "AM-AM / AM-PM (VNA power sweep)",
+    "risk": 2,
+    "params": [
+     {
+      "name": "freq",
+      "value": 12000000000.0,
+      "unit": "Hz",
+      "display": "12 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "p_start",
+      "value": -1.0,
+      "unit": "dBm",
+      "display": "-1 dBm",
+      "source": "auto",
+      "key": true,
+      "desc": "DUT input start"
+     },
+     {
+      "name": "p_stop",
+      "value": 8.0,
+      "unit": "dBm",
+      "display": "8 dBm",
+      "source": "auto",
+      "key": true,
+      "desc": "DUT input stop"
+     },
+     {
+      "name": "step",
+      "value": 1.0,
+      "unit": "dB",
+      "display": "1 dB",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     },
+     {
+      "name": "vdd",
+      "value": 28.0,
+      "unit": "V",
+      "display": "28 V",
+      "source": "auto",
+      "key": false,
+      "desc": ""
+     }
+    ],
+    "args": {
+     "freq": 12000000000.0,
+     "p_start": -1.0,
+     "p_stop": 8.0,
+     "step": 1.0,
+     "vdd": 28.0
+    },
+    "equipment": "tuner HIGH (6–50 GHz) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+   },
+   {
+    "routine": "amp_imd3",
+    "title": "Two-tone IMD (IMD3, OIP3, IIP3)",
+    "risk": 2,
+    "params": [
+     {
+      "name": "freq",
+      "value": 12000000000.0,
+      "unit": "Hz",
+      "display": "12 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "spacing",
+      "value": 10000000.0,
+      "unit": "Hz",
+      "display": "10 MHz",
+      "source": "default",
+      "key": true,
+      "desc": "tone spacing"
+     },
+     {
+      "name": "pin_start",
+      "value": -6.0,
+      "unit": "dBm",
+      "display": "-6 dBm",
+      "source": "auto",
+      "key": true,
+      "desc": "two-tone total input start"
+     },
+     {
+      "name": "pin_stop",
+      "value": 14.0,
+      "unit": "dBm",
+      "display": "14 dBm",
+      "source": "auto",
+      "key": true,
+      "desc": "two-tone total input stop"
+     },
+     {
+      "name": "step",
+      "value": 2.0,
+      "unit": "dB",
+      "display": "2 dB",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     },
+     {
+      "name": "vdd",
+      "value": 28.0,
+      "unit": "V",
+      "display": "28 V",
+      "source": "auto",
+      "key": false,
+      "desc": ""
+     }
+    ],
+    "args": {
+     "freq": 12000000000.0,
+     "spacing": 10000000.0,
+     "pin_start": -6.0,
+     "pin_stop": 14.0,
+     "step": 2.0,
+     "vdd": 28.0
+    },
+    "equipment": "tuner HIGH (6–50 GHz) · output pad 20 dB · SG booster (+30 dB) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+   },
+   {
+    "routine": "amp_power_sweep",
+    "title": "CW power sweep (P1dB, Psat, PAE)",
+    "risk": 3,
+    "params": [
+     {
+      "name": "freq",
+      "value": 12000000000.0,
+      "unit": "Hz",
+      "display": "12 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "pin_start",
+      "value": -1.0,
+      "unit": "dBm",
+      "display": "-1 dBm",
+      "source": "auto",
+      "key": true,
+      "desc": "DUT input start"
+     },
+     {
+      "name": "pin_stop",
+      "value": 24.0,
+      "unit": "dBm",
+      "display": "24 dBm",
+      "source": "auto",
+      "key": true,
+      "desc": "DUT input stop"
+     },
+     {
+      "name": "step",
+      "value": 0.5,
+      "unit": "dB",
+      "display": "0.5 dB",
+      "source": "default",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "vdd",
+      "value": 28.0,
+      "unit": "V",
+      "display": "28 V",
+      "source": "auto",
+      "key": false,
+      "desc": ""
+     },
+     {
+      "name": "stop_compression",
+      "value": 6.0,
+      "unit": "dB",
+      "display": "6 dB",
+      "source": "default",
+      "key": false,
+      "desc": "stop early at this compression (DUT protection)"
+     }
+    ],
+    "args": {
+     "freq": 12000000000.0,
+     "pin_start": -1.0,
+     "pin_stop": 24.0,
+     "step": 0.5,
+     "vdd": 28.0,
+     "stop_compression": 6.0
+    },
+    "equipment": "tuner HIGH (6–50 GHz) · output pad 40 dB · SG booster (+30 dB) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+   },
+   {
+    "routine": "amp_freq_sweep",
+    "title": "Gain & high-drive output vs frequency",
+    "risk": 3,
+    "params": [
+     {
+      "name": "start",
+      "value": 6000000000.0,
+      "unit": "Hz",
+      "display": "6 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "stop",
+      "value": 18000000000.0,
+      "unit": "Hz",
+      "display": "18 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "points",
+      "value": 7,
+      "unit": "pts",
+      "display": "7 pts",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     },
+     {
+      "name": "pin_ss",
+      "value": 4.0,
+      "unit": "dBm",
+      "display": "4 dBm",
+      "source": "auto",
+      "key": false,
+      "desc": "small-signal input"
+     },
+     {
+      "name": "pin_sat",
+      "value": 24.0,
+      "unit": "dBm",
+      "display": "24 dBm",
+      "source": "auto",
+      "key": true,
+      "desc": "high-drive input"
+     },
+     {
+      "name": "vdd",
+      "value": 28.0,
+      "unit": "V",
+      "display": "28 V",
+      "source": "auto",
+      "key": false,
+      "desc": ""
+     }
+    ],
+    "args": {
+     "start": 6000000000.0,
+     "stop": 18000000000.0,
+     "points": 7,
+     "pin_ss": 4.0,
+     "pin_sat": 24.0,
+     "vdd": 28.0
+    },
+    "equipment": "tuner HIGH (6–50 GHz) · output pad 40 dB · SG booster (+30 dB) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+   },
+   {
+    "routine": "amp_harmonics",
+    "title": "Harmonics",
+    "risk": 3,
+    "params": [
+     {
+      "name": "freq",
+      "value": 12000000000.0,
+      "unit": "Hz",
+      "display": "12 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "pin",
+      "value": 20.0,
+      "unit": "dBm",
+      "display": "20 dBm",
+      "source": "auto",
+      "key": true,
+      "desc": "DUT input"
+     },
+     {
+      "name": "n_harm",
+      "value": 3,
+      "unit": "",
+      "display": "3",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     },
+     {
+      "name": "vdd",
+      "value": 28.0,
+      "unit": "V",
+      "display": "28 V",
+      "source": "auto",
+      "key": false,
+      "desc": ""
+     }
+    ],
+    "args": {
+     "freq": 12000000000.0,
+     "pin": 20.0,
+     "n_harm": 3,
+     "vdd": 28.0
+    },
+    "equipment": "tuner HIGH (6–50 GHz) · output pad 40 dB · SG booster (+30 dB) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+   },
+   {
+    "routine": "amp_evm_aclr",
+    "title": "Modulated (EVM, ACLR, OFDM)",
+    "risk": 3,
+    "params": [
+     {
+      "name": "freq",
+      "value": 12000000000.0,
+      "unit": "Hz",
+      "display": "12 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "modulation",
+      "value": "QAM64",
+      "unit": "",
+      "display": "QAM64",
+      "source": "default",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "bw",
+      "value": 100000000.0,
+      "unit": "Hz",
+      "display": "100 MHz",
+      "source": "auto",
+      "key": true,
+      "desc": "channel bandwidth"
+     },
+     {
+      "name": "pin_start",
+      "value": 0.0,
+      "unit": "dBm",
+      "display": "0 dBm",
+      "source": "auto",
+      "key": false,
+      "desc": "average input start"
+     },
+     {
+      "name": "pin_stop",
+      "value": 20.0,
+      "unit": "dBm",
+      "display": "20 dBm",
+      "source": "auto",
+      "key": false,
+      "desc": "average input stop"
+     },
+     {
+      "name": "step",
+      "value": 2.0,
+      "unit": "dB",
+      "display": "2 dB",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     },
+     {
+      "name": "evm_spec",
+      "value": 8.0,
+      "unit": "%",
+      "display": "8 %",
+      "source": "default",
+      "key": true,
+      "desc": "EVM limit (NR 64QAM 8 %)"
+     },
+     {
+      "name": "vdd",
+      "value": 28.0,
+      "unit": "V",
+      "display": "28 V",
+      "source": "auto",
+      "key": false,
+      "desc": ""
+     }
+    ],
+    "args": {
+     "freq": 12000000000.0,
+     "modulation": "QAM64",
+     "bw": 100000000.0,
+     "pin_start": 0.0,
+     "pin_stop": 20.0,
+     "step": 2.0,
+     "evm_spec": 8.0,
+     "vdd": 28.0
+    },
+    "equipment": "tuner HIGH (6–50 GHz) · output pad 40 dB · SG booster (+30 dB) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+   },
+   {
+    "routine": "amp_loadpull",
+    "title": "Load-pull (Pout & PAE contours)",
+    "risk": 3,
+    "params": [
+     {
+      "name": "freq",
+      "value": 12000000000.0,
+      "unit": "Hz",
+      "display": "12 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "pin",
+      "value": 21.0,
+      "unit": "dBm",
+      "display": "21 dBm",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "rings",
+      "value": 4,
+      "unit": "",
+      "display": "4",
+      "source": "default",
+      "key": false,
+      "desc": "number of |Γ| rings (0.15 spacing)"
+     },
+     {
+      "name": "angles",
+      "value": 12,
+      "unit": "",
+      "display": "12",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     },
+     {
+      "name": "vdd",
+      "value": 28.0,
+      "unit": "V",
+      "display": "28 V",
+      "source": "auto",
+      "key": false,
+      "desc": ""
+     }
+    ],
+    "args": {
+     "freq": 12000000000.0,
+     "pin": 21.0,
+     "rings": 4,
+     "angles": 12,
+     "vdd": 28.0
+    },
+    "equipment": "tuner HIGH (6–50 GHz) · output pad 40 dB · SG booster (+30 dB) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+   }
+  ],
+  "gaps": [
+   "amp_bias_tune.idq_ma",
+   "amp_sparams.start",
+   "amp_sparams.stop",
+   "amp_amam_ampm.freq",
+   "amp_amam_ampm.p_start",
+   "amp_amam_ampm.p_stop",
+   "amp_imd3.freq",
+   "amp_imd3.spacing",
+   "amp_imd3.pin_start",
+   "amp_imd3.pin_stop",
+   "amp_power_sweep.freq",
+   "amp_power_sweep.pin_start",
+   "amp_power_sweep.pin_stop",
+   "amp_power_sweep.step",
+   "amp_freq_sweep.start",
+   "amp_freq_sweep.stop",
+   "amp_freq_sweep.pin_sat",
+   "amp_harmonics.freq",
+   "amp_harmonics.pin",
+   "amp_evm_aclr.freq",
+   "amp_evm_aclr.modulation",
+   "amp_evm_aclr.bw",
+   "amp_evm_aclr.evm_spec",
+   "amp_loadpull.freq",
+   "amp_loadpull.pin"
+  ],
+  "fully_specified": false,
+  "spec_conditions": {
+   "f": [
+    6.0,
+    18.0
+   ],
+   "vdd": 28.0,
+   "temp": 25
+  },
+  "policy": "Key conditions the user did not set are marked 'proposed'. Runs after confirmation or edits."
+ },
+ "confirmation": {
+  "confirmed": true,
+  "note": "example generation (user confirmation assumed)",
+  "gaps_accepted_as_proposed": [
+   "amp_bias_tune.idq_ma",
+   "amp_sparams.start",
+   "amp_sparams.stop",
+   "amp_amam_ampm.freq",
+   "amp_amam_ampm.p_start",
+   "amp_amam_ampm.p_stop",
+   "amp_imd3.freq",
+   "amp_imd3.spacing",
+   "amp_imd3.pin_start",
+   "amp_imd3.pin_stop",
+   "amp_power_sweep.freq",
+   "amp_power_sweep.pin_start",
+   "amp_power_sweep.pin_stop",
+   "amp_power_sweep.step",
+   "amp_freq_sweep.start",
+   "amp_freq_sweep.stop",
+   "amp_freq_sweep.pin_sat",
+   "amp_harmonics.freq",
+   "amp_harmonics.pin",
+   "amp_evm_aclr.freq",
+   "amp_evm_aclr.modulation",
+   "amp_evm_aclr.bw",
+   "amp_evm_aclr.evm_spec",
+   "amp_loadpull.freq",
+   "amp_loadpull.pin"
+  ]
+ },
+ "results": [
+  {
+   "routine": "dc_bias",
+   "part": "PA-C #SN0001",
+   "title": "Bias on & DC current",
+   "conditions": {
+    "vdd": 28.0,
+    "vgg": -2.6,
+    "temp": 24.95
+   },
+   "metrics": {
+    "VGG_V": -2.6001,
+    "VGG_mA": 0.507,
+    "VDD_V": 28.0,
+    "VDD_mA": 679.988,
+    "P_dc_mW": 19040.983
+   },
+   "datasheet_check": [
+    {
+     "key": "idq_ma",
+     "spec": "typ 680 mA",
+     "measured": 679.988,
+     "unit": "mA",
+     "verdict": "REF",
+     "detail": "-0.01 vs typ 680 (median)",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only",
+     "note": ""
+    }
+   ],
+   "warnings": [],
+   "virtual_time_s": 0.4
+  },
+  {
+   "routine": "amp_bias_tune",
+   "part": "PA-C #SN0001",
+   "title": "Gate-bias tuning (target Idq)",
+   "conditions": {
+    "idq_ma": 680,
+    "tol_pct": 1.0,
+    "vdd": 28.0,
+    "vgg": -2.6005,
+    "temp": 25.14
+   },
+   "metrics": {
+    "Vgg_V": -2.6005,
+    "Idq_mA": 679.419,
+    "target_mA": 680,
+    "iterations": 9
+   },
+   "datasheet_check": [
+    {
+     "key": "idq_ma",
+     "spec": "typ 680 mA",
+     "measured": 679.419,
+     "unit": "mA",
+     "verdict": "REF",
+     "detail": "-0.58 vs typ 680 (median)",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only",
+     "note": ""
+    }
+   ],
+   "warnings": [],
+   "virtual_time_s": 0.9
+  },
+  {
+   "routine": "amp_sparams",
+   "part": "PA-C #SN0001",
+   "title": "Small-signal S-parameters & stability",
+   "conditions": {
+    "start": 4200000000.0,
+    "stop": 23400000000.0,
+    "points": 401,
+    "power": -30.0,
+    "vdd": 28.0,
+    "vgg": -2.6005,
+    "temp": 25.22
+   },
+   "metrics": {
+    "gain_dB@spec_mid": 18.9194,
+    "gain_min_dB": 18.6521,
+    "gain_max_dB": 18.9557,
+    "gain_flatness_dB": 0.3036,
+    "S11_worst_dB": -15.4948,
+    "S22_worst_dB": -11.6941,
+    "isolation_dB": 42.3928,
+    "K_min": 6.8719,
+    "mu_min": 2.2497,
+    "unconditionally_stable": true
+   },
+   "datasheet_check": [
+    {
+     "key": "gain_db",
+     "spec": "min 17 / typ 20 dB",
+     "measured": 18.6521,
+     "unit": "dB",
+     "verdict": "PASS",
+     "detail": "",
+     "reason": "",
+     "note": "min 17–19 dB depending on band"
+    }
+   ],
+   "warnings": [
+    "Part of the measurement range 4.200–23.400 GHz is outside the PA-C operating band 6–18 GHz (measured as out-of-band behaviour; excluded from spec judgment)",
+    "VNA 2-port calibration: 4.200–23.400 GHz, 401 pts (ECal, reference plane = DUT ports)"
+   ],
+   "virtual_time_s": 32.5
+  },
+  {
+   "routine": "amp_amam_ampm",
+   "part": "PA-C #SN0001",
+   "title": "AM-AM / AM-PM (VNA power sweep)",
+   "conditions": {
+    "freq": 12000000000.0,
+    "p_start": -1.0,
+    "p_stop": 8.0,
+    "step": 1.0,
+    "vdd": 28.0,
+    "pad_dB": 40,
+    "vgg": -2.6005,
+    "temp": 25.26
+   },
+   "metrics": {
+    "gain_ss_dB": 19.0552,
+    "Pin_at_1dB_comp_dBm": null,
+    "AM_PM_at_1dB_comp_deg": null,
+    "AM_PM_max_deg": 0.6841
+   },
+   "datasheet_check": [],
+   "warnings": [
+    "Path-loss calibration run automatically (1 frequencies, pad 40 dB)",
+    "VNA 2-port calibration: 11.999–12.001 GHz, 3 pts (ECal, reference plane = DUT ports)",
+    "VNA source max reached -> points at 8.0 dBm and above skipped"
+   ],
+   "virtual_time_s": 50.5
+  },
+  {
+   "routine": "amp_imd3",
+   "part": "PA-C #SN0001",
+   "title": "Two-tone IMD (IMD3, OIP3, IIP3)",
+   "conditions": {
+    "freq": 12000000000.0,
+    "spacing": 10000000.0,
+    "pin_start": -6.0,
+    "pin_stop": 14.0,
+    "step": 2.0,
+    "vdd": 28.0,
+    "pad_dB": 20.0,
+    "booster": true,
+    "vgg": -2.6005,
+    "temp": 25.33
+   },
+   "metrics": {
+    "OIP3_dBm": 38.3211,
+    "IIP3_dBm": 19.4313,
+    "IM3_dBc@max_drive": 23.8199,
+    "gain_dB": 18.8898
+   },
+   "datasheet_check": [
+    {
+     "key": "oip3_dbm",
+     "spec": "typ 39.5 dBm",
+     "measured": 38.3211,
+     "unit": "dBm",
+     "verdict": "REF",
+     "detail": "-1.18 vs typ 39.5 (median)",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only",
+     "note": "28 dBm/tone"
+    }
+   ],
+   "warnings": [
+    "Path-loss calibration run automatically (1 frequencies, pad 20 dB, booster)"
+   ],
+   "virtual_time_s": 20.6
+  },
+  {
+   "routine": "amp_power_sweep",
+   "part": "PA-C #SN0001",
+   "title": "CW power sweep (P1dB, Psat, PAE)",
+   "conditions": {
+    "freq": 12000000000.0,
+    "pin_start": -1.0,
+    "pin_stop": 24.0,
+    "step": 0.5,
+    "vdd": 28.0,
+    "stop_compression": 6.0,
+    "pad_dB": 40.0,
+    "booster": true,
+    "vgg": -2.6005,
+    "temp": 25.23
+   },
+   "metrics": {
+    "gain_ss_dB": 18.8572,
+    "IP1dB_dBm": 10.75,
+    "OP1dB_dBm": 28.6073,
+    "OP3dB_dBm": 36.8971,
+    "Pout_max_dBm": 38.5128,
+    "PAE_max_pct": 21.9604,
+    "DE_at_Pout_max_pct": 22.7659,
+    "Idd_q_mA": 720.766
+   },
+   "datasheet_check": [
+    {
+     "key": "gain_db",
+     "spec": "min 17 / typ 20 dB",
+     "measured": 18.8572,
+     "unit": "dB",
+     "verdict": "PASS",
+     "detail": "",
+     "reason": "",
+     "note": "min 17–19 dB depending on band"
+    },
+    {
+     "key": "psat_dbm",
+     "spec": "typ 40 dBm",
+     "measured": 38.5128,
+     "unit": "dBm",
+     "verdict": "REF",
+     "detail": "-1.49 vs typ 40 (median)",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only",
+     "note": ""
+    }
+   ],
+   "warnings": [
+    "Path-loss calibration run automatically (1 frequencies, pad 40 dB, booster)"
+   ],
+   "virtual_time_s": 21.1
+  },
+  {
+   "routine": "amp_freq_sweep",
+   "part": "PA-C #SN0001",
+   "title": "Gain & high-drive output vs frequency",
+   "conditions": {
+    "start": 6000000000.0,
+    "stop": 18000000000.0,
+    "points": 7,
+    "pin_ss": 4.0,
+    "pin_sat": 24.0,
+    "vdd": 28.0,
+    "pad_dB": 40.0,
+    "booster": true,
+    "vgg": -2.6005,
+    "temp": 25.11
+   },
+   "metrics": {
+    "gain_min_dB": 18.4276,
+    "gain_max_dB": 18.715,
+    "gain_flatness_dB": 0.2874,
+    "Pout_hd_min_dBm": 38.4038,
+    "Pout_hd_max_dBm": 38.5347
+   },
+   "datasheet_check": [
+    {
+     "key": "gain_db",
+     "spec": "min 17 / typ 20 dB",
+     "measured": 18.4276,
+     "unit": "dB",
+     "verdict": "PASS",
+     "detail": "",
+     "reason": "",
+     "note": "min 17–19 dB depending on band"
+    }
+   ],
+   "warnings": [
+    "Path-loss calibration run automatically (6 frequencies, pad 40 dB, booster)"
+   ],
+   "virtual_time_s": 19.0
+  },
+  {
+   "routine": "amp_harmonics",
+   "part": "PA-C #SN0001",
+   "title": "Harmonics",
+   "conditions": {
+    "freq": 12000000000.0,
+    "pin": 20.0,
+    "n_harm": 3,
+    "vdd": 28.0,
+    "pad_dB": 40.0,
+    "booster": true,
+    "vgg": -2.6005,
+    "temp": 25.26
+   },
+   "metrics": {
+    "Pout_fund_dBm": 35.9395,
+    "H2_dBc": -15.5435,
+    "H3_dBc": -19.9445
+   },
+   "datasheet_check": [],
+   "warnings": [
+    "Path-loss calibration run automatically (4 frequencies, pad 40 dB, booster)",
+    "Harmonic path loss is extrapolated from the fundamental-band calibration as a+b√f (about ±1 dB uncertainty)"
+   ],
+   "virtual_time_s": 18.8
+  },
+  {
+   "routine": "amp_evm_aclr",
+   "part": "PA-C #SN0001",
+   "title": "Modulated (EVM, ACLR, OFDM)",
+   "conditions": {
+    "freq": 12000000000.0,
+    "modulation": "QAM64",
+    "bw": 100000000.0,
+    "pin_start": 0.0,
+    "pin_stop": 20.0,
+    "step": 2.0,
+    "evm_spec": 8.0,
+    "vdd": 28.0,
+    "pad_dB": 40.0,
+    "booster": true,
+    "vgg": -2.6005,
+    "temp": 25.18
+   },
+   "metrics": {
+    "EVM_min_pct": 1.4151,
+    "Pout_max_at_EVM_spec_dBm": 32.8747,
+    "ACLR_at_low_drive_dBc": -42.9856,
+    "ACLR_at_Pout_max_dBc": -28.0097
+   },
+   "datasheet_check": [],
+   "warnings": [],
+   "virtual_time_s": 4.6
+  },
+  {
+   "routine": "amp_loadpull",
+   "part": "PA-C #SN0001",
+   "title": "Load-pull (Pout & PAE contours)",
+   "conditions": {
+    "freq": 12000000000.0,
+    "pin": 21.0,
+    "rings": 4,
+    "angles": 12,
+    "vdd": 28.0,
+    "pad_dB": 40.0,
+    "booster": true,
+    "vgg": -2.6005,
+    "temp": 25.05
+   },
+   "metrics": {
+    "Pout_max_dBm": 37.0227,
+    "Gamma_opt_power_grid": [
+     0.1446,
+     62.18
+    ],
+    "Gamma_opt_power_fit": [
+     0.1101,
+     75.721
+    ],
+    "PAE_max_pct": 17.2643,
+    "Gamma_opt_PAE_grid": [
+     0.1446,
+     62.18
+    ],
+    "Gamma_opt_PAE_fit": [
+     0.1397,
+     51.656
+    ],
+    "Pout_50ohm_dBm": 36.8767,
+    "improvement_vs_50ohm_dB": 0.146
+   },
+   "datasheet_check": [],
+   "warnings": [],
+   "virtual_time_s": 44.1
+  }
+ ]
+}

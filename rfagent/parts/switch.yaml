@@ -1,0 +1,106 @@
+# 5 RF switches. Port 1 = common (RFC), ports 2..N+1 = RF1..RFN. control.word = selected path (1..N), 0 = all paths off (if supported).
+# il_db/iso_db are [f_lo, f_hi, value] tables per frequency segment.
+category: switch
+parts:
+- pn: SW-A
+  mfr: Virtual
+  title: 0.1–30 GHz SOI absorptive SPDT
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.1e9, 30.0e9]
+  supplies:
+    VSS: {ch: 4, nom: -2.5, min: -3.6, max: 0.0, i_nom: 0.0003, i_lim: 0.01}
+    VDD: {ch: 1, nom: 3.3, max: 3.6, i_nom: 0.0003, i_lim: 0.01}
+  control: {type: digital, throws: 2, all_off: false}
+  abs_max: {pin_dbm: 30.0}
+  cond: {vdd: 3.3, temp: 25, f: [0.1e9, 30.0e9]}
+  specs:
+    il_db: {typ: [[0.1e9, 10e9, 1.2], [10e9, 20e9, 1.5], [20e9, 30e9, 2.0]]}
+    iso_db: {typ: [[0.1e9, 10e9, 65], [10e9, 20e9, 60], [20e9, 30e9, 60]]}
+    trise_ns: {typ: 2.0}
+    ton_ns: {typ: 10.0}
+  model: {throws: 2, reflective: false, p01db_dbm: 30.0, iip3_dbm: 50.0, ton_ns: 10.0, trise_ns: 2.0}
+  assumed: [abs_max.pin_dbm, model.p01db_dbm, model.iip3_dbm, specs.il_db.f, specs.iso_db.f]
+  sigma: {il_db: 0.08, iso_db: 1.5, ton_ns: 0.5}
+
+- pn: SW-B
+  mfr: Virtual
+  title: 0.1–20 GHz SOI absorptive SP4T
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.1e9, 20.0e9]
+  supplies:
+    VSS: {ch: 4, nom: -3.3, min: -3.6, max: 0.0, i_nom: 0.0003, i_lim: 0.01}
+    VDD: {ch: 1, nom: 3.3, max: 3.6, i_nom: 0.0003, i_lim: 0.01}
+  control: {type: digital, throws: 4, all_off: true}
+  abs_max: {pin_dbm: 33.0, pin_terminated_dbm: 18.0, pin_hot_dbm: 30.0}
+  cond: {vdd: 3.3, temp: 25, f: [0.1e9, 20.0e9]}
+  specs:
+    il_db: {typ: [[0.1e9, 10e9, 0.9], [10e9, 20e9, 1.2]]}
+    iso_db: {typ: [[0.1e9, 10e9, 54], [10e9, 20e9, 47]]}
+  model: {throws: 4, reflective: false, p01db_dbm: 33.0, iip3_dbm: 55.0, ton_ns: 12.0, trise_ns: 3.0}
+  assumed: [supplies.VSS.nom, specs.il_db.f, specs.iso_db.f, model.ton_ns, model.trise_ns, model.iip3_dbm]
+  sigma: {il_db: 0.08, iso_db: 1.5, ton_ns: 0.6}
+
+- pn: SW-C
+  mfr: Virtual
+  title: DC–8 GHz GaAs absorptive SP8T (3:8 decoder)
+  status: Recommended for new designs
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.01e9, 8.0e9]
+  supplies:
+    VDD: {ch: 1, nom: 5.0, max: 7.0, i_nom: 0.003, i_lim: 0.05}
+  control: {type: digital, throws: 8, all_off: false, decoder: "3:8 TTL"}
+  abs_max: {pin_dbm: 27.0}
+  cond: {vdd: 5.0, temp: 25, f: [6.0e9, 6.0e9]}
+  specs:
+    il_db: {typ: 2.3, note: "6 GHz"}
+    iso_db: {min: 30.0, note: "6 GHz"}
+  model: {throws: 8, reflective: false, il_lf_db: 1.2, iso_lf_db: 45, p01db_dbm: 22.0, iip3_dbm: 40.0, ton_ns: 150.0, trise_ns: 40.0}
+  assumed: [abs_max.pin_dbm, model.p01db_dbm, model.iip3_dbm, model.ton_ns, model.trise_ns, model.il_lf_db, model.iso_lf_db]
+  sigma: {il_db: 0.12, iso_db: 2.0, ton_ns: 8}
+
+- pn: SW-D
+  mfr: Virtual
+  title: 2–18 GHz AlGaAs PIN reflective SP3T (integrated bias network)
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [2.0e9, 18.0e9]
+  supplies:
+    VR: {ch: 4, nom: -10.0, min: -12.0, max: 0.0, i_nom: 0.0001, i_lim: 0.005, note: "reverse bias −5/−10 V selectable"}
+    IF: {ch: 1, nom: 1.5, max: 2.0, i_nom: 0.020, i_lim: 0.05, note: "forward current (20 mA assumed)"}
+  control: {type: digital, throws: 3, all_off: false}
+  abs_max: {pin_dbm: 33.0}
+  cond: {vr: -10.0, temp: 25, f: [18.0e9, 18.0e9]}
+  specs:
+    il_db: {typ: 0.8, note: "18 GHz"}
+    iso_db: {typ: 30.0, note: "18 GHz"}
+    p01db_dbm: {typ: [[1.5e9, 6e9, 26], [6e9, 14e9, 33], [14e9, 18.5e9, 33]], note: "VR=−10 V (2/10/18 GHz)"}
+    p01db_m5v_dbm: {typ: [[1.5e9, 6e9, 15], [6e9, 14e9, 19], [14e9, 18.5e9, 30]], note: "VR=−5 V"}
+  model: {throws: 3, reflective: true, iip3_dbm: 50.0, ton_ns: 40.0, trise_ns: 15.0}
+  assumed: [supplies.IF, model.iip3_dbm, model.ton_ns, model.trise_ns]
+  sigma: {il_db: 0.06, iso_db: 1.5, ton_ns: 2}
+
+- pn: SW-E
+  mfr: Virtual
+  title: 0.1–9 GHz SOI reflective SPDT
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.1e9, 9.0e9]
+  supplies:
+    VDD: {ch: 1, nom: 3.3, max: 3.6, i_nom: 0.0001, i_lim: 0.01}
+  control: {type: digital, throws: 2, all_off: false}
+  abs_max: {pin_dbm: 33.0}
+  cond: {vdd: 3.3, temp: 25, f: [4.0e9, 4.0e9]}
+  specs:
+    il_db: {typ: 0.3, note: "4 GHz"}
+    iso_db: {typ: 30.0, note: "4 GHz"}
+    p_cw_dbm: {max: 31.5, note: "CW power handling"}
+  model: {throws: 2, reflective: true, p01db_dbm: 34.0, iip3_dbm: 58.0, ton_ns: 600.0, trise_ns: 200.0}
+  assumed: [supplies.VDD, model.p01db_dbm, model.iip3_dbm, model.ton_ns, model.trise_ns]
+  sigma: {il_db: 0.04, iso_db: 1.0, ton_ns: 20}

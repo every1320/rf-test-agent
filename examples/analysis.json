@@ -1,0 +1,567 @@
+{
+ "compare_pa": {
+  "category": "pa",
+  "table": [
+   {
+    "pn": "PA-A",
+    "mfr": "Virtual",
+    "band": "1.8–2.7 GHz",
+    "status": "Production",
+    "Gain dB": "29.8",
+    "OP1dB dBm": "32.5",
+    "Psat dBm": null,
+    "OIP3 dBm": "46",
+    "PAE %": null,
+    "Idq mA": "545",
+    "Supply": "VDD 5 V"
+   },
+   {
+    "pn": "PA-B",
+    "mfr": "Virtual",
+    "band": "0.4–10 GHz",
+    "status": "Recommended for new designs",
+    "Gain dB": "14.5",
+    "OP1dB dBm": "29",
+    "Psat dBm": "31.5",
+    "OIP3 dBm": "42",
+    "PAE %": null,
+    "Idq mA": "385",
+    "Supply": "VDD 12 V"
+   },
+   {
+    "pn": "PA-C",
+    "mfr": "Virtual",
+    "band": "6–18 GHz",
+    "status": "Production (die)",
+    "Gain dB": "20",
+    "OP1dB dBm": null,
+    "Psat dBm": "40",
+    "OIP3 dBm": "39.5",
+    "PAE %": null,
+    "Idq mA": "680",
+    "Supply": "VGG -2.6 V, VDD 28 V"
+   },
+   {
+    "pn": "PA-D",
+    "mfr": "Virtual",
+    "band": "24–34 GHz",
+    "status": "Production",
+    "Gain dB": "23",
+    "OP1dB dBm": null,
+    "Psat dBm": "34",
+    "OIP3 dBm": "39",
+    "PAE %": "23",
+    "Idq mA": "1300",
+    "Supply": "VGG -0.8 V, VDD 5.5 V"
+   },
+   {
+    "pn": "PA-E",
+    "mfr": "Virtual",
+    "band": "37–40 GHz",
+    "status": "Production",
+    "Gain dB": "24",
+    "OP1dB dBm": "31.5",
+    "Psat dBm": "32",
+    "OIP3 dBm": "40",
+    "PAE %": "18",
+    "Idq mA": "1200",
+    "Supply": "VGG -0.9 V, VDD 6 V"
+   }
+  ],
+  "ranking": {
+   "Gain dB": [
+    "PA-A",
+    "PA-E",
+    "PA-D",
+    "PA-C",
+    "PA-B"
+   ],
+   "OP1dB dBm": [
+    "PA-A",
+    "PA-E",
+    "PA-B"
+   ],
+   "Psat dBm": [
+    "PA-C",
+    "PA-D",
+    "PA-E",
+    "PA-B"
+   ],
+   "OIP3 dBm": [
+    "PA-A",
+    "PA-B",
+    "PA-E",
+    "PA-C",
+    "PA-D"
+   ],
+   "PAE %": [
+    "PA-D",
+    "PA-E"
+   ],
+   "Idq mA": [
+    "PA-B",
+    "PA-A",
+    "PA-C",
+    "PA-E",
+    "PA-D"
+   ]
+  },
+  "note": "Datasheet typ values (min/max in brackets). Test conditions (frequency, bias) differ between parts; check them before comparing absolutely."
+ },
+ "recommend_lna": {
+  "category": "lna",
+  "band_GHz": [
+   2.0,
+   3.0
+  ],
+  "requirements": {
+   "gain_db": [
+    ">=",
+    15
+   ],
+   "nf_db": [
+    "<=",
+    1.5
+   ]
+  },
+  "candidates": [
+   {
+    "pn": "LNA-A",
+    "mfr": "Virtual",
+    "band": "0.4–4 GHz",
+    "margin_pct_sum": 72.7,
+    "detail": [
+     "gain_db 18.4(typ) margin +3.40",
+     "nf_db 0.75(typ) margin +0.75"
+    ]
+   },
+   {
+    "pn": "LNA-B",
+    "mfr": "Virtual",
+    "band": "0.4–10 GHz",
+    "margin_pct_sum": 56.7,
+    "detail": [
+     "gain_db 19.5(typ) margin +4.50",
+     "nf_db 1.1(typ) margin +0.40"
+    ]
+   }
+  ],
+  "rejected": [
+   {
+    "pn": "LNA-C",
+    "mfr": "Virtual",
+    "band": "0.4–20 GHz",
+    "margin_pct_sum": -20.0,
+    "detail": [
+     "gain_db 15(typ) margin +0.00",
+     "nf_db 1.8(typ) margin -0.30"
+    ],
+    "reject": [
+     "nf_db 1.8(typ) > required 1.5"
+    ]
+   },
+   {
+    "pn": "LNA-D",
+    "mfr": "Virtual",
+    "band": "13–20 GHz",
+    "margin_pct_sum": 83.3,
+    "detail": [
+     "gain_db 25.5(typ) margin +10.50",
+     "nf_db 1.3(typ) margin +0.20"
+    ],
+    "reject": [
+     "band 13–20 GHz does not cover the required 2–3 GHz"
+    ]
+   },
+   {
+    "pn": "LNA-E",
+    "mfr": "Virtual",
+    "band": "23–31 GHz",
+    "margin_pct_sum": 73.3,
+    "detail": [
+     "gain_db 27(typ) margin +12.00",
+     "nf_db 1.6(typ) margin -0.10"
+    ],
+    "reject": [
+     "band 23–31 GHz does not cover the required 2–3 GHz",
+     "nf_db 1.6(typ) > required 1.5"
+    ]
+   }
+  ],
+  "note": "Screening uses datasheet typ values. Typ is not guaranteed, so verification by measurement is recommended.",
+  "verification": [
+   {
+    "pn": "LNA-A",
+    "measured": {
+     "gain_db": 18.489,
+     "nf_db": 0.767
+    },
+    "meets": {
+     "gain_db": true,
+     "nf_db": true
+    },
+    "all_ok": true
+   },
+   {
+    "pn": "LNA-B",
+    "measured": {
+     "gain_db": 19.597,
+     "nf_db": 1.197
+    },
+    "meets": {
+     "gain_db": true,
+     "nf_db": true
+    },
+    "all_ok": true
+   }
+  ]
+ },
+ "plans": {
+  "PA-C": {
+   "plan": {
+    "plan_id": "P001",
+    "title": "PA TX full characterization",
+    "part": "PA-C #SN0001",
+    "steps": [
+     {
+      "no": 1,
+      "routine": "dc_bias",
+      "title": "Bias on & DC current",
+      "key_conditions": [],
+      "equipment": "bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+     },
+     {
+      "no": 2,
+      "routine": "amp_bias_tune",
+      "title": "Gate-bias tuning (target Idq)",
+      "key_conditions": [
+       "idq_ma=680 mA (proposed)"
+      ],
+      "equipment": "bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+     },
+     {
+      "no": 3,
+      "routine": "amp_sparams",
+      "title": "Small-signal S-parameters & stability",
+      "key_conditions": [
+       "start=4.2 GHz (proposed)",
+       "stop=23.4 GHz (proposed)"
+      ],
+      "equipment": "tuner LOW (0.4–8 GHz) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+     },
+     {
+      "no": 4,
+      "routine": "amp_amam_ampm",
+      "title": "AM-AM / AM-PM (VNA power sweep)",
+      "key_conditions": [
+       "freq=12 GHz (proposed)",
+       "p_start=-1 dBm (proposed)",
+       "p_stop=8 dBm (proposed)"
+      ],
+      "equipment": "tuner HIGH (6–50 GHz) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+     },
+     {
+      "no": 5,
+      "routine": "amp_imd3",
+      "title": "Two-tone IMD (IMD3, OIP3, IIP3)",
+      "key_conditions": [
+       "freq=12 GHz (proposed)",
+       "spacing=10 MHz (proposed)",
+       "pin_start=-6 dBm (proposed)",
+       "pin_stop=14 dBm (proposed)"
+      ],
+      "equipment": "tuner HIGH (6–50 GHz) · output pad 20 dB · SG booster (+30 dB) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+     },
+     {
+      "no": 6,
+      "routine": "amp_power_sweep",
+      "title": "CW power sweep (P1dB, Psat, PAE)",
+      "key_conditions": [
+       "freq=12 GHz (proposed)",
+       "pin_start=-1 dBm (proposed)",
+       "pin_stop=24 dBm (proposed)",
+       "step=0.5 dB (proposed)"
+      ],
+      "equipment": "tuner HIGH (6–50 GHz) · output pad 40 dB · SG booster (+30 dB) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+     },
+     {
+      "no": 7,
+      "routine": "amp_freq_sweep",
+      "title": "Gain & high-drive output vs frequency",
+      "key_conditions": [
+       "start=6 GHz (proposed)",
+       "stop=18 GHz (proposed)",
+       "pin_sat=24 dBm (proposed)"
+      ],
+      "equipment": "tuner HIGH (6–50 GHz) · output pad 40 dB · SG booster (+30 dB) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+     },
+     {
+      "no": 8,
+      "routine": "amp_harmonics",
+      "title": "Harmonics",
+      "key_conditions": [
+       "freq=12 GHz (proposed)",
+       "pin=20 dBm (proposed)"
+      ],
+      "equipment": "tuner HIGH (6–50 GHz) · output pad 40 dB · SG booster (+30 dB) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+     },
+     {
+      "no": 9,
+      "routine": "amp_evm_aclr",
+      "title": "Modulated (EVM, ACLR, OFDM)",
+      "key_conditions": [
+       "freq=12 GHz (proposed)",
+       "modulation=QAM64 (proposed)",
+       "bw=100 MHz (proposed)",
+       "evm_spec=8 % (proposed)"
+      ],
+      "equipment": "tuner HIGH (6–50 GHz) · output pad 40 dB · SG booster (+30 dB) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+     },
+     {
+      "no": 10,
+      "routine": "amp_loadpull",
+      "title": "Load-pull (Pout & PAE contours)",
+      "key_conditions": [
+       "freq=12 GHz (proposed)",
+       "pin=21 dBm (proposed)"
+      ],
+      "equipment": "tuner HIGH (6–50 GHz) · output pad 40 dB · SG booster (+30 dB) · bias VGG -2.6 V→CH4, VDD 28 V→CH3 (gate -> drain -> gate nominal)"
+     }
+    ],
+    "gaps": [
+     "amp_bias_tune.idq_ma",
+     "amp_sparams.start",
+     "amp_sparams.stop",
+     "amp_amam_ampm.freq",
+     "amp_amam_ampm.p_start",
+     "amp_amam_ampm.p_stop",
+     "amp_imd3.freq",
+     "amp_imd3.spacing",
+     "amp_imd3.pin_start",
+     "amp_imd3.pin_stop",
+     "amp_power_sweep.freq",
+     "amp_power_sweep.pin_start",
+     "amp_power_sweep.pin_stop",
+     "amp_power_sweep.step",
+     "amp_freq_sweep.start",
+     "amp_freq_sweep.stop",
+     "amp_freq_sweep.pin_sat",
+     "amp_harmonics.freq",
+     "amp_harmonics.pin",
+     "amp_evm_aclr.freq",
+     "amp_evm_aclr.modulation",
+     "amp_evm_aclr.bw",
+     "amp_evm_aclr.evm_spec",
+     "amp_loadpull.freq",
+     "amp_loadpull.pin"
+    ],
+    "fully_specified": false,
+    "spec_conditions": {
+     "f": [
+      6.0,
+      18.0
+     ],
+     "vdd": 28.0,
+     "temp": 25
+    }
+   },
+   "run": {
+    "status": "done",
+    "verdict_summary": {
+     "PASS": 3,
+     "FAIL": 0,
+     "REF": 4
+    },
+    "failures": [],
+    "report": "/tmp/ex_reports/20261205_203020_957811/report.html"
+   }
+  },
+  "SW-B": {
+   "plan": {
+    "plan_id": "P002",
+    "title": "RF switch full characterization",
+    "part": "SW-B #SN0001",
+    "steps": [
+     {
+      "no": 1,
+      "routine": "dc_bias",
+      "title": "Bias on & DC current",
+      "key_conditions": [],
+      "equipment": "bias VSS -3.3 V→CH4, VDD 3.3 V→CH1 (negative -> positive)"
+     },
+     {
+      "no": 2,
+      "routine": "sw_sparams",
+      "title": "Switch IL, isolation & return loss per path",
+      "key_conditions": [
+       "start=70 MHz (proposed)",
+       "stop=26 GHz (proposed)"
+      ],
+      "equipment": "tuner LOW (0.4–8 GHz) · 4-port VNA (P3/P4 -> other outputs) · bias VSS -3.3 V→CH4, VDD 3.3 V→CH1 (negative -> positive)"
+     },
+     {
+      "no": 3,
+      "routine": "sw_switching_time",
+      "title": "Switching time (SA zero-span)",
+      "key_conditions": [
+       "freq=10 GHz (proposed)"
+      ],
+      "equipment": "tuner HIGH (6–50 GHz) · bias VSS -3.3 V→CH4, VDD 3.3 V→CH1 (negative -> positive)"
+     },
+     {
+      "no": 4,
+      "routine": "ctrl_linearity",
+      "title": "Control-device linearity (P0.1dB, P1dB, IIP3)",
+      "key_conditions": [
+       "freq=10 GHz (proposed)",
+       "pin_start=10 dBm (proposed)",
+       "pin_stop=30 dBm (proposed)"
+      ],
+      "equipment": "tuner HIGH (6–50 GHz) · output pad 20 dB · SG booster (+30 dB) · bias VSS -3.3 V→CH4, VDD 3.3 V→CH1 (negative -> positive)"
+     }
+    ],
+    "gaps": [
+     "sw_sparams.start",
+     "sw_sparams.stop",
+     "sw_switching_time.freq",
+     "ctrl_linearity.freq",
+     "ctrl_linearity.pin_start",
+     "ctrl_linearity.pin_stop"
+    ],
+    "fully_specified": false,
+    "spec_conditions": {
+     "f": [
+      0.1,
+      20.0
+     ],
+     "vdd": 3.3,
+     "temp": 25
+    }
+   },
+   "run": {
+    "status": "done",
+    "verdict_summary": {
+     "PASS": 0,
+     "FAIL": 0,
+     "REF": 2
+    },
+    "failures": [],
+    "report": "/tmp/ex_reports/20261205_203021_675010/report.html"
+   }
+  },
+  "ATT-B": {
+   "plan": {
+    "plan_id": "P003",
+    "title": "Attenuator full characterization",
+    "part": "ATT-B #SN0001",
+    "steps": [
+     {
+      "no": 1,
+      "routine": "dc_bias",
+      "title": "Bias on & DC current",
+      "key_conditions": [],
+      "equipment": "bias VEE -3 V→CH4 (negative -> positive)"
+     },
+     {
+      "no": 2,
+      "routine": "att_states",
+      "title": "Digital attenuation states (all states)",
+      "key_conditions": [
+       "start=100 MHz (proposed)",
+       "stop=13 GHz (proposed)"
+      ],
+      "equipment": "tuner LOW (0.4–8 GHz) · bias VEE -3 V→CH4 (negative -> positive)"
+     },
+     {
+      "no": 3,
+      "routine": "sw_switching_time",
+      "title": "Switching time (SA zero-span)",
+      "key_conditions": [
+       "freq=7 GHz (proposed)"
+      ],
+      "equipment": "tuner HIGH (6–50 GHz) · bias VEE -3 V→CH4 (negative -> positive)"
+     },
+     {
+      "no": 4,
+      "routine": "ctrl_linearity",
+      "title": "Control-device linearity (P0.1dB, P1dB, IIP3)",
+      "key_conditions": [
+       "freq=7 GHz (proposed)",
+       "pin_start=2 dBm (proposed)",
+       "pin_stop=22 dBm (proposed)"
+      ],
+      "equipment": "tuner HIGH (6–50 GHz) · output pad 20 dB · SG booster (+30 dB) · bias VEE -3 V→CH4 (negative -> positive)"
+     }
+    ],
+    "gaps": [
+     "att_states.start",
+     "att_states.stop",
+     "sw_switching_time.freq",
+     "ctrl_linearity.freq",
+     "ctrl_linearity.pin_start",
+     "ctrl_linearity.pin_stop"
+    ],
+    "fully_specified": false,
+    "spec_conditions": {
+     "f": [
+      0.1,
+      13.0
+     ],
+     "vee": -3.0,
+     "temp": 25
+    }
+   },
+   "run": {
+    "status": "done",
+    "verdict_summary": {
+     "PASS": 1,
+     "FAIL": 0,
+     "REF": 6
+    },
+    "failures": [],
+    "report": "/tmp/ex_reports/20261205_203021_984717/report.html"
+   }
+  },
+  "DIV-D": {
+   "plan": {
+    "plan_id": "P004",
+    "title": "Power divider full characterization",
+    "part": "DIV-D #SN0001",
+    "steps": [
+     {
+      "no": 1,
+      "routine": "div_sparams",
+      "title": "Divider S-parameters (split loss, unbalance, isolation)",
+      "key_conditions": [
+       "start=8 GHz (proposed)",
+       "stop=43.5 GHz (proposed)"
+      ],
+      "equipment": "tuner HIGH (6–50 GHz) · 4-port VNA (P3/P4 -> other outputs)"
+     }
+    ],
+    "gaps": [
+     "div_sparams.start",
+     "div_sparams.stop"
+    ],
+    "fully_specified": false,
+    "spec_conditions": {
+     "f": [
+      10.0,
+      40.0
+     ],
+     "temp": 25
+    }
+   },
+   "run": {
+    "status": "done",
+    "verdict_summary": {
+     "PASS": 0,
+     "FAIL": 0,
+     "REF": 4
+    },
+    "failures": [],
+    "report": "/tmp/ex_reports/20261205_203022_138467/report.html"
+   }
+  }
+ }
+}

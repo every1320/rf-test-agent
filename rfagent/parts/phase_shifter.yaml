@@ -1,0 +1,107 @@
+# 5 phase shifters. model.ctrl: digital(bits, lsb_deg) | analog (voltage -> phase curve).
+# Bit errors (bit_err_deg) and per-bit loss changes are hidden truth seeded by the serial number.
+category: phase_shifter
+parts:
+- pn: PS-A
+  mfr: Virtual
+  title: 700–1000 MHz analog voltage-controlled phase shifter (0–15 V)
+  status: Active
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.7e9, 1.0e9]
+  control: {type: analog, dac: 1, v_min: 0.0, v_max: 15.0}
+  cond: {temp: 25, f: [0.7e9, 0.85e9]}
+  specs:
+    phase_range_deg: {min: 180.0, note: "700–850 MHz (850–1000 MHz: 160°)"}
+    il_db: {typ: 1.2, max: 2.3}
+    vswr: {typ: 1.2, max: 2.6}
+    ctrl_bw_hz: {typ: 50e3, note: "DC–50 kHz"}
+  model: {ctrl: analog, range_deg: 205.0, v_half: 5.5, il_db: 1.2, il_ripple_db: 0.35, iip3_dbm: 33.0, ton_ns: 4000, trise_ns: 3000}
+  assumed: [model.v_half, model.iip3_dbm, model.ton_ns]
+  sigma: {range_pct: 3, il_db: 0.1, v_half: 0.25}
+
+- pn: PS-B
+  mfr: Virtual
+  title: 1.2–1.4 GHz 6-bit digital phase shifter
+  status: Recommended for new designs
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [1.2e9, 1.4e9]
+  supplies:
+    VDD: {ch: 1, nom: 5.0, max: 5.5, i_nom: 0.003, i_lim: 0.05}
+  control: {type: digital, bits: 6, lsb_deg: 5.625, logic: "0/+5 V"}
+  abs_max: {pin_dbm: 27.0}
+  cond: {vdd: 5.0, temp: 25, f: [1.2e9, 1.4e9]}
+  specs:
+    rms_phase_err_deg: {typ: 1.2}
+    il_db: {typ: 5.0}
+    il_var_db: {typ: 0.5, note: "±, all states"}
+    iip3_dbm: {typ: 45.0}
+  model: {ctrl: digital, bits: 6, lsb_deg: 5.625, il_db: 5.0, bit_err_deg: 1.2, bit_loss_db: 0.25, iip3_dbm: 45.0, ton_ns: 150, trise_ns: 60}
+  assumed: [abs_max.pin_dbm, supplies.VDD.i_nom, model.ton_ns, model.trise_ns]
+  sigma: {bit_err_deg: 0.3, il_db: 0.15}
+
+- pn: PS-C
+  mfr: Virtual
+  title: 3–6 GHz 6-bit digital phase shifter
+  status: Recommended for new designs
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [3.0e9, 6.0e9]
+  supplies:
+    VDD: {ch: 1, nom: 5.0, max: 5.5, i_nom: 0.003, i_lim: 0.05}
+  control: {type: digital, bits: 6, lsb_deg: 5.625, logic: "0/+5 V"}
+  abs_max: {pin_dbm: 27.0}
+  cond: {vdd: 5.0, temp: 25, f: [3.0e9, 6.0e9]}
+  specs:
+    rms_phase_err_deg: {typ: 4.0}
+    il_db: {typ: 8.0}
+    iip3_dbm: {typ: 40.0}
+  model: {ctrl: digital, bits: 6, lsb_deg: 5.625, il_db: 8.0, bit_err_deg: 4.0, bit_loss_db: 0.35, iip3_dbm: 40.0, disp_deg_per_ghz: 0.4, ton_ns: 150, trise_ns: 60}
+  assumed: [abs_max.pin_dbm, supplies.VDD.i_nom, model.ton_ns, model.trise_ns]
+  sigma: {bit_err_deg: 0.6, il_db: 0.2}
+
+- pn: PS-D
+  mfr: Virtual
+  title: 9–12.5 GHz 6-bit digital phase shifter
+  status: Recommended for new designs
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [9.0e9, 12.5e9]
+  supplies:
+    VDD: {ch: 1, nom: 5.0, max: 5.5, i_nom: 0.003, i_lim: 0.05}
+  control: {type: digital, bits: 6, lsb_deg: 5.625, logic: "0/+5 V"}
+  abs_max: {pin_dbm: 27.0}
+  cond: {vdd: 5.0, temp: 25, f: [9.0e9, 12.5e9]}
+  specs:
+    il_db: {typ: 7.0, max: 10.0}
+    rms_phase_err_deg: {typ: 4.5}
+    phase_err_deg: {min: -10.0, max: 18.0, note: "max phase error +18/−10°"}
+    il_var_db: {typ: 0.4}
+    ip1db_dbm: {typ: 30.0}
+    iip3_dbm: {typ: 35.0}
+    rl_in_db: {typ: 14.0}
+  model: {ctrl: digital, bits: 6, lsb_deg: 5.625, il_db: 7.0, bit_err_deg: 4.5, bit_loss_db: 0.3, iip3_dbm: 35.0, ip1db_dbm: 30.0, disp_deg_per_ghz: 0.5, ton_ns: 120, trise_ns: 50}
+  assumed: [abs_max.pin_dbm, supplies.VDD.i_nom, model.ton_ns, model.trise_ns]
+  sigma: {bit_err_deg: 0.6, il_db: 0.3}
+
+- pn: PS-E
+  mfr: Virtual
+  title: 6–18 GHz 6-bit digital phase shifter (+Vc)
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [6.0e9, 18.0e9]
+  supplies:
+    VREF: {ch: 1, nom: 5.0, max: 6.0, i_nom: 0.002, i_lim: 0.05}
+  control: {type: digital, bits: 6, lsb_deg: 5.625, logic: "0/+5 V"}
+  abs_max: {pin_dbm: 27.0}
+  cond: {vdd: 5.0, temp: 25, f: [6.0e9, 18.0e9]}
+  specs:
+    rms_phase_err_deg: {typ: 4.0}
+    rms_amp_err_db: {typ: 0.45}
+    iip3_dbm: {min: 41.0, note: "15 dBm/tone, 10 MHz spacing"}
+    il_tc: {typ: 0.008, unit: dB/°C}
+  model: {ctrl: digital, bits: 6, lsb_deg: 5.625, il_db: 9.0, bit_err_deg: 4.0, bit_loss_db: 0.45, iip3_dbm: 43.0, disp_deg_per_ghz: 0.25, il_tc: 0.008, ton_ns: 100, trise_ns: 40}
+  assumed: [abs_max.pin_dbm, supplies.VREF.i_nom, model.il_db, model.ton_ns, model.trise_ns]
+  sigma: {bit_err_deg: 0.6, il_db: 0.3}

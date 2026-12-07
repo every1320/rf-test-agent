@@ -1,0 +1,93 @@
+# 5 power dividers. Port 1 = sum (S), ports 2..N+1 = outputs 1..N.
+# il_db = excess loss above the theoretical split loss (3/6/9 dB, or 6 dB resistive).
+category: divider
+parts:
+- pn: DIV-A
+  mfr: Virtual
+  title: DC–4.2 GHz 2-way resistive splitter (0.75 W)
+  status: Active
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.01e9, 4.2e9]
+  power_w: 0.75
+  cond: {temp: 25, f: [0.01e9, 4.2e9]}
+  specs:
+    il_db: {typ: 0.1, max: 0.2, note: "low band (L), above 6 dB; high band typ 0.4 / max 1.4", f: [0.01e9, 1.4e9]}
+    iso_db: {typ: 6.2, f: [0.01e9, 1.4e9]}
+    amp_unbal_db: {max: 0.1, f: [0.01e9, 1.4e9]}
+    phase_unbal_deg: {max: 1.0, f: [0.01e9, 1.4e9]}
+  model: {ways: 2, kind: resistive, il_db: 0.05, il_slope_db_per_ghz: 0.03, amp_unbal_db: 0.02, phase_unbal_deg: 0.4, unbal_slope_per_ghz: 0.15}
+  assumed: [model.il_slope_db_per_ghz]
+  sigma: {il_db: 0.02, amp_unbal_db: 0.01, phase_unbal_deg: 0.12}
+
+- pn: DIV-B
+  mfr: Virtual
+  title: 0.25–6 GHz 4-way high-power splitter (30 W, DC pass)
+  status: Active
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.25e9, 6.0e9]
+  power_w: 30.0
+  power_combiner_w: 2.0
+  cond: {temp: 25, f: [0.4e9, 6.0e9]}
+  specs:
+    il_db: {typ: 1.0}
+    amp_unbal_db: {typ: 0.2}
+    phase_unbal_deg: {typ: 2.0}
+    iso_db: {typ: 24.0, note: "up to"}
+  model: {ways: 4, kind: wilkinson, il_db: 0.6, il_slope_db_per_ghz: 0.08, iso_db: 22.0, amp_unbal_db: 0.15, phase_unbal_deg: 1.5, unbal_slope_per_ghz: 0.15, f_center: 2.0e9, bw_oct: 4.0}
+  assumed: [model.f_center, model.bw_oct]
+  sigma: {il_db: 0.05, amp_unbal_db: 0.04, phase_unbal_deg: 0.4, iso_db: 1.0}
+
+- pn: DIV-C
+  mfr: Virtual
+  title: 7.4–12.6 GHz 2-way Wilkinson splitter
+  status: Active
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [7.4e9, 12.6e9]
+  power_w: 1.0
+  cond: {temp: 25, f: [7.4e9, 12.6e9]}
+  specs:
+    il_db: {typ: 0.3, max: 1.3}
+    iso_db: {min: 10.0, typ: 23.0}
+    phase_unbal_deg: {max: 10.0}
+    amp_unbal_db: {max: 0.5}
+  model: {ways: 2, kind: wilkinson, il_db: 0.3, il_slope_db_per_ghz: 0.02, iso_db: 22.0, amp_unbal_db: 0.04, phase_unbal_deg: 1.0, unbal_slope_per_ghz: 0.3, f_center: 9.7e9, bw_oct: 1.2}
+  assumed: [power_w, model.f_center, model.bw_oct]
+  sigma: {il_db: 0.05, amp_unbal_db: 0.02, phase_unbal_deg: 0.4, iso_db: 1.2}
+
+- pn: DIV-D
+  mfr: Virtual
+  title: 10–40 GHz 8-way splitter (20 W)
+  status: Active
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [10.0e9, 40.0e9]
+  power_w: 20.0
+  cond: {temp: 25, f: [10.0e9, 40.0e9]}
+  specs:
+    il_db: {typ: 2.0}
+    iso_db: {typ: 20.0}
+    amp_unbal_db: {typ: 0.4}
+    phase_unbal_deg: {typ: 5.0}
+  model: {ways: 8, kind: wilkinson, il_db: 1.2, il_slope_db_per_ghz: 0.035, iso_db: 20.0, amp_unbal_db: 0.25, phase_unbal_deg: 3.0, unbal_slope_per_ghz: 0.05, f_center: 22.0e9, bw_oct: 2.5}
+  assumed: [model.f_center, model.bw_oct]
+  sigma: {il_db: 0.08, amp_unbal_db: 0.06, phase_unbal_deg: 0.8, iso_db: 1.0}
+
+- pn: DIV-E
+  mfr: Virtual
+  title: 1–40 GHz ultra-wideband 2-way Wilkinson divider (2.92 mm)
+  status: Released
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [1.0e9, 40.0e9]
+  power_w: 1.0
+  cond: {temp: 25, f: [1.0e9, 40.0e9]}
+  specs:
+    il_db: {typ: 1.5}
+    iso_db: {typ: 20.0}
+    vswr: {typ: 1.5}
+  model: {ways: 2, kind: wilkinson, il_db: 0.7, il_slope_db_per_ghz: 0.035, iso_db: 19.0, amp_unbal_db: 0.1, phase_unbal_deg: 1.5, unbal_slope_per_ghz: 0.08, f_center: 8.0e9, bw_oct: 5.3}
+  assumed: [power_w, model.f_center, model.bw_oct]
+  sigma: {il_db: 0.06, amp_unbal_db: 0.03, phase_unbal_deg: 0.4, iso_db: 1.0}

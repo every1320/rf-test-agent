@@ -1,0 +1,423 @@
+{
+ "plan": {
+  "plan_id": "P003",
+  "title": "Attenuator full characterization",
+  "pn": "ATT-B",
+  "serial": "SN0001",
+  "part": {
+   "pn": "ATT-B",
+   "mfr": "Virtual",
+   "category": "attenuator",
+   "title": "0.1–13 GHz 6-bit 0.5 dB GaAs digital attenuator (VEE −3 to −5 V)",
+   "band": "0.1–13 GHz",
+   "key_specs": "6bit 0.5 dB · 31.5 dB range · 2.8 dB IL",
+   "status": "Production"
+  },
+  "steps": [
+   {
+    "routine": "dc_bias",
+    "title": "Bias on & DC current",
+    "risk": 1,
+    "params": [
+     {
+      "name": "vdd",
+      "value": null,
+      "unit": "V",
+      "display": "-",
+      "source": "auto",
+      "key": false,
+      "desc": "drain/main supply (nominal if empty)"
+     },
+     {
+      "name": "vgg",
+      "value": null,
+      "unit": "V",
+      "display": "-",
+      "source": "default",
+      "key": false,
+      "desc": "gate voltage (gate devices; nominal or tuned value if empty)"
+     }
+    ],
+    "args": {
+     "vdd": null,
+     "vgg": null
+    },
+    "equipment": "bias VEE -3 V→CH4 (negative -> positive)"
+   },
+   {
+    "routine": "att_states",
+    "title": "Digital attenuation states (all states)",
+    "risk": 1,
+    "params": [
+     {
+      "name": "start",
+      "value": 100000000.0,
+      "unit": "Hz",
+      "display": "100 MHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "stop",
+      "value": 13000000000.0,
+      "unit": "Hz",
+      "display": "13 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "points",
+      "value": 5,
+      "unit": "pts",
+      "display": "5 pts",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     }
+    ],
+    "args": {
+     "start": 100000000.0,
+     "stop": 13000000000.0,
+     "points": 5
+    },
+    "equipment": "tuner LOW (0.4–8 GHz) · bias VEE -3 V→CH4 (negative -> positive)"
+   },
+   {
+    "routine": "sw_switching_time",
+    "title": "Switching time (SA zero-span)",
+    "risk": 1,
+    "params": [
+     {
+      "name": "freq",
+      "value": 7000000000.0,
+      "unit": "Hz",
+      "display": "7 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "pin",
+      "value": 0.0,
+      "unit": "dBm",
+      "display": "0 dBm",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     },
+     {
+      "name": "from_word",
+      "value": 0,
+      "unit": "",
+      "display": "0",
+      "source": "auto",
+      "key": false,
+      "desc": "state before switching"
+     },
+     {
+      "name": "to_word",
+      "value": 63,
+      "unit": "",
+      "display": "63",
+      "source": "auto",
+      "key": false,
+      "desc": "state after switching"
+     },
+     {
+      "name": "sweep_time",
+      "value": 4.800000000000001e-07,
+      "unit": "s",
+      "display": "4.8e-07 s",
+      "source": "auto",
+      "key": false,
+      "desc": "SA time span"
+     }
+    ],
+    "args": {
+     "freq": 7000000000.0,
+     "pin": 0.0,
+     "from_word": 0,
+     "to_word": 63,
+     "sweep_time": 4.800000000000001e-07
+    },
+    "equipment": "tuner HIGH (6–50 GHz) · bias VEE -3 V→CH4 (negative -> positive)"
+   },
+   {
+    "routine": "ctrl_linearity",
+    "title": "Control-device linearity (P0.1dB, P1dB, IIP3)",
+    "risk": 3,
+    "params": [
+     {
+      "name": "freq",
+      "value": 7000000000.0,
+      "unit": "Hz",
+      "display": "7 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "state",
+      "value": 0,
+      "unit": "",
+      "display": "0",
+      "source": "auto",
+      "key": false,
+      "desc": "control state (switch = path, attenuator/phase = word)"
+     },
+     {
+      "name": "pin_start",
+      "value": 2.0,
+      "unit": "dBm",
+      "display": "2 dBm",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "pin_stop",
+      "value": 22.0,
+      "unit": "dBm",
+      "display": "22 dBm",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "step",
+      "value": 1.0,
+      "unit": "dB",
+      "display": "1 dB",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     },
+     {
+      "name": "spacing",
+      "value": 10000000.0,
+      "unit": "Hz",
+      "display": "10 MHz",
+      "source": "default",
+      "key": false,
+      "desc": "IIP3 tone spacing"
+     }
+    ],
+    "args": {
+     "freq": 7000000000.0,
+     "state": 0,
+     "pin_start": 2.0,
+     "pin_stop": 22.0,
+     "step": 1.0,
+     "spacing": 10000000.0
+    },
+    "equipment": "tuner HIGH (6–50 GHz) · output pad 20 dB · SG booster (+30 dB) · bias VEE -3 V→CH4 (negative -> positive)"
+   }
+  ],
+  "gaps": [
+   "att_states.start",
+   "att_states.stop",
+   "sw_switching_time.freq",
+   "ctrl_linearity.freq",
+   "ctrl_linearity.pin_start",
+   "ctrl_linearity.pin_stop"
+  ],
+  "fully_specified": false,
+  "spec_conditions": {
+   "f": [
+    0.1,
+    13.0
+   ],
+   "vee": -3.0,
+   "temp": 25
+  },
+  "policy": "Key conditions the user did not set are marked 'proposed'. Runs after confirmation or edits."
+ },
+ "confirmation": {
+  "confirmed": true,
+  "note": "example generation (user confirmation assumed)",
+  "gaps_accepted_as_proposed": [
+   "att_states.start",
+   "att_states.stop",
+   "sw_switching_time.freq",
+   "ctrl_linearity.freq",
+   "ctrl_linearity.pin_start",
+   "ctrl_linearity.pin_stop"
+  ]
+ },
+ "results": [
+  {
+   "routine": "dc_bias",
+   "part": "ATT-B #SN0001",
+   "title": "Bias on & DC current",
+   "conditions": {
+    "vdd": null,
+    "vgg": null,
+    "vee": -3.0,
+    "temp": 25.24
+   },
+   "metrics": {
+    "VEE_V": -3.0002,
+    "VEE_mA": 0.5024,
+    "P_dc_mW": 1.5071
+   },
+   "datasheet_check": [],
+   "warnings": [],
+   "virtual_time_s": 0.3
+  },
+  {
+   "routine": "att_states",
+   "part": "ATT-B #SN0001",
+   "title": "Digital attenuation states (all states)",
+   "conditions": {
+    "start": 100000000.0,
+    "stop": 13000000000.0,
+    "points": 5,
+    "states": 64,
+    "vee": -3.0,
+    "temp": 25.33
+   },
+   "metrics": {
+    "IL_ref_dB@mid": 3.242,
+    "range_dB": 31.5414,
+    "state_err_max_dB": 0.2768,
+    "step_err_max_dB": 0.4595,
+    "rel_phase_max_deg": 65.7246,
+    "states_over_limit": 0
+   },
+   "datasheet_check": [
+    {
+     "key": "il_db",
+     "spec": "typ 2.8 dB",
+     "measured": 3.242,
+     "unit": "dB",
+     "verdict": "REF",
+     "detail": "+0.44 vs typ 2.8 (median)",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only; measurement frequency (0.1–13 GHz) outside the spec condition (3.5–4.5 GHz)",
+     "note": "4 GHz; <4 dB over the full band"
+    },
+    {
+     "key": "range_db",
+     "spec": "typ 31.5 dB",
+     "measured": 31.5537,
+     "unit": "dB",
+     "verdict": "REF",
+     "detail": "+0.05 vs typ 31.5 (median)",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only",
+     "note": ""
+    },
+    {
+     "key": "step_err_db",
+     "spec": "typ 0.5 dB",
+     "measured": 0.422,
+     "unit": "dB",
+     "verdict": "REF",
+     "detail": "-0.08 vs typ 0.5 (median)",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only",
+     "note": "±"
+    },
+    {
+     "key": "rel_phase_deg",
+     "spec": "typ 30 °",
+     "measured": 32.8315,
+     "unit": "°",
+     "verdict": "REF",
+     "detail": "+2.83 vs typ 30 (median)",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only; measurement frequency (0.1–13 GHz) outside the spec condition (5.5–6.5 GHz)",
+     "note": "6 GHz"
+    },
+    {
+     "key": "state_err_db",
+     "spec": "±(0.2 dB + 4%) dB",
+     "measured": 0.0236,
+     "unit": "dB",
+     "verdict": "PASS",
+     "detail": "all states within limit",
+     "reason": "",
+     "note": "±(0.2 dB + 4 % × attenuation setting)"
+    }
+   ],
+   "warnings": [
+    "VNA 2-port calibration: 0.100–13.000 GHz, 5 pts (ECal, reference plane = DUT ports)"
+   ],
+   "virtual_time_s": 34.7
+  },
+  {
+   "routine": "sw_switching_time",
+   "part": "ATT-B #SN0001",
+   "title": "Switching time (SA zero-span)",
+   "conditions": {
+    "freq": 7000000000.0,
+    "pin": 0.0,
+    "from_word": 0,
+    "to_word": 63,
+    "sweep_time": 0.0,
+    "vee": -3.0,
+    "temp": 25.3
+   },
+   "metrics": {
+    "tON_ns": 60.24,
+    "tRISE_ns": 20.64,
+    "tOFF_ns": 60.72,
+    "tFALL_ns": 20.88
+   },
+   "datasheet_check": [],
+   "warnings": [
+    "Path-loss calibration run automatically (1 frequencies, pad 0 dB)"
+   ],
+   "virtual_time_s": 18.4
+  },
+  {
+   "routine": "ctrl_linearity",
+   "part": "ATT-B #SN0001",
+   "title": "Control-device linearity (P0.1dB, P1dB, IIP3)",
+   "conditions": {
+    "freq": 7000000000.0,
+    "state": 0,
+    "pin_start": 2.0,
+    "pin_stop": 22.0,
+    "step": 1.0,
+    "spacing": 10000000.0,
+    "pad_dB": 20.0,
+    "booster": true,
+    "vee": -3.0,
+    "temp": 25.01
+   },
+   "metrics": {
+    "IP0.1dB_dBm": 21.0826,
+    "IP1dB_dBm": null,
+    "max_compression_dB": 0.1703,
+    "IL_small_signal_dB": 3.3257,
+    "IIP3_dBm": 44.2225,
+    "IM3_dBc@max_drive": 48.8296
+   },
+   "datasheet_check": [
+    {
+     "key": "iip3_dbm",
+     "spec": "typ 45 dBm",
+     "measured": 44.2225,
+     "unit": "dBm",
+     "verdict": "REF",
+     "detail": "-0.78 vs typ 45 (median)",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only",
+     "note": ""
+    },
+    {
+     "key": "ip01db_dbm",
+     "spec": "typ 22 dBm",
+     "measured": 21.0826,
+     "unit": "dBm",
+     "verdict": "REF",
+     "detail": "-0.92 vs typ 22 (median)",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only",
+     "note": ""
+    }
+   ],
+   "warnings": [
+    "Path-loss calibration run automatically (1 frequencies, pad 20 dB, booster)"
+   ],
+   "virtual_time_s": 20.0
+  }
+ ]
+}

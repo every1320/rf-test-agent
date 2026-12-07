@@ -1,0 +1,115 @@
+# 5 power amplifiers. specs = datasheet values (source: datasheet), model = nominal hidden truth for the simulator,
+# assumed = items not found in the datasheet and assumed (marked 'assumed' in reports).
+# Units: Hz, dBm, dB, V, A. cond = datasheet test conditions (PASS/FAIL only when these match).
+category: pa
+parts:
+- pn: PA-A
+  mfr: Virtual
+  title: 1.8–2.7 GHz 2 W two-stage linear PA
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [1.8e9, 2.7e9]
+  supplies:
+    VDD: {ch: 1, nom: 5.0, max: 5.25, i_nom: 0.545, i_lim: 1.4}
+  abs_max: {pin_dbm: 20.0}
+  cond: {vdd: 5.0, temp: 25, f: [1.8e9, 2.7e9]}
+  specs:
+    gain_db: {typ: 29.8}
+    op1db_dbm: {typ: 32.5}
+    oip3_dbm: {typ: 46.0, note: "14 dBm/tone"}
+    nf_db: {typ: 6.2}
+    idq_ma: {typ: 545}
+  model: {psat_dbm: 34.0, ampm_deg: 3.0, s11_db: -12, s22_db: -10, eta_sat: 0.45}
+  assumed: [abs_max.pin_dbm, model.psat_dbm, model.ampm_deg, model.s11_db, model.s22_db, model.eta_sat]
+  sigma: {gain_db: 0.4, psat_dbm: 0.25, oip3_dbm: 0.6, nf_min_db: 0.2, iq_ma: 15}
+
+- pn: PA-B
+  mfr: Virtual
+  title: DC–10 GHz GaAs distributed PA (single +12 V, self-biased)
+  status: Recommended for new designs
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.4e9, 10.0e9]       # datasheet DC–10 GHz, limited to the bench lower limit 0.4 GHz
+  supplies:
+    VDD: {ch: 2, nom: 12.0, max: 13.0, i_nom: 0.385, i_lim: 0.8}
+  abs_max: {pin_dbm: 25.0}
+  cond: {vdd: 12.0, temp: 25, f: [0.4e9, 2.0e9]}
+  specs:
+    gain_db: {min: 12.5, typ: 14.5, note: "DC–2 GHz table"}
+    op1db_dbm: {typ: 29.0}
+    psat_dbm: {typ: 31.5}
+    oip3_dbm: {typ: 42.0}
+    idq_ma: {typ: 385}
+  model: {ampm_deg: 2.0, s11_db: -15, s22_db: -15, nf_min_db: 4.0, eta_sat: 0.25, f_lo3: 0.05e9, f_hi3: 12.5e9}
+  assumed: [abs_max.pin_dbm, supplies.VDD.max, model.ampm_deg, model.s11_db, model.s22_db, model.nf_min_db, model.eta_sat]
+  sigma: {gain_db: 0.3, psat_dbm: 0.2, oip3_dbm: 0.5, iq_ma: 12}
+
+- pn: PA-C
+  mfr: Virtual
+  title: 6–18 GHz 10 W GaN PA (die, 28 V, negative gate)
+  status: Production (die)
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [6.0e9, 18.0e9]
+  supplies:
+    VGG: {ch: 4, nom: -2.6, min: -8.0, max: 0.0, i_nom: 0.0005, i_lim: 0.01, gate: true, vp: -3.6}
+    VDD: {ch: 3, nom: 28.0, max: 32.0, i_nom: 0.680, i_lim: 2.5}
+  abs_max: {pin_dbm: 33.0}
+  cond: {vdd: 28.0, temp: 25, f: [6.0e9, 18.0e9]}
+  specs:
+    gain_db: {min: 17.0, typ: 20.0, note: "min 17–19 dB depending on band"}
+    psat_dbm: {typ: 40.0}
+    oip3_dbm: {typ: 39.5, note: "28 dBm/tone"}
+    gain_tc: {typ: -0.023, unit: dB/°C}
+    idq_ma: {typ: 680}
+  model: {ampm_deg: 5.0, s11_db: -16, s22_db: -12, eta_sat: 0.30, nf_min_db: 6.0}
+  assumed: [supplies.VGG.nom, supplies.VGG.vp, supplies.VDD.max, abs_max.pin_dbm, model.ampm_deg, model.eta_sat, model.nf_min_db]
+  sigma: {gain_db: 0.5, psat_dbm: 0.3, oip3_dbm: 0.6, iq_ma: 0, vp: 0.08}
+
+- pn: PA-D
+  mfr: Virtual
+  title: 24–34 GHz >1.5 W GaAs pHEMT PA
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [24.0e9, 34.0e9]
+  supplies:
+    VGG: {ch: 4, nom: -0.8, min: -3.0, max: 0.0, i_nom: 0.0002, i_lim: 0.01, gate: true, vp: -1.6}
+    VDD: {ch: 1, nom: 5.5, max: 6.0, i_nom: 1.300, i_lim: 3.0}
+  abs_max: {pin_dbm: 20.0}
+  cond: {vdd: 5.5, temp: 25, f: [24.0e9, 29.0e9]}
+  specs:
+    gain_db: {min: 20.5, typ: 23.0}
+    psat_dbm: {typ: 34.0}
+    oip3_dbm: {typ: 39.0}
+    pae_pct: {typ: 23}
+    gain_tc: {typ: -0.04, unit: dB/°C}
+    s11_db: {typ: -12}
+    idq_ma: {typ: 1300}
+  model: {ampm_deg: 4.0, s22_db: -12, nf_min_db: 6.5}
+  assumed: [supplies.VGG.nom, supplies.VGG.vp, supplies.VDD.max, abs_max.pin_dbm, model.ampm_deg, model.s22_db, model.nf_min_db]
+  sigma: {gain_db: 0.5, psat_dbm: 0.3, oip3_dbm: 0.6, iq_ma: 0, vp: 0.05}
+
+- pn: PA-E
+  mfr: Virtual
+  title: 37–40 GHz 1 W GaAs PA (integrated power detector)
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [37.0e9, 40.0e9]
+  supplies:
+    VGG: {ch: 4, nom: -0.9, min: -2.0, max: 0.0, i_nom: 0.0002, i_lim: 0.01, gate: true, vp: -1.7}
+    VDD: {ch: 1, nom: 6.0, max: 6.5, i_nom: 1.200, i_lim: 2.5}
+  abs_max: {pin_dbm: 18.0}
+  cond: {vdd: 6.0, temp: 25, f: [37.0e9, 40.0e9]}
+  specs:
+    gain_db: {typ: 24.0}
+    op1db_dbm: {typ: 31.5}
+    psat_dbm: {typ: 32.0}
+    oip3_dbm: {typ: 40.0}
+    pae_pct: {typ: 18, note: "Psat, 39 GHz"}
+    idq_ma: {typ: 1200}
+  model: {ampm_deg: 4.0, s11_db: -12, s22_db: -12, nf_min_db: 7.0}
+  assumed: [supplies.VGG.nom, supplies.VGG.vp, supplies.VDD.max, abs_max.pin_dbm, model.ampm_deg, model.s11_db, model.s22_db, model.nf_min_db]
+  sigma: {gain_db: 0.5, psat_dbm: 0.3, oip3_dbm: 0.6, iq_ma: 0, vp: 0.05}

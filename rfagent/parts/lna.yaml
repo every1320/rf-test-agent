@@ -1,0 +1,108 @@
+category: lna
+parts:
+- pn: LNA-A
+  mfr: Virtual
+  title: 0.05–4 GHz ultra-low-noise E-pHEMT LNA
+  status: Active
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.4e9, 4.0e9]        # datasheet 0.05–4 GHz, bench lower limit 0.4 GHz
+  supplies:
+    VDD: {ch: 1, nom: 5.0, max: 6.0, i_nom: 0.058, i_lim: 0.12}
+  abs_max: {pin_dbm: 13.0}
+  cond: {vdd: 5.0, temp: 25, f: [0.4e9, 4.0e9]}
+  specs:
+    nf_db: {typ: 0.75}
+    gain_db: {typ: 18.4}
+    oip3_dbm: {typ: 33.5}
+    op1db_dbm: {typ: 19.8}
+    idq_ma: {typ: 58}
+  model: {f_lo3: 0.03e9, f_hi3: 5.5e9}
+  assumed: [supplies.VDD.max, abs_max.pin_dbm]
+  sigma: {gain_db: 0.3, nf_min_db: 0.06, oip3_dbm: 0.5, psat_dbm: 0.2, iq_ma: 2}
+
+- pn: LNA-B
+  mfr: Virtual
+  title: 0.01–10 GHz wideband low-noise amplifier
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.4e9, 10.0e9]
+  supplies:
+    VDD: {ch: 1, nom: 5.0, max: 6.0, i_nom: 0.065, i_lim: 0.15}
+  abs_max: {pin_dbm: 20.0}
+  cond: {vdd: 5.0, temp: 25, f: [0.4e9, 10.0e9]}
+  specs:
+    nf_db: {typ: 1.1}
+    gain_db: {typ: 19.5}
+    oip3_dbm: {typ: 33.0}
+    idq_ma: {typ: 65}
+  model: {op1db_dbm: 21.0, f_lo3: 0.005e9, f_hi3: 13e9}
+  assumed: [supplies.VDD.max, abs_max.pin_dbm, model.op1db_dbm]
+  sigma: {gain_db: 0.3, nf_min_db: 0.08, oip3_dbm: 0.5, psat_dbm: 0.2, iq_ma: 3}
+
+- pn: LNA-C
+  mfr: Virtual
+  title: 0.3–20 GHz GaAs pHEMT LNA
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [0.4e9, 20.0e9]
+  supplies:
+    VDD: {ch: 2, nom: 7.0, max: 8.0, i_nom: 0.070, i_lim: 0.15}
+  abs_max: {pin_dbm: 18.0}
+  cond: {vdd: 7.0, temp: 25, f: [1.0e9, 14.0e9]}
+  specs:
+    nf_db: {typ: 1.8}
+    gain_db: {typ: 15.0}
+    op1db_dbm: {typ: 14.5}
+    psat_dbm: {typ: 17.5}
+    oip3_dbm: {typ: 29.0}
+    idq_ma: {typ: 70}
+  model: {f_lo3: 0.2e9, f_hi3: 25e9}
+  assumed: [supplies.VDD.max, abs_max.pin_dbm]
+  sigma: {gain_db: 0.4, nf_min_db: 0.1, oip3_dbm: 0.6, psat_dbm: 0.2, iq_ma: 3}
+
+- pn: LNA-D
+  mfr: Virtual
+  title: 13–20 GHz GaAs LNA (negative gate)
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [13.0e9, 20.0e9]
+  supplies:
+    VG: {ch: 4, nom: -0.46, min: -2.0, max: 0.0, i_nom: 0.0001, i_lim: 0.005, gate: true, vp: -1.1}
+    VD: {ch: 1, nom: 3.5, max: 4.0, i_nom: 0.105, i_lim: 0.25}
+  abs_max: {pin_dbm: 15.0}
+  cond: {vdd: 3.5, temp: 25, f: [13.0e9, 20.0e9]}
+  specs:
+    nf_db: {typ: 1.3}
+    gain_db: {typ: 25.5}
+    op1db_dbm: {typ: 18.0}
+    psat_dbm: {typ: 23.0}
+    oip3_dbm: {typ: 30.0, note: "derived from IMD3 −60 dBc at Pout 0 dBm/tone"}
+    idq_ma: {typ: 105}
+  model: {}
+  assumed: [supplies.VG.vp, supplies.VD.max, abs_max.pin_dbm]
+  sigma: {gain_db: 0.4, nf_min_db: 0.1, oip3_dbm: 0.6, psat_dbm: 0.2, iq_ma: 0, vp: 0.04}
+
+- pn: LNA-E
+  mfr: Virtual
+  title: 23–31 GHz low-power LNA (2 V)
+  status: Production
+  datasheet: ""
+  ds_rev: public datasheet values
+  band: [23.0e9, 31.0e9]
+  supplies:
+    VDD: {ch: 1, nom: 2.0, max: 2.5, i_nom: 0.025, i_lim: 0.06}
+  abs_max: {pin_dbm: 10.0}
+  cond: {vdd: 2.0, temp: 25, f: [23.0e9, 31.0e9]}
+  specs:
+    nf_db: {typ: 1.6}
+    gain_db: {typ: 27.0}
+    oip3_dbm: {typ: 21.5}
+    op1db_dbm: {typ: 10.0}
+    idq_ma: {typ: 25}
+  model: {}
+  assumed: [supplies.VDD.max, abs_max.pin_dbm]
+  sigma: {gain_db: 0.5, nf_min_db: 0.1, oip3_dbm: 0.6, psat_dbm: 0.2, iq_ma: 1}

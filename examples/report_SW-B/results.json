@@ -1,0 +1,390 @@
+{
+ "plan": {
+  "plan_id": "P002",
+  "title": "RF switch full characterization",
+  "pn": "SW-B",
+  "serial": "SN0001",
+  "part": {
+   "pn": "SW-B",
+   "mfr": "Virtual",
+   "category": "switch",
+   "title": "0.1–20 GHz SOI absorptive SP4T",
+   "band": "0.1–20 GHz",
+   "key_specs": "SP4T · absorptive · 0.9 dB IL · 54 dB isolation",
+   "status": "Production"
+  },
+  "steps": [
+   {
+    "routine": "dc_bias",
+    "title": "Bias on & DC current",
+    "risk": 1,
+    "params": [
+     {
+      "name": "vdd",
+      "value": 3.3,
+      "unit": "V",
+      "display": "3.3 V",
+      "source": "auto",
+      "key": false,
+      "desc": "drain/main supply (nominal if empty)"
+     },
+     {
+      "name": "vgg",
+      "value": null,
+      "unit": "V",
+      "display": "-",
+      "source": "default",
+      "key": false,
+      "desc": "gate voltage (gate devices; nominal or tuned value if empty)"
+     }
+    ],
+    "args": {
+     "vdd": 3.3,
+     "vgg": null
+    },
+    "equipment": "bias VSS -3.3 V→CH4, VDD 3.3 V→CH1 (negative -> positive)"
+   },
+   {
+    "routine": "sw_sparams",
+    "title": "Switch IL, isolation & return loss per path",
+    "risk": 1,
+    "params": [
+     {
+      "name": "start",
+      "value": 70000000.0,
+      "unit": "Hz",
+      "display": "70 MHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "stop",
+      "value": 26000000000.0,
+      "unit": "Hz",
+      "display": "26 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "points",
+      "value": 201,
+      "unit": "pts",
+      "display": "201 pts",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     }
+    ],
+    "args": {
+     "start": 70000000.0,
+     "stop": 26000000000.0,
+     "points": 201
+    },
+    "equipment": "tuner LOW (0.4–8 GHz) · 4-port VNA (P3/P4 -> other outputs) · bias VSS -3.3 V→CH4, VDD 3.3 V→CH1 (negative -> positive)"
+   },
+   {
+    "routine": "sw_switching_time",
+    "title": "Switching time (SA zero-span)",
+    "risk": 1,
+    "params": [
+     {
+      "name": "freq",
+      "value": 10000000000.0,
+      "unit": "Hz",
+      "display": "10 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "pin",
+      "value": 0.0,
+      "unit": "dBm",
+      "display": "0 dBm",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     },
+     {
+      "name": "from_word",
+      "value": 2,
+      "unit": "",
+      "display": "2",
+      "source": "auto",
+      "key": false,
+      "desc": "state before switching"
+     },
+     {
+      "name": "to_word",
+      "value": 1,
+      "unit": "",
+      "display": "1",
+      "source": "auto",
+      "key": false,
+      "desc": "state after switching"
+     },
+     {
+      "name": "sweep_time",
+      "value": 2e-07,
+      "unit": "s",
+      "display": "2e-07 s",
+      "source": "auto",
+      "key": false,
+      "desc": "SA time span"
+     }
+    ],
+    "args": {
+     "freq": 10000000000.0,
+     "pin": 0.0,
+     "from_word": 2,
+     "to_word": 1,
+     "sweep_time": 2e-07
+    },
+    "equipment": "tuner HIGH (6–50 GHz) · bias VSS -3.3 V→CH4, VDD 3.3 V→CH1 (negative -> positive)"
+   },
+   {
+    "routine": "ctrl_linearity",
+    "title": "Control-device linearity (P0.1dB, P1dB, IIP3)",
+    "risk": 3,
+    "params": [
+     {
+      "name": "freq",
+      "value": 10000000000.0,
+      "unit": "Hz",
+      "display": "10 GHz",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "state",
+      "value": 1,
+      "unit": "",
+      "display": "1",
+      "source": "auto",
+      "key": false,
+      "desc": "control state (switch = path, attenuator/phase = word)"
+     },
+     {
+      "name": "pin_start",
+      "value": 10.0,
+      "unit": "dBm",
+      "display": "10 dBm",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "pin_stop",
+      "value": 30.0,
+      "unit": "dBm",
+      "display": "30 dBm",
+      "source": "auto",
+      "key": true,
+      "desc": ""
+     },
+     {
+      "name": "step",
+      "value": 1.0,
+      "unit": "dB",
+      "display": "1 dB",
+      "source": "default",
+      "key": false,
+      "desc": ""
+     },
+     {
+      "name": "spacing",
+      "value": 10000000.0,
+      "unit": "Hz",
+      "display": "10 MHz",
+      "source": "default",
+      "key": false,
+      "desc": "IIP3 tone spacing"
+     }
+    ],
+    "args": {
+     "freq": 10000000000.0,
+     "state": 1,
+     "pin_start": 10.0,
+     "pin_stop": 30.0,
+     "step": 1.0,
+     "spacing": 10000000.0
+    },
+    "equipment": "tuner HIGH (6–50 GHz) · output pad 20 dB · SG booster (+30 dB) · bias VSS -3.3 V→CH4, VDD 3.3 V→CH1 (negative -> positive)"
+   }
+  ],
+  "gaps": [
+   "sw_sparams.start",
+   "sw_sparams.stop",
+   "sw_switching_time.freq",
+   "ctrl_linearity.freq",
+   "ctrl_linearity.pin_start",
+   "ctrl_linearity.pin_stop"
+  ],
+  "fully_specified": false,
+  "spec_conditions": {
+   "f": [
+    0.1,
+    20.0
+   ],
+   "vdd": 3.3,
+   "temp": 25
+  },
+  "policy": "Key conditions the user did not set are marked 'proposed'. Runs after confirmation or edits."
+ },
+ "confirmation": {
+  "confirmed": true,
+  "note": "example generation (user confirmation assumed)",
+  "gaps_accepted_as_proposed": [
+   "sw_sparams.start",
+   "sw_sparams.stop",
+   "sw_switching_time.freq",
+   "ctrl_linearity.freq",
+   "ctrl_linearity.pin_start",
+   "ctrl_linearity.pin_stop"
+  ]
+ },
+ "results": [
+  {
+   "routine": "dc_bias",
+   "part": "SW-B #SN0001",
+   "title": "Bias on & DC current",
+   "conditions": {
+    "vdd": 3.3,
+    "vgg": null,
+    "temp": 25.14
+   },
+   "metrics": {
+    "VSS_V": -3.2999,
+    "VSS_mA": 0.3274,
+    "VDD_V": 3.2997,
+    "VDD_mA": 0.3151,
+    "P_dc_mW": 2.1203
+   },
+   "datasheet_check": [],
+   "warnings": [],
+   "virtual_time_s": 0.3
+  },
+  {
+   "routine": "sw_sparams",
+   "part": "SW-B #SN0001",
+   "title": "Switch IL, isolation & return loss per path",
+   "conditions": {
+    "start": 70000000.0,
+    "stop": 26000000000.0,
+    "points": 201,
+    "paths": 4,
+    "vdd": 3.3,
+    "temp": 25.2
+   },
+   "metrics": {
+    "IL_worst_dB": 1.3975,
+    "IL_path_spread_dB": 0.1932,
+    "ISO_worst_dB": 44.4467,
+    "RL_on_worst_dB": 15.223,
+    "RL_off_worst_dB": 16.0182,
+    "off_port_type": "absorptive (terminated)"
+   },
+   "datasheet_check": [
+    {
+     "key": "il_db",
+     "spec": "typ 0.9/1.2 (per segment) dB",
+     "measured": 1.2123,
+     "unit": "dB",
+     "verdict": "REF",
+     "detail": "max deviation from typ +0.31",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only; part of the spec condition is assumed (not confirmed in the datasheet)",
+     "note": ""
+    },
+    {
+     "key": "iso_db",
+     "spec": "typ 54/47 (per segment) dB",
+     "measured": 48.1266,
+     "unit": "dB",
+     "verdict": "REF",
+     "detail": "max deviation from typ -5.87",
+     "reason": "no guaranteed min/max in the datasheet — typ comparison only; part of the spec condition is assumed (not confirmed in the datasheet)",
+     "note": ""
+    }
+   ],
+   "warnings": [
+    "Part of the measurement range 0.070–26.000 GHz is outside the SW-B operating band 0.1–20 GHz (measured as out-of-band behaviour; excluded from spec judgment)",
+    "VNA 4-port calibration: 0.070–26.000 GHz, 201 pts (ECal, reference plane = DUT ports)",
+    "Part of the measurement range 0.070–26.000 GHz is outside the SW-B operating band 0.1–20 GHz (measured as out-of-band behaviour; excluded from spec judgment)",
+    "VNA 4-port calibration: 0.070–26.000 GHz, 201 pts (ECal, reference plane = DUT ports)",
+    "Part of the measurement range 0.070–26.000 GHz is outside the SW-B operating band 0.1–20 GHz (measured as out-of-band behaviour; excluded from spec judgment)",
+    "VNA 4-port calibration: 0.070–26.000 GHz, 201 pts (ECal, reference plane = DUT ports)",
+    "Part of the measurement range 0.070–26.000 GHz is outside the SW-B operating band 0.1–20 GHz (measured as out-of-band behaviour; excluded from spec judgment)",
+    "VNA 4-port calibration: 0.070–26.000 GHz, 201 pts (ECal, reference plane = DUT ports)",
+    "Part of the measurement range 0.070–26.000 GHz is outside the SW-B operating band 0.1–20 GHz (measured as out-of-band behaviour; excluded from spec judgment)",
+    "VNA 4-port calibration: 0.070–26.000 GHz, 201 pts (ECal, reference plane = DUT ports)",
+    "Part of the measurement range 0.070–26.000 GHz is outside the SW-B operating band 0.1–20 GHz (measured as out-of-band behaviour; excluded from spec judgment)",
+    "VNA 4-port calibration: 0.070–26.000 GHz, 201 pts (ECal, reference plane = DUT ports)",
+    "Part of the measurement range 0.070–26.000 GHz is outside the SW-B operating band 0.1–20 GHz (measured as out-of-band behaviour; excluded from spec judgment)",
+    "VNA 4-port calibration: 0.070–26.000 GHz, 201 pts (ECal, reference plane = DUT ports)",
+    "Part of the measurement range 0.070–26.000 GHz is outside the SW-B operating band 0.1–20 GHz (measured as out-of-band behaviour; excluded from spec judgment)",
+    "VNA 4-port calibration: 0.070–26.000 GHz, 201 pts (ECal, reference plane = DUT ports)"
+   ],
+   "virtual_time_s": 460.2
+  },
+  {
+   "routine": "sw_switching_time",
+   "part": "SW-B #SN0001",
+   "title": "Switching time (SA zero-span)",
+   "conditions": {
+    "freq": 10000000000.0,
+    "pin": 0.0,
+    "from_word": 2,
+    "to_word": 1,
+    "sweep_time": 0.0,
+    "vdd": 3.3,
+    "temp": 25.27
+   },
+   "metrics": {
+    "tON_ns": 13.3,
+    "tRISE_ns": 5.4,
+    "tOFF_ns": 13.3,
+    "tFALL_ns": 5.3
+   },
+   "datasheet_check": [],
+   "warnings": [
+    "Path-loss calibration run automatically (1 frequencies, pad 0 dB)",
+    "Rise time 5.4 ns is below 3x the SA zero-span resolution (RBW 80 MHz -> ≈4.4 ns) -> the true value may be shorter (a detector + oscilloscope is recommended)"
+   ],
+   "virtual_time_s": 18.4
+  },
+  {
+   "routine": "ctrl_linearity",
+   "part": "SW-B #SN0001",
+   "title": "Control-device linearity (P0.1dB, P1dB, IIP3)",
+   "conditions": {
+    "freq": 10000000000.0,
+    "state": 1,
+    "pin_start": 10.0,
+    "pin_stop": 30.0,
+    "step": 1.0,
+    "spacing": 10000000.0,
+    "pad_dB": 20.0,
+    "booster": true,
+    "vdd": 3.3,
+    "temp": 25.12
+   },
+   "metrics": {
+    "IP0.1dB_dBm": null,
+    "IP1dB_dBm": null,
+    "max_compression_dB": 0.0407,
+    "IL_small_signal_dB": 1.3364,
+    "IIP3_dBm": 54.5421,
+    "IM3_dBc@max_drive": 59.0312
+   },
+   "datasheet_check": [],
+   "warnings": [
+    "Path-loss calibration run automatically (1 frequencies, pad 20 dB, booster)",
+    "No 0.1 dB compression up to the recommended max input (30.0 dBm) -> P0.1dB > 30.0 dBm"
+   ],
+   "virtual_time_s": 20.0
+  }
+ ]
+}

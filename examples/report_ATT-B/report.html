@@ -1,0 +1,868 @@
+<!DOCTYPE html><html lang='ko'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Attenuator full characterization — ATT-B #SN0001</title><style>body{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;margin:0;padding:16px;max-width:920px;margin:auto;color:#1d1d1f;line-height:1.5}
+h1{font-size:1.4em}h2{font-size:1.15em;border-top:1px solid #ddd;padding-top:14px}table{border-collapse:collapse;width:100%;font-size:.86em;margin:6px 0}
+td,th{border:1px solid #e0e0e0;padding:4px 6px;text-align:left;vertical-align:top}th{background:#f5f5f7}img{max-width:100%;height:auto}
+.note{background:#fff8e1;border-left:4px solid #f5a623;padding:8px 10px;font-size:.9em}.warn{color:#b26a00;font-size:.86em}
+.PASS{color:#1a7f37;font-weight:600}.FAIL{color:#cf222e;font-weight:600}.ref{color:#6e7781}
+details pre{font-size:.72em;overflow-x:auto;background:#f7f7f7;padding:8px}</style></head><body><h1>Attenuator full characterization — ATT-B #SN0001</h1><p>Generated 2026-12-05 20:30 · 4 results · backend=sim</p><div class='note'>Virtual bench (digital twin) results. Instruments and DUT are physical models, not validated on real instruments. Part behaviour = datasheet-based model + unit spread (seeded by serial number); values not found in the datasheet are marked 'assumed'.</div><h2>Part</h2><table><tr><th>P/N</th><td>ATT-B (Virtual)</td></tr><tr><th>Description</th><td>0.1–13 GHz 6-bit 0.5 dB GaAs digital attenuator (VEE −3 to −5 V)</td></tr><tr><th>Band</th><td>0.1–13 GHz</td></tr><tr><th>Spec source</th><td>public datasheet values (anonymized virtual part)</td></tr><tr><th>Assumed</th><td>model.ton_ns, model.trise_ns, model.il_slope_db_per_ghz</td></tr></table><h2>Plan sheet (confirmation record)</h2><p>Plan ID P003 · confirmed: {&quot;confirmed&quot;: true, &quot;note&quot;: &quot;example generation (user confirmation assumed)&quot;, &quot;gaps_accepted_as_proposed&quot;: [&quot;att_states.start&quot;, &quot;att_states.stop&quot;, &quot;sw_switching_time.freq&quot;, &quot;ctrl_linearity.freq&quot;, &quot;ctrl_linearity.pin_start&quot;, &quot;ctrl_linearity.pin_stop&quot;]}</p><table><tr><th>#</th><th>Routine</th><th>Item</th><th>Key conditions</th><th>Bench setup (auto)</th></tr><tr><td>1</td><td>dc_bias</td><td>Bias on &amp; DC current</td><td></td><td>bias VEE -3 V→CH4 (negative -&gt; positive)</td></tr><tr><td>2</td><td>att_states</td><td>Digital attenuation states (all states)</td><td>start=100 MHz (proposed); stop=13 GHz (proposed)</td><td>tuner LOW (0.4–8 GHz) · bias VEE -3 V→CH4 (negative -&gt; positive)</td></tr><tr><td>3</td><td>sw_switching_time</td><td>Switching time (SA zero-span)</td><td>freq=7 GHz (proposed)</td><td>tuner HIGH (6–50 GHz) · bias VEE -3 V→CH4 (negative -&gt; positive)</td></tr><tr><td>4</td><td>ctrl_linearity</td><td>Control-device linearity (P0.1dB, P1dB, IIP3)</td><td>freq=7 GHz (proposed); pin_start=2 dBm (proposed); pin_stop=22 dBm (proposed)</td><td>tuner HIGH (6–50 GHz) · output pad 20 dB · SG booster (+30 dB) · bias VEE -3 V→CH4 (negative -&gt; positive)</td></tr></table><h2>Datasheet summary</h2><p><span class='PASS'>PASS 1</span> · <span class='FAIL'>FAIL 0</span> · <span class='ref'>REF 6</span> — PASS/FAIL only when the test conditions match the datasheet and the spec has a guaranteed min/max</p><table><tr><th>Routine</th><th>Spec</th><th>Datasheet</th><th>Measured</th><th>Verdict</th><th>Note</th></tr><tr><td>att_states</td><td>il_db</td><td>typ 2.8 dB</td><td>3.242 dB</td><td class='ref'>REF</td><td>+0.44 vs typ 2.8 (median)<br><span class=ref>no guaranteed min/max in the datasheet — typ comparison only; measurement frequency (0.1–13 GHz) outside the spec condition (3.5–4.5 GHz)</span></td></tr><tr><td>att_states</td><td>range_db</td><td>typ 31.5 dB</td><td>31.55 dB</td><td class='ref'>REF</td><td>+0.05 vs typ 31.5 (median)<br><span class=ref>no guaranteed min/max in the datasheet — typ comparison only</span></td></tr><tr><td>att_states</td><td>step_err_db</td><td>typ 0.5 dB</td><td>0.422 dB</td><td class='ref'>REF</td><td>-0.08 vs typ 0.5 (median)<br><span class=ref>no guaranteed min/max in the datasheet — typ comparison only</span></td></tr><tr><td>att_states</td><td>rel_phase_deg</td><td>typ 30 °</td><td>32.83 °</td><td class='ref'>REF</td><td>+2.83 vs typ 30 (median)<br><span class=ref>no guaranteed min/max in the datasheet — typ comparison only; measurement frequency (0.1–13 GHz) outside the spec condition (5.5–6.5 GHz)</span></td></tr><tr><td>att_states</td><td>state_err_db</td><td>±(0.2 dB + 4%) dB</td><td>0.02359 dB</td><td class='PASS'>PASS</td><td>all states within limit</td></tr><tr><td>ctrl_linearity</td><td>iip3_dbm</td><td>typ 45 dBm</td><td>44.22 dBm</td><td class='ref'>REF</td><td>-0.78 vs typ 45 (median)<br><span class=ref>no guaranteed min/max in the datasheet — typ comparison only</span></td></tr><tr><td>ctrl_linearity</td><td>ip01db_dbm</td><td>typ 22 dBm</td><td>21.08 dBm</td><td class='ref'>REF</td><td>-0.92 vs typ 22 (median)<br><span class=ref>no guaranteed min/max in the datasheet — typ comparison only</span></td></tr></table><h2>Results</h2><table><tr><th>#</th><th>Part</th><th>Measurement</th><th>Key metrics</th><th>Verdicts</th></tr><tr><td>0</td><td>ATT-B #SN0001</td><td>Bias on &amp; DC current</td><td>VEE_V -3, VEE_mA 0.5024, P_dc_mW 1.507</td><td></td></tr><tr><td>1</td><td>ATT-B #SN0001</td><td>Digital attenuation states (all states)</td><td>IL_ref_dB@mid 3.242, range_dB 31.54, state_err_max_dB 0.2768</td><td><span class='PASS'>PASS 1</span> <span class='ref'>REF 4</span></td></tr><tr><td>2</td><td>ATT-B #SN0001</td><td>Switching time (SA zero-span)</td><td>tON_ns 60.24, tRISE_ns 20.64, tOFF_ns 60.72</td><td></td></tr><tr><td>3</td><td>ATT-B #SN0001</td><td>Control-device linearity (P0.1dB, P1dB, IIP3)</td><td>IP0.1dB_dBm 21.08, IP1dB_dBm None, max_compression_dB 0.1703</td><td><span class='ref'>REF 2</span></td></tr></table><h2>#0 Bias on &amp; DC current <small>(dc_bias)</small></h2><table><tr><th>VEE_V</th><td>-3</td></tr><tr><th>VEE_mA</th><td>0.5024</td></tr><tr><th>P_dc_mW</th><td>1.507</td></tr></table><details><summary>Test conditions (with source of each value)</summary><table><tr><th>vee</th><td>-3</td><td class='ref'></td></tr><tr><th>temp</th><td>25.24</td><td class='ref'></td></tr></table></details><details><summary>SCPI log (17 lines, up to 400 shown)</summary><pre>[   771.80s] SG       &gt; OUTP OFF
+[   771.80s] PSU      &gt; VOLT:PROT 5.80,(@4)
+[   771.80s] PSU      &gt; CURR 0.0100,(@4)
+[   771.80s] PSU      &gt; VOLT -3.0000,(@4)
+[   771.81s] PSU      &gt; OUTP ON,(@4)
+[   771.86s] CLOCK    ! wait 0.1 s
+[   772.06s] CLOCK    ! wait 0.2 s
+[   772.06s] PSU      &gt; SYST:ERR?
+[   772.06s] PSU      &lt; 0,&quot;No error&quot;
+[   772.06s] PSU      &gt; MEAS:VOLT? (@4)
+[   772.06s] PSU      &lt; -3.000195
+[   772.06s] PSU      &gt; MEAS:CURR? (@4)
+[   772.06s] PSU      &lt; 5.023506E-04
+[   772.06s] SG       &gt; OUTP OFF
+[   772.07s] SG       &gt; RAD:TTON OFF;:RAD:MOD OFF
+[   772.07s] DUTCTRL  &gt; TEMP:BOAR?
+[   772.07s] DUTCTRL  &lt; 25.24</pre></details><h2>#1 Digital attenuation states (all states) <small>(att_states)</small></h2><table><tr><th>IL_ref_dB@mid</th><td>3.242</td></tr><tr><th>range_dB</th><td>31.54</td></tr><tr><th>state_err_max_dB</th><td>0.2768</td></tr><tr><th>step_err_max_dB</th><td>0.4595</td></tr><tr><th>rel_phase_max_deg</th><td>65.72</td></tr><tr><th>states_over_limit</th><td>0</td></tr></table><table><tr><th>Routine</th><th>Spec</th><th>Datasheet</th><th>Measured</th><th>Verdict</th><th>Note</th></tr><tr><td>att_states</td><td>il_db</td><td>typ 2.8 dB</td><td>3.242 dB</td><td class='ref'>REF</td><td>+0.44 vs typ 2.8 (median)<br><span class=ref>no guaranteed min/max in the datasheet — typ comparison only; measurement frequency (0.1–13 GHz) outside the spec condition (3.5–4.5 GHz)</span></td></tr><tr><td>att_states</td><td>range_db</td><td>typ 31.5 dB</td><td>31.55 dB</td><td class='ref'>REF</td><td>+0.05 vs typ 31.5 (median)<br><span class=ref>no guaranteed min/max in the datasheet — typ comparison only</span></td></tr><tr><td>att_states</td><td>step_err_db</td><td>typ 0.5 dB</td><td>0.422 dB</td><td class='ref'>REF</td><td>-0.08 vs typ 0.5 (median)<br><span class=ref>no guaranteed min/max in the datasheet — typ comparison only</span></td></tr><tr><td>att_states</td><td>rel_phase_deg</td><td>typ 30 °</td><td>32.83 °</td><td class='ref'>REF</td><td>+2.83 vs typ 30 (median)<br><span class=ref>no guaranteed min/max in the datasheet — typ comparison only; measurement frequency (0.1–13 GHz) outside the spec condition (5.5–6.5 GHz)</span></td></tr><tr><td>att_states</td><td>state_err_db</td><td>±(0.2 dB + 4%) dB</td><td>0.02359 dB</td><td class='PASS'>PASS</td><td>all states within limit</td></tr></table><div class='warn'>⚠ VNA 2-port calibration: 0.100–13.000 GHz, 5 pts (ECal, reference plane = DUT ports)</div><div class='warn'>plot failed: &#x27;phase_err_deg&#x27;</div><details><summary>Test conditions (with source of each value)</summary><table><tr><th>start</th><td>1e+08</td><td class='ref'>user</td></tr><tr><th>stop</th><td>1.3e+10</td><td class='ref'>user</td></tr><tr><th>points</th><td>5</td><td class='ref'>user</td></tr><tr><th>states</th><td>64</td><td class='ref'></td></tr><tr><th>vee</th><td>-3</td><td class='ref'></td></tr><tr><th>temp</th><td>25.33</td><td class='ref'></td></tr></table></details><details><summary>SCPI log (1369 lines, up to 400 shown)</summary><pre>[   772.07s] SG       &gt; OUTP OFF
+[   772.08s] DUTCTRL  &gt; CTRL:WORD 0
+[   772.08s] SW       &gt; SYST:ERR?
+[   772.08s] SW       &lt; 0,&quot;No error&quot;
+[   772.08s] SW       &gt; ROUT:PATH E,1
+[   772.10s] SW       &gt; ROUT:PATH F,0
+[   772.11s] SW       &gt; SYST:ERR?
+[   772.12s] SW       &lt; 0,&quot;No error&quot;
+[   772.12s] AGENT    ! WARN VNA 2-port calibration: 0.100–13.000 GHz, 5 pts (ECal, reference plane = DUT ports)
+[   772.12s] SW       &gt; ROUT:PATH A,3
+[   772.13s] SW       &gt; ROUT:PATH B,3
+[   772.15s] SW       &gt; SYST:ERR?
+[   772.15s] SW       &lt; 0,&quot;No error&quot;
+[   772.15s] TUNER    &gt; TUN1:INIT;:TUN2:INIT
+[   772.15s] TUNER    &gt; *OPC?
+[   774.16s] TUNER    &lt; 1
+[   774.16s] VNA      &gt; SENS:CORR OFF
+[   774.16s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   774.16s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   774.16s] VNA      &gt; SYST:ERR?
+[   774.16s] VNA      &lt; 0,&quot;No error&quot;
+[   774.16s] VNA      &gt; SENS:CORR:COLL:ECAL:SOLT2 1,2
+[   804.17s] VNA      &gt; SYST:ERR?
+[   804.17s] VNA      &lt; 0,&quot;No error&quot;
+[   804.17s] SW       &gt; SYST:ERR?
+[   804.17s] SW       &lt; 0,&quot;No error&quot;
+[   804.17s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.17s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.17s] VNA      &gt; SYST:ERR?
+[   804.18s] VNA      &lt; 0,&quot;No error&quot;
+[   804.18s] VNA      &gt; INIT
+[   804.18s] VNA      &gt; *OPC?
+[   804.19s] VNA      &lt; 1
+[   804.19s] VNA      &gt; SENS:FREQ:DATA?
+[   804.20s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.20s] VNA      &gt; CALC:PAR:DEF S21
+[   804.20s] VNA      &gt; CALC:DATA? SDATA
+[   804.20s] VNA      &lt; 7.473546E-01,-7.057750E-02,-7.201409E-01,-5.747035E-03,6.843475E-01,7.545861E-02,-6.417886E-01,-1.380878E-01,5.956479E-01,1.934772E-01
+[   804.20s] VNA      &gt; SYST:ERR?
+[   804.20s] VNA      &lt; 0,&quot;No error&quot;
+[   804.20s] DUTCTRL  &gt; CTRL:WORD 1
+[   804.20s] SW       &gt; SYST:ERR?
+[   804.21s] SW       &lt; 0,&quot;No error&quot;
+[   804.21s] SW       &gt; SYST:ERR?
+[   804.21s] SW       &lt; 0,&quot;No error&quot;
+[   804.21s] SW       &gt; SYST:ERR?
+[   804.21s] SW       &lt; 0,&quot;No error&quot;
+[   804.21s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.21s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.21s] VNA      &gt; SYST:ERR?
+[   804.22s] VNA      &lt; 0,&quot;No error&quot;
+[   804.22s] VNA      &gt; INIT
+[   804.22s] VNA      &gt; *OPC?
+[   804.24s] VNA      &lt; 1
+[   804.24s] VNA      &gt; SENS:FREQ:DATA?
+[   804.24s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.24s] VNA      &gt; CALC:PAR:DEF S21
+[   804.24s] VNA      &gt; CALC:DATA? SDATA
+[   804.24s] VNA      &lt; 7.036392E-01,-6.639719E-02,-6.780477E-01,-8.508433E-03,6.438623E-01,7.731988E-02,-6.025297E-01,-1.386820E-01,5.574387E-01,1.927556E-01
+[   804.24s] VNA      &gt; SYST:ERR?
+[   804.24s] VNA      &lt; 0,&quot;No error&quot;
+[   804.24s] DUTCTRL  &gt; CTRL:WORD 2
+[   804.25s] SW       &gt; SYST:ERR?
+[   804.25s] SW       &lt; 0,&quot;No error&quot;
+[   804.25s] SW       &gt; SYST:ERR?
+[   804.25s] SW       &lt; 0,&quot;No error&quot;
+[   804.25s] SW       &gt; SYST:ERR?
+[   804.25s] SW       &lt; 0,&quot;No error&quot;
+[   804.25s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.25s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.26s] VNA      &gt; SYST:ERR?
+[   804.26s] VNA      &lt; 0,&quot;No error&quot;
+[   804.26s] VNA      &gt; INIT
+[   804.26s] VNA      &gt; *OPC?
+[   804.28s] VNA      &lt; 1
+[   804.28s] VNA      &gt; SENS:FREQ:DATA?
+[   804.28s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.28s] VNA      &gt; CALC:PAR:DEF S21
+[   804.28s] VNA      &gt; CALC:DATA? SDATA
+[   804.28s] VNA      &lt; 6.671660E-01,-6.294586E-02,-6.432518E-01,-1.102049E-02,6.101119E-01,7.857062E-02,-5.700949E-01,-1.388276E-01,5.261374E-01,1.917346E-01
+[   804.28s] VNA      &gt; SYST:ERR?
+[   804.28s] VNA      &lt; 0,&quot;No error&quot;
+[   804.28s] DUTCTRL  &gt; CTRL:WORD 3
+[   804.29s] SW       &gt; SYST:ERR?
+[   804.29s] SW       &lt; 0,&quot;No error&quot;
+[   804.29s] SW       &gt; SYST:ERR?
+[   804.29s] SW       &lt; 0,&quot;No error&quot;
+[   804.29s] SW       &gt; SYST:ERR?
+[   804.29s] SW       &lt; 0,&quot;No error&quot;
+[   804.29s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.29s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.30s] VNA      &gt; SYST:ERR?
+[   804.30s] VNA      &lt; 0,&quot;No error&quot;
+[   804.30s] VNA      &gt; INIT
+[   804.30s] VNA      &gt; *OPC?
+[   804.32s] VNA      &lt; 1
+[   804.32s] VNA      &gt; SENS:FREQ:DATA?
+[   804.32s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.32s] VNA      &gt; CALC:PAR:DEF S21
+[   804.32s] VNA      &gt; CALC:DATA? SDATA
+[   804.32s] VNA      &lt; 6.281025E-01,-5.903641E-02,-6.053572E-01,-1.325007E-02,5.739218E-01,7.921363E-02,-5.349787E-01,-1.383348E-01,4.919565E-01,1.898015E-01
+[   804.32s] VNA      &gt; SYST:ERR?
+[   804.33s] VNA      &lt; 0,&quot;No error&quot;
+[   804.33s] DUTCTRL  &gt; CTRL:WORD 4
+[   804.33s] SW       &gt; SYST:ERR?
+[   804.33s] SW       &lt; 0,&quot;No error&quot;
+[   804.33s] SW       &gt; SYST:ERR?
+[   804.33s] SW       &lt; 0,&quot;No error&quot;
+[   804.33s] SW       &gt; SYST:ERR?
+[   804.33s] SW       &lt; 0,&quot;No error&quot;
+[   804.33s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.34s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.34s] VNA      &gt; SYST:ERR?
+[   804.34s] VNA      &lt; 0,&quot;No error&quot;
+[   804.34s] VNA      &gt; INIT
+[   804.34s] VNA      &gt; *OPC?
+[   804.36s] VNA      &lt; 1
+[   804.36s] VNA      &gt; SENS:FREQ:DATA?
+[   804.36s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.36s] VNA      &gt; CALC:PAR:DEF S21
+[   804.36s] VNA      &gt; CALC:DATA? SDATA
+[   804.36s] VNA      &lt; 5.973963E-01,-5.599798E-02,-5.746236E-01,-1.488981E-02,5.430251E-01,7.991138E-02,-5.041523E-01,-1.375766E-01,4.609429E-01,1.875809E-01
+[   804.36s] VNA      &gt; SYST:ERR?
+[   804.37s] VNA      &lt; 0,&quot;No error&quot;
+[   804.37s] DUTCTRL  &gt; CTRL:WORD 5
+[   804.37s] SW       &gt; SYST:ERR?
+[   804.37s] SW       &lt; 0,&quot;No error&quot;
+[   804.37s] SW       &gt; SYST:ERR?
+[   804.37s] SW       &lt; 0,&quot;No error&quot;
+[   804.37s] SW       &gt; SYST:ERR?
+[   804.37s] SW       &lt; 0,&quot;No error&quot;
+[   804.37s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.38s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.38s] VNA      &gt; SYST:ERR?
+[   804.38s] VNA      &lt; 0,&quot;No error&quot;
+[   804.38s] VNA      &gt; INIT
+[   804.38s] VNA      &gt; *OPC?
+[   804.40s] VNA      &lt; 1
+[   804.40s] VNA      &gt; SENS:FREQ:DATA?
+[   804.40s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.40s] VNA      &gt; CALC:PAR:DEF S21
+[   804.40s] VNA      &gt; CALC:DATA? SDATA
+[   804.41s] VNA      &lt; 5.624541E-01,-5.271677E-02,-5.410733E-01,-1.667348E-02,5.105715E-01,7.997488E-02,-4.730042E-01,-1.361721E-01,4.308374E-01,1.849014E-01
+[   804.41s] VNA      &gt; SYST:ERR?
+[   804.41s] VNA      &lt; 0,&quot;No error&quot;
+[   804.41s] DUTCTRL  &gt; CTRL:WORD 6
+[   804.41s] SW       &gt; SYST:ERR?
+[   804.41s] SW       &lt; 0,&quot;No error&quot;
+[   804.41s] SW       &gt; SYST:ERR?
+[   804.41s] SW       &lt; 0,&quot;No error&quot;
+[   804.41s] SW       &gt; SYST:ERR?
+[   804.42s] SW       &lt; 0,&quot;No error&quot;
+[   804.42s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.42s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.42s] VNA      &gt; SYST:ERR?
+[   804.42s] VNA      &lt; 0,&quot;No error&quot;
+[   804.42s] VNA      &gt; INIT
+[   804.42s] VNA      &gt; *OPC?
+[   804.44s] VNA      &lt; 1
+[   804.44s] VNA      &gt; SENS:FREQ:DATA?
+[   804.44s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.44s] VNA      &gt; CALC:PAR:DEF S21
+[   804.44s] VNA      &gt; CALC:DATA? SDATA
+[   804.45s] VNA      &lt; 5.332242E-01,-4.990476E-02,-5.129258E-01,-1.804546E-02,4.836651E-01,8.006132E-02,-4.470095E-01,-1.346525E-01,4.059869E-01,1.822338E-01
+[   804.45s] VNA      &gt; SYST:ERR?
+[   804.45s] VNA      &lt; 0,&quot;No error&quot;
+[   804.45s] DUTCTRL  &gt; CTRL:WORD 7
+[   804.45s] SW       &gt; SYST:ERR?
+[   804.45s] SW       &lt; 0,&quot;No error&quot;
+[   804.45s] SW       &gt; SYST:ERR?
+[   804.45s] SW       &lt; 0,&quot;No error&quot;
+[   804.45s] SW       &gt; SYST:ERR?
+[   804.46s] SW       &lt; 0,&quot;No error&quot;
+[   804.46s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.46s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.46s] VNA      &gt; SYST:ERR?
+[   804.46s] VNA      &lt; 0,&quot;No error&quot;
+[   804.46s] VNA      &gt; INIT
+[   804.46s] VNA      &gt; *OPC?
+[   804.48s] VNA      &lt; 1
+[   804.48s] VNA      &gt; SENS:FREQ:DATA?
+[   804.48s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.48s] VNA      &gt; CALC:PAR:DEF S21
+[   804.49s] VNA      &gt; CALC:DATA? SDATA
+[   804.49s] VNA      &lt; 5.019702E-01,-4.690477E-02,-4.829603E-01,-1.934399E-02,4.548365E-01,7.981356E-02,-4.193479E-01,-1.329509E-01,3.792325E-01,1.786955E-01
+[   804.49s] VNA      &gt; SYST:ERR?
+[   804.49s] VNA      &lt; 0,&quot;No error&quot;
+[   804.49s] DUTCTRL  &gt; CTRL:WORD 8
+[   804.49s] SW       &gt; SYST:ERR?
+[   804.49s] SW       &lt; 0,&quot;No error&quot;
+[   804.49s] SW       &gt; SYST:ERR?
+[   804.50s] SW       &lt; 0,&quot;No error&quot;
+[   804.50s] SW       &gt; SYST:ERR?
+[   804.50s] SW       &lt; 0,&quot;No error&quot;
+[   804.50s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.50s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.50s] VNA      &gt; SYST:ERR?
+[   804.50s] VNA      &lt; 0,&quot;No error&quot;
+[   804.50s] VNA      &gt; INIT
+[   804.51s] VNA      &gt; *OPC?
+[   804.52s] VNA      &lt; 1
+[   804.52s] VNA      &gt; SENS:FREQ:DATA?
+[   804.53s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.53s] VNA      &gt; CALC:PAR:DEF S21
+[   804.53s] VNA      &gt; CALC:DATA? SDATA
+[   804.53s] VNA      &lt; 4.779914E-01,-4.467371E-02,-4.601789E-01,-2.017140E-02,4.330213E-01,7.919154E-02,-3.986410E-01,-1.312924E-01,3.596695E-01,1.760756E-01
+[   804.53s] VNA      &gt; SYST:ERR?
+[   804.53s] VNA      &lt; 0,&quot;No error&quot;
+[   804.53s] DUTCTRL  &gt; CTRL:WORD 9
+[   804.53s] SW       &gt; SYST:ERR?
+[   804.54s] SW       &lt; 0,&quot;No error&quot;
+[   804.54s] SW       &gt; SYST:ERR?
+[   804.54s] SW       &lt; 0,&quot;No error&quot;
+[   804.54s] SW       &gt; SYST:ERR?
+[   804.54s] SW       &lt; 0,&quot;No error&quot;
+[   804.54s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.54s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.54s] VNA      &gt; SYST:ERR?
+[   804.55s] VNA      &lt; 0,&quot;No error&quot;
+[   804.55s] VNA      &gt; INIT
+[   804.55s] VNA      &gt; *OPC?
+[   804.56s] VNA      &lt; 1
+[   804.56s] VNA      &gt; SENS:FREQ:DATA?
+[   804.57s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.57s] VNA      &gt; CALC:PAR:DEF S21
+[   804.57s] VNA      &gt; CALC:DATA? SDATA
+[   804.57s] VNA      &lt; 4.502374E-01,-4.196994E-02,-4.331026E-01,-2.121124E-02,4.071261E-01,7.856353E-02,-3.738037E-01,-1.289533E-01,3.354596E-01,1.721038E-01
+[   804.57s] VNA      &gt; SYST:ERR?
+[   804.57s] VNA      &lt; 0,&quot;No error&quot;
+[   804.57s] DUTCTRL  &gt; CTRL:WORD 10
+[   804.57s] SW       &gt; SYST:ERR?
+[   804.58s] SW       &lt; 0,&quot;No error&quot;
+[   804.58s] SW       &gt; SYST:ERR?
+[   804.58s] SW       &lt; 0,&quot;No error&quot;
+[   804.58s] SW       &gt; SYST:ERR?
+[   804.58s] SW       &lt; 0,&quot;No error&quot;
+[   804.58s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.58s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.58s] VNA      &gt; SYST:ERR?
+[   804.59s] VNA      &lt; 0,&quot;No error&quot;
+[   804.59s] VNA      &gt; INIT
+[   804.59s] VNA      &gt; *OPC?
+[   804.61s] VNA      &lt; 1
+[   804.61s] VNA      &gt; SENS:FREQ:DATA?
+[   804.61s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.61s] VNA      &gt; CALC:PAR:DEF S21
+[   804.61s] VNA      &gt; CALC:DATA? SDATA
+[   804.61s] VNA      &lt; 4.266777E-01,-3.976870E-02,-4.106983E-01,-2.182392E-02,3.855919E-01,7.776544E-02,-3.532366E-01,-1.267935E-01,3.158779E-01,1.687345E-01
+[   804.61s] VNA      &gt; SYST:ERR?
+[   804.61s] VNA      &lt; 0,&quot;No error&quot;
+[   804.61s] DUTCTRL  &gt; CTRL:WORD 11
+[   804.62s] SW       &gt; SYST:ERR?
+[   804.62s] SW       &lt; 0,&quot;No error&quot;
+[   804.62s] SW       &gt; SYST:ERR?
+[   804.62s] SW       &lt; 0,&quot;No error&quot;
+[   804.62s] SW       &gt; SYST:ERR?
+[   804.62s] SW       &lt; 0,&quot;No error&quot;
+[   804.62s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.62s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.63s] VNA      &gt; SYST:ERR?
+[   804.63s] VNA      &lt; 0,&quot;No error&quot;
+[   804.63s] VNA      &gt; INIT
+[   804.63s] VNA      &gt; *OPC?
+[   804.65s] VNA      &lt; 1
+[   804.65s] VNA      &gt; SENS:FREQ:DATA?
+[   804.65s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.65s] VNA      &gt; CALC:PAR:DEF S21
+[   804.65s] VNA      &gt; CALC:DATA? SDATA
+[   804.65s] VNA      &lt; 4.017948E-01,-3.734018E-02,-3.865379E-01,-2.243356E-02,3.624771E-01,7.660452E-02,-3.307823E-01,-1.240196E-01,2.944483E-01,1.643139E-01
+[   804.65s] VNA      &gt; SYST:ERR?
+[   804.65s] VNA      &lt; 0,&quot;No error&quot;
+[   804.65s] DUTCTRL  &gt; CTRL:WORD 12
+[   804.66s] SW       &gt; SYST:ERR?
+[   804.66s] SW       &lt; 0,&quot;No error&quot;
+[   804.66s] SW       &gt; SYST:ERR?
+[   804.66s] SW       &lt; 0,&quot;No error&quot;
+[   804.66s] SW       &gt; SYST:ERR?
+[   804.66s] SW       &lt; 0,&quot;No error&quot;
+[   804.66s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.66s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.67s] VNA      &gt; SYST:ERR?
+[   804.67s] VNA      &lt; 0,&quot;No error&quot;
+[   804.67s] VNA      &gt; INIT
+[   804.67s] VNA      &gt; *OPC?
+[   804.69s] VNA      &lt; 1
+[   804.69s] VNA      &gt; SENS:FREQ:DATA?
+[   804.69s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.69s] VNA      &gt; CALC:PAR:DEF S21
+[   804.69s] VNA      &gt; CALC:DATA? SDATA
+[   804.69s] VNA      &lt; 3.821518E-01,-3.554070E-02,-3.668245E-01,-2.289762E-02,3.428256E-01,7.551320E-02,-3.112773E-01,-1.215625E-01,2.750061E-01,1.602054E-01
+[   804.69s] VNA      &gt; SYST:ERR?
+[   804.70s] VNA      &lt; 0,&quot;No error&quot;
+[   804.70s] DUTCTRL  &gt; CTRL:WORD 13
+[   804.70s] SW       &gt; SYST:ERR?
+[   804.70s] SW       &lt; 0,&quot;No error&quot;
+[   804.70s] SW       &gt; SYST:ERR?
+[   804.70s] SW       &lt; 0,&quot;No error&quot;
+[   804.70s] SW       &gt; SYST:ERR?
+[   804.70s] SW       &lt; 0,&quot;No error&quot;
+[   804.70s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.71s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.71s] VNA      &gt; SYST:ERR?
+[   804.71s] VNA      &lt; 0,&quot;No error&quot;
+[   804.71s] VNA      &gt; INIT
+[   804.71s] VNA      &gt; *OPC?
+[   804.73s] VNA      &lt; 1
+[   804.73s] VNA      &gt; SENS:FREQ:DATA?
+[   804.73s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.73s] VNA      &gt; CALC:PAR:DEF S21
+[   804.73s] VNA      &gt; CALC:DATA? SDATA
+[   804.73s] VNA      &lt; 3.596590E-01,-3.335538E-02,-3.453223E-01,-2.312975E-02,3.220809E-01,7.437790E-02,-2.914394E-01,-1.186122E-01,2.561677E-01,1.556305E-01
+[   804.73s] VNA      &gt; SYST:ERR?
+[   804.74s] VNA      &lt; 0,&quot;No error&quot;
+[   804.74s] DUTCTRL  &gt; CTRL:WORD 14
+[   804.74s] SW       &gt; SYST:ERR?
+[   804.74s] SW       &lt; 0,&quot;No error&quot;
+[   804.74s] SW       &gt; SYST:ERR?
+[   804.74s] SW       &lt; 0,&quot;No error&quot;
+[   804.74s] SW       &gt; SYST:ERR?
+[   804.74s] SW       &lt; 0,&quot;No error&quot;
+[   804.74s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.75s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.75s] VNA      &gt; SYST:ERR?
+[   804.75s] VNA      &lt; 0,&quot;No error&quot;
+[   804.75s] VNA      &gt; INIT
+[   804.75s] VNA      &gt; *OPC?
+[   804.77s] VNA      &lt; 1
+[   804.77s] VNA      &gt; SENS:FREQ:DATA?
+[   804.77s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.77s] VNA      &gt; CALC:PAR:DEF S21
+[   804.77s] VNA      &gt; CALC:DATA? SDATA
+[   804.78s] VNA      &lt; 3.410813E-01,-3.161540E-02,-3.273413E-01,-2.335468E-02,3.049211E-01,7.305945E-02,-2.751035E-01,-1.160073E-01,2.407577E-01,1.518726E-01
+[   804.78s] VNA      &gt; SYST:ERR?
+[   804.78s] VNA      &lt; 0,&quot;No error&quot;
+[   804.78s] DUTCTRL  &gt; CTRL:WORD 15
+[   804.78s] SW       &gt; SYST:ERR?
+[   804.78s] SW       &lt; 0,&quot;No error&quot;
+[   804.78s] SW       &gt; SYST:ERR?
+[   804.78s] SW       &lt; 0,&quot;No error&quot;
+[   804.78s] SW       &gt; SYST:ERR?
+[   804.79s] SW       &lt; 0,&quot;No error&quot;
+[   804.79s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.79s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.79s] VNA      &gt; SYST:ERR?
+[   804.79s] VNA      &lt; 0,&quot;No error&quot;
+[   804.79s] VNA      &gt; INIT
+[   804.79s] VNA      &gt; *OPC?
+[   804.81s] VNA      &lt; 1
+[   804.81s] VNA      &gt; SENS:FREQ:DATA?
+[   804.81s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.81s] VNA      &gt; CALC:PAR:DEF S21
+[   804.81s] VNA      &gt; CALC:DATA? SDATA
+[   804.82s] VNA      &lt; 3.211532E-01,-2.962251E-02,-3.080719E-01,-2.339330E-02,2.865108E-01,7.152975E-02,-2.576723E-01,-1.128653E-01,2.239111E-01,1.473083E-01
+[   804.82s] VNA      &gt; SYST:ERR?
+[   804.82s] VNA      &lt; 0,&quot;No error&quot;
+[   804.82s] DUTCTRL  &gt; CTRL:WORD 16
+[   804.82s] SW       &gt; SYST:ERR?
+[   804.82s] SW       &lt; 0,&quot;No error&quot;
+[   804.82s] SW       &gt; SYST:ERR?
+[   804.82s] SW       &lt; 0,&quot;No error&quot;
+[   804.82s] SW       &gt; SYST:ERR?
+[   804.83s] SW       &lt; 0,&quot;No error&quot;
+[   804.83s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.83s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.83s] VNA      &gt; SYST:ERR?
+[   804.83s] VNA      &lt; 0,&quot;No error&quot;
+[   804.83s] VNA      &gt; INIT
+[   804.83s] VNA      &gt; *OPC?
+[   804.85s] VNA      &lt; 1
+[   804.85s] VNA      &gt; SENS:FREQ:DATA?
+[   804.85s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.85s] VNA      &gt; CALC:PAR:DEF S21
+[   804.86s] VNA      &gt; CALC:DATA? SDATA
+[   804.86s] VNA      &lt; 2.993084E-01,-2.755808E-02,-2.874831E-01,-2.360317E-02,2.668562E-01,6.973056E-02,-2.389294E-01,-1.092868E-01,2.064893E-01,1.421772E-01
+[   804.86s] VNA      &gt; SYST:ERR?
+[   804.86s] VNA      &lt; 0,&quot;No error&quot;
+[   804.86s] DUTCTRL  &gt; CTRL:WORD 17
+[   804.86s] SW       &gt; SYST:ERR?
+[   804.86s] SW       &lt; 0,&quot;No error&quot;
+[   804.86s] SW       &gt; SYST:ERR?
+[   804.87s] SW       &lt; 0,&quot;No error&quot;
+[   804.87s] SW       &gt; SYST:ERR?
+[   804.87s] SW       &lt; 0,&quot;No error&quot;
+[   804.87s] VNA      &gt; SENS:FREQ:STAR 100000000;:SENS:FREQ:STOP 13000000000;:SENS:SWE:POIN 5
+[   804.87s] VNA      &gt; SENS:BAND 1000;:SENS:AVER:COUN 1;:SOUR:POW -10
+[   804.87s] VNA      &gt; SYST:ERR?
+[   804.87s] VNA      &lt; 0,&quot;No error&quot;
+[   804.87s] VNA      &gt; INIT
+[   804.88s] VNA      &gt; *OPC?
+[   804.89s] VNA      &lt; 1
+[   804.89s] VNA      &gt; SENS:FREQ:DATA?
+[   804.89s] VNA      &lt; 1.000000E+08,3.325000E+09,6.550000E+09,9.775000E+09,1.300000E+10
+[   804.89s] VNA      &gt; CALC:PAR:DEF S21
+[   804.90s] VNA      &gt; CALC:DATA? SDATA
+[   804.90s] VNA      &lt; 2.817794E-01,-2.607994E-02,-2.704968E-01,-2.352509E-02,2.505974E-01,6.787044E-02,-2.237060E-01,-1.061532E-01,1.920643E-01,1.375068E-01
+[   804.90s] VNA      &gt; SYST:ERR?
+[   804.90s] VNA      &lt; 0,&quot;No error&quot;
+[   804.90s] DUTCTRL  &gt; CTRL:WORD 18
+[   804.90s] SW       &gt; SYST:ERR?
+[   804.90s] SW       &lt; 0,&quot;No error&quot;</pre></details><h2>#2 Switching time (SA zero-span) <small>(sw_switching_time)</small></h2><table><tr><th>tON_ns</th><td>60.24</td></tr><tr><th>tRISE_ns</th><td>20.64</td></tr><tr><th>tOFF_ns</th><td>60.72</td></tr><tr><th>tFALL_ns</th><td>20.88</td></tr></table><div class='warn'>⚠ Path-loss calibration run automatically (1 frequencies, pad 0 dB)</div><figure><img src="data:image/png;base64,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UJBcd9110qZNm1pfW7Ozs1XbHTx4UEaMGCFjxozRxXnX1h9//CErV66U1NRUGThwoIrblvcsZ7q2fvrpp/L7779L+/btVVzy8fGp7VPryhtvvCGNGzeWyy67zHzcKSkpsnDhQjlx4oRcfPHFMnz48ArntG7dOvXeCw0NVfeKcXFxujpn4AicgeBGavDgwfL333+rmyS8KXHT6So2bdok4eHhcsUVV8jbb7992mnfeuut8uabb6oAiHZBsNAkJSWp4Ikb+KZNm8oll1yibsiNAMnb+PHj5dlnn5UmTZpIWVmZSk6RsGm+/PJLdWPRsmVLOXTokJx33nmSkZFh/v6VV14pn3/+uWq7F198Ue6//34jNI2CpBUXeNxMoH2efvppFSg1aA+0F5K3yMhIGTp0qGzYsMH8/blz58r06dOlQ4cOsn79ehk2bJi62TKaX375RW688UbVQaTBe2nUqFHy008/SefOneWBBx5Q7w8NrkWDBg2SgIAAdeOBm5A9e/YYrWmoBka+ttYGOoYQl9Dp8cknn5z2K+jwWLp0qbq24hr98MMPm39m3759Ki7h7ywkJETFd3Q2GQGup7ipxk1227ZtVZKCjtVdu3bV6tqK6zV+H52SnTp1kjvvvFNef/11IzSNgk4xvGeQdEVFRck999wjt99+e62vrY899pjMmjVLunTpojoYLZMbI8G93F133aXuTzS5ubnqbwUJLt5b6JD96KOPzN9HvBo9erRK+pDo4W8sMTFRf81iIsN4//33TZ06dTKVlpaqc1q6dKmpWbNmprKyMsOcY01w3gUFBabnnnvO1LNnzwo/evToUZOnp6fp2LFj6uvJyckmHx8f0969e9XnTz/9tGnYsGHm33nttddM5557rmHa7aeffjIVFRWZz2fMmDHqQ4P3zTvvvGP+HOf++uuvq883b95sCgwMNGVmZqrP0Wbe3t6qDY0A75nExETzqXz55ZcmDFqmp6err911112mq666yvz9xx57zHTJJZeoz9Gm0dHRph9++EF9XlxcbGrRooV6DCPJzc1V53XNNdeYBgwYYD61lStXmmJjY1Ubwtq1a00hISGmvLw89fmECRNMd999t/nnb7zxRtNNN91kpKahMzD6tfVMtLh02223mS699NIKP75hwwZTcHCwKTs7W319586dJl9fX1NaWpr6/OabbzZdd9115t+Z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" alt="Switching transient"><figcaption>Switching transient</figcaption></figure><details><summary>Test conditions (with source of each value)</summary><table><tr><th>freq</th><td>7e+09</td><td class='ref'>user</td></tr><tr><th>pin</th><td>0</td><td class='ref'>user</td></tr><tr><th>from_word</th><td>0</td><td class='ref'>user</td></tr><tr><th>to_word</th><td>63</td><td class='ref'>user</td></tr><tr><th>sweep_time</th><td>0</td><td class='ref'>user</td></tr><tr><th>vee</th><td>-3</td><td class='ref'></td></tr><tr><th>temp</th><td>25.3</td><td class='ref'></td></tr></table></details><details><summary>SCPI log (89 lines, up to 400 shown)</summary><pre>[   806.81s] SG       &gt; OUTP OFF
+[   806.81s] SW       &gt; SYST:ERR?
+[   806.81s] SW       &lt; 0,&quot;No error&quot;
+[   806.81s] SW       &gt; ROUT:PATH H,1
+[   806.83s] SW       &gt; SYST:ERR?
+[   806.83s] SW       &lt; 0,&quot;No error&quot;
+[   806.83s] AGENT    ! WARN Path-loss calibration run automatically (1 frequencies, pad 0 dB)
+[   806.83s] SG       &gt; OUTP OFF
+[   806.83s] SW       &gt; ROUT:PATH A,1
+[   806.85s] SW       &gt; ROUT:PATH B,2
+[   806.86s] SW       &gt; ROUT:PATH D,2
+[   806.88s] SW       &gt; SYST:ERR?
+[   806.88s] SW       &lt; 0,&quot;No error&quot;
+[   806.88s] TUNER    &gt; TUN1:INIT;:TUN2:INIT
+[   806.89s] TUNER    &gt; *OPC?
+[   808.89s] TUNER    &lt; 1
+[   808.89s] PM       &gt; CAL1:ZERO:AUTO ONCE
+[   816.89s] PM       &gt; CAL2:ZERO:AUTO ONCE
+[   824.89s] PM       &gt; SYST:ERR?
+[   824.89s] PM       &lt; 0,&quot;No error&quot;
+[   824.89s] PM       &gt; COUP:FACT?
+[   824.90s] PM       &lt; 20.000000
+[   824.90s] SG       &gt; POW 0.0
+[   824.90s] SW       &gt; SYST:ERR?
+[   824.90s] SW       &lt; 0,&quot;No error&quot;
+[   824.90s] SG       &gt; FREQ 7000000000
+[   824.90s] SG       &gt; POW 0.0
+[   824.90s] SG       &gt; OUTP ON
+[   824.91s] PM       &gt; SENS1:FREQ 7000000000;:SENS2:FREQ 7000000000
+[   824.91s] PM       &gt; READ2?
+[   824.91s] PM       &lt; -22.243295
+[   824.91s] PM       &gt; READ1?
+[   824.91s] PM       &lt; -4.692274
+[   824.91s] SW       &gt; ROUT:PATH B,1
+[   824.93s] SW       &gt; SYST:ERR?
+[   824.93s] SW       &lt; 0,&quot;No error&quot;
+[   824.93s] SA       &gt; INP:ATT 10
+[   824.93s] SA       &gt; CONF:SAN
+[   824.93s] SA       &gt; FREQ:CENT 7000000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[   824.94s] SA       &gt; INIT
+[   824.94s] SA       &gt; *OPC?
+[   824.99s] SA       &lt; 1
+[   824.99s] SA       &gt; CALC1:MARK1:MAX
+[   824.99s] SA       &gt; CALC1:MARK1:Y?
+[   824.99s] SA       &lt; -4.331682
+[   824.99s] SG       &gt; OUTP OFF
+[   825.00s] PM       &gt; SYST:ERR?
+[   825.00s] PM       &lt; 0,&quot;No error&quot;
+[   825.00s] SA       &gt; SYST:ERR?
+[   825.00s] SA       &lt; 0,&quot;No error&quot;
+[   825.00s] SW       &gt; ROUT:PATH B,3
+[   825.02s] SW       &gt; ROUT:PATH D,1
+[   825.03s] SW       &gt; ROUT:PATH A,3
+[   825.05s] SW       &gt; SYST:ERR?
+[   825.05s] SW       &lt; 0,&quot;No error&quot;
+[   825.05s] SW       &gt; ROUT:PATH A,1
+[   825.07s] SW       &gt; ROUT:PATH B,1
+[   825.09s] SW       &gt; SYST:ERR?
+[   825.09s] SW       &lt; 0,&quot;No error&quot;
+[   825.09s] SA       &gt; CONF:SAN;:FREQ:CENT 7000000000;:FREQ:SPAN 0;:BAND 80MHz;:SWE:TIME 4.8e-07;:SWE:POIN 2001;:INP:ATT 10;:TRIG:SOUR EXT
+[   825.09s] DUTCTRL  &gt; CTRL:WORD 0
+[   825.09s] SG       &gt; FREQ 7000000000
+[   825.10s] SG       &gt; POW:MAX?
+[   825.10s] SG       &lt; 18.000000
+[   825.10s] SG       &gt; POW 2.24
+[   825.10s] SG       &gt; OUTP ON
+[   825.10s] SG       &gt; SYST:ERR?
+[   825.10s] SG       &lt; 0,&quot;No error&quot;
+[   825.10s] DUTCTRL  &gt; CTRL:STEP 0,63
+[   825.11s] SA       &gt; INIT
+[   825.11s] SA       &gt; *OPC?
+[   825.16s] SA       &lt; 1
+[   825.16s] SA       &gt; TRAC? TRACE1
+[   825.16s] SA       &lt; -5.458117E+00,-5.354447E+00,-5.492006E+00,-5.428477E+00,-5.395800E+00,-5.425387E+00,-5.484790E+00,-5.414593E+00,-5.391807E+00,-5.496263E+00,-5.439904E+00,-5.415820E+00,-5.512264E+00,-5.541078E+00,-5.4...(28013 chars)
+[   825.16s] SA       &gt; TRAC:X? TRACE1
+[   825.16s] SA       &lt; 0.000000E+00,2.400000E-10,4.800000E-10,7.200000E-10,9.600000E-10,1.200000E-09,1.440000E-09,1.680000E-09,1.920000E-09,2.160000E-09,2.400000E-09,2.640000E-09,2.880000E-09,3.120000E-09,3.360000E-09,3.600...(26012 chars)
+[   825.16s] DUTCTRL  &gt; CTRL:STEP 63,0
+[   825.17s] SA       &gt; INIT
+[   825.17s] SA       &gt; *OPC?
+[   825.22s] SA       &lt; 1
+[   825.22s] SA       &gt; TRAC? TRACE1
+[   825.22s] SA       &lt; -3.687700E+01,-3.708166E+01,-3.706155E+01,-3.698968E+01,-3.693558E+01,-3.698202E+01,-3.697984E+01,-3.687386E+01,-3.698191E+01,-3.693859E+01,-3.695377E+01,-3.695663E+01,-3.694692E+01,-3.687804E+01,-3.6...(28013 chars)
+[   825.22s] SA       &gt; TRAC:X? TRACE1
+[   825.22s] SA       &lt; 0.000000E+00,2.400000E-10,4.800000E-10,7.200000E-10,9.600000E-10,1.200000E-09,1.440000E-09,1.680000E-09,1.920000E-09,2.160000E-09,2.400000E-09,2.640000E-09,2.880000E-09,3.120000E-09,3.360000E-09,3.600...(26012 chars)
+[   825.22s] SG       &gt; OUTP OFF
+[   825.23s] SG       &gt; OUTP OFF
+[   825.23s] SG       &gt; RAD:TTON OFF;:RAD:MOD OFF
+[   825.23s] DUTCTRL  &gt; TEMP:BOAR?
+[   825.23s] DUTCTRL  &lt; 25.30</pre></details><h2>#3 Control-device linearity (P0.1dB, P1dB, IIP3) <small>(ctrl_linearity)</small></h2><table><tr><th>IP0.1dB_dBm</th><td>21.08</td></tr><tr><th>IP1dB_dBm</th><td>None</td></tr><tr><th>max_compression_dB</th><td>0.1703</td></tr><tr><th>IL_small_signal_dB</th><td>3.326</td></tr><tr><th>IIP3_dBm</th><td>44.22</td></tr><tr><th>IM3_dBc@max_drive</th><td>48.83</td></tr></table><table><tr><th>Routine</th><th>Spec</th><th>Datasheet</th><th>Measured</th><th>Verdict</th><th>Note</th></tr><tr><td>ctrl_linearity</td><td>iip3_dbm</td><td>typ 45 dBm</td><td>44.22 dBm</td><td class='ref'>REF</td><td>-0.78 vs typ 45 (median)<br><span class=ref>no guaranteed min/max in the datasheet — typ comparison only</span></td></tr><tr><td>ctrl_linearity</td><td>ip01db_dbm</td><td>typ 22 dBm</td><td>21.08 dBm</td><td class='ref'>REF</td><td>-0.92 vs typ 22 (median)<br><span class=ref>no guaranteed min/max in the datasheet — typ comparison only</span></td></tr></table><div class='warn'>⚠ Path-loss calibration run automatically (1 frequencies, pad 20 dB, booster)</div><figure><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAssAAAF2CAYAAACYtNXtAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAQ6wAAEOsBUJTofAAAa7dJREFUeF7t3Qd4FNXXBvCz6Y0kQELvTaqgFCsICgIWQBCwIIIiioAofKIo/hEboIIFrKCIBUGQXlVQsYFIExCQIiXU9IT0st/z3s1sZluSzW5gN3l/z7NPMltn7t6ZPXPmzB2D0Wg0ChERERER2fBhmxARERER2cdgmYiIiIiIwTIRERERkXOYWSYiIiIicoDBMhERERERg2UiIiIiIucws0xERERE5ACDZSIiIiIiBstERERERM5hZpmIiIiIyAEGy0REREREDJaJiIiIiJzDzDIRERERkQMMlomIiIiIGCwTERE5Lzc31/kX0SWXk5NzyT+TKgZmlomInJScnCwrV66U7OxsJ19JpbVv3z75448/SvvyUlu2bJncdtttpX59aa1evVpeffXV0r7coTvuuENmzJjhlvcdPny4PPPMM+b3wk4F5js+Pt4t7++MjRs3yk033eTMS4hKjMEykR0nTpyQ3r17y88//+wR7ZOQkCBJSUkeMS8k8t5770m/fv1kzZo1bI5LZNCgQXLrrbdKfn7+JfpEUZ/1/PPPy7Bhwyw+MyYmRvWBSZMmqSDNGTt27JBPPvmk2B0tPCcqKsrirZE5/fbbb+WHH35w5iMtbNu2TY4cOWK+7/Dhw2pbp9369OkjjzzyiHz22WeSnp5e5Ofs3r1b/vnnH/NztmzZol7vrmDcGTfffLOcOXNGVqxY4czLiEqEwTKRHRcvXpQNGzbIuXPnPKJ9hgwZIi+88IJHzAuJ3H///TJ9+nS55ZZb2ByXyJtvvikffPCB+Phcup+t77//Xh1FuOeee8xLeeDAAenYsaO8//776n/sNE2cOLHYVvj666+lffv20qFDBxkxYoRkZGQ4fA0eQ0B85513mp/z0EMPSd26deXuu+9Wgbq7pKSkqG1dlSpV5MYbb5S2bduqIHn06NFqGo+X1LXXXqsCZQTbl5q/v7+MHTtWZs+efak/mioAvwqwjEReD5nlxo0be/1ylBf169e3OPxMZe9ylEIguzpw4ECLAB0BWaNGjeSnn35SARrKcRAwI4jt1KmTw4aoXr26DB06VPWd5cuXF9lgCJRbtWoltWrVMj/v6quvVoHsG2+8USaNjcx93759ze/9448/qmztqlWr1M56SYSEhJRox6GsYBmw43L8+HFp0KBBWX0MVUCXbhedyMutX79e3nrrLcnLy5OPPvpI/bAg82N9KB4/oq+88orKDs2cOVN69eqlfnC/+eYbixbAIUz88J4+fdri/g8//ND8g4iNPmoCcagUJSF4Pm72DkUfOnRIPYa6wfnz58uAAQPk9ttvl3fffVeMRqNN6//222/y8MMPS5cuXeSxxx6Tv//+2/yctLQ09V6bN2+2eB2Wf+rUqRb37dmzRz0XGTgNlm3kyJHqvfEX86aHdsHha5S73HfffepHGdl8vRdffFE+/vhjm/n+/fff1edpz0cdK97jhhtuUDWU+JEvCr6fwYMHS+fOndXya206Z84c88vwneJ+1EDiudaHvXfu3KkeP3v2rPk1yDRv2rRJHY343//+J926dVPBEb7D4uDQPL4DtBeW4ZdffrF4CZYR2Ug8/uijj6r21UN/wPygn/z111+qzRFcahlI9EVkZrt37y4PPPCAzTxh2XH4GvP6f//3f9K1a1eVHdy7d6/F52AdePvtt1UJAfol2vDXX381PwfBZf/+/VW5BNaBrKwsi9fju0F7ImOJ99fXIGO9QuYYfRb9AUEPDqtrsF6gja1pwRzm+cknn5STJ09aPAXfEdoGGVKsQ/hcfDcvv/xysSfuIbPcs2dP8/uhfbBO4HMQKAO2A02bNpV58+YV+TVjmcaNG1eiuloE4Chn0BszZox6fXR0dJGfoxcXF2f+PtEX0d5hYWElej3WJ4PBILGxsSV6PmCnHm2t/14XL16sSkrQF7D9QLkH+ghKNqwho43vpUePHmr79cUXX9j0c7Qz6q7xHaKvnjp1yvwcZN5btmyp1kMid2KwTFRCf/75pwrysLFHMIpM77Fjx9SPmj7QRPD42muvSbt27WTdunXqsCt+cBAkzJo1y/xpR48eVUEKftD01q5daw6sMzMzVcCA4BU/NqhbdlS7jDpKvB8+D4cir7jiCgkODlY/sAgK9XAIGYEXXoOAECdP4dCyFtCHhoaqQ7P6AAABEkpBXnrpJYt5xo8hMmURERHqI/A/DscieL7rrrvk/Pnzap7wGZqlS5eqz0JghEAPWTTrH3G0y7PPPmtzhjuWDQEzno8gE/OfmJioDpUHBQWpLJijE4zwuQha6tSpI48//rjaUUFAqQ/qnnrqKRVQYv4RXKKNEDDhMzUIStHWCA40aIfXX39drr/+ehVktmnTRgWgxdXZzp07V7UXAmAsS2pqqloWrV4UO2YISrFjgcdx6P+aa65Rh/U12BnC/KC+FllOlCog+ESAhQATy4yAH4EE5gnLo9/hQnCGwAN9AN8X3h9BIZYFOwYarAPYgUFgjyAZy4iMKaA0BUFk8+bN1echcEb7aTtq2EnBNPoRlg/333vvvapvA/rWhAkTpEmTJioA3bVrl4wfP9782Vgv0MZ6mGcsL94TwR3m+corr7T4rvAdoW0QxCFg9PPzk/DwcLVDg4DeEXzH6EfI6GrQ3zDfWHf0MI3H3AHfC3bW9Fne0kB/ueqqq+Tzzz9XyxAZGanaSr8DUhRtW4D+W1Lou2hrfR0zvnds99BG2LFp0aKF6usIiPWJAmzX0P+++uor1U+aNWsmo0aNksmTJ5s/Ht8XykOQNca2BdsUfK96KHW5HCeCUjlnJCIb+/btQyrWuGjRIvNjL774orpv+vTp5vvOnTtn9PPzMz7//PPm+95++231vE8++cR8X35+vvH22283RkZGGlNSUtT9S5cuVc/bvXu3xeffcccdxg4dOljcFxUVZRwzZkyR39QPP/yg3m/ChAnGvLw883Offvppo8FgUMsEx44dMwYHBxsff/xx83Pw/IEDBxqrVq1qjIuLU/ePHj3aWKNGDfNzfvzxR2Pr1q2NrVq1smiXa6+91jhs2DD1vMTERGO1atUs2gOw7AMGDDC/F15j3UbW/vjjD/WcDRs2mB/KyMgwhoWFGd988011H9q9UqVKxqysLPNz9P9bu/LKK42DBw+2eD/M73vvvWe+7+TJk8aEhASL9wsNDTUOHTrUfB/6BeZNa1No166dar/ffvvN/Lx58+ap523fvt3ud4fvIiQkxHj//fdbfGdJSUnq+cePH1ePjxw50vx69KV77rnHWLlyZeOFCxfU/bm5uepz8P3ExMSYn9u2bVujr6+v8bPPPjPf9/HHH6vn/vXXX+b7unfvrtphz5495vtiY2ONVapUMfbp08d8n7YODBo0SM2HZvHixUZ/f3+L158+fVr1s+XLl6unoT/VrFnTYjn131Xjxo2NDz74oEU76R/HeoE21mzZskUtx6xZsyy+z2uuucbYokULY3Z2trpfW5dvueUWc7tC165djVdccYXd7wXWr1+v+pre7Nmz1bqE9tabNGmSxbpSFG37oH3H1tB/GjVq5PAt0Ab9+vUr8jMA3xHWDfQxzfnz59UyjRgxwnwf+gHasWfPnsbHHntM9XO0IZ63cuXKIj8H84LvRYP+ivdCv9fgPdEH9dtD7TtBe2pGjRqlljs1NdV8H/pOYGCg2s4Ctj369Res1/fXXnvN2K1bt2Lbh8gZzCwTOQnZLA2yaqgrRPbRmj4zhMOZOEEH2RN9pq4soDREfxIUDt8jG4YMD2AoLByWR2ZNg+djGpm07777Tt2N7CNKCpDJBNyPw+fIcmrPQSkEDvsjS6Q9BxlhZAj1kH3funWrxX3IJqNNHEG2FVnGJUuWmJ+CMgBkIpGlBxz+RjYL2VltGLeAgACH74lsGzJbGmSiGzZsKAcPHjTfh0O5lStXVtPIzv73338qk4UjAcW57rrrVDZWo2Ul7fUPQKYbGWRkpPXfmZalRxYYj+u/K/SlKVOmqGw6sv96qJutXbu2+S5k2bAsDz74oPk+ZPlBf/gaUIeLrKwGIzGgD1uX4gCOsGA+NF9++aXqL/rXY73AZ2nfO74rHGFBplMbt1j/XeFx9FF9Pynqu1y4cKE6KQ3Zc/33iaMR6LPWpSoov9DaFfDdOPpeABlprR9o0Oaoy/X19bVo90qVKlkcZXAFsvyuZpWxLmA9x7qP/q2pVq2a6vNFQXkJSj3QH1ESoT9qVlpoR/26jnU/MDDQov2RUcbRHv0RJhx5Ql/BUQZAH8ERDX3pj3UfwWddjqHrqHxjsEzkIvx4Wtdm2lOvXj11t3VNZVmz/tz9+/erH03t8LkGQSQOUWvlEqgJxA+nFizZC5ZRW4uAEodNAa9FEIVDrjhEr91w+NR6ZJGaNWsWu+goqUDAqAVXCJxRioAyCsBhdQzfhfpWBLSoiSxqlAEcqtfXM2KeMM/6IA9wCBo7ADhcj0D/woUL5nIBZ6BvgKP+gc+uUaOGxYlceviuEBDqA2DAIWoEG/rSFnu0z9crbp700HewQ4QgUc/6u9PGQNZ/5/gfAav2vePwOYIhlHCghAn1yfpxqlHegRIO7HBgpwz1wkVB2+D5Wu2wRvsuS9I2Ra23KIGyDsSqVq2q+oH1RUpQsmM9zFtpoVTB1WAZJSSYR5SClRRKHvCdoPQKYyWjXAOBNUo3yuKiLCgR09of20TUlOP8Cn0fwg4NdvS1PoTyMSwTdtixM42dZ2tYL4raBhCVBkfDILpEtFpj6xN07J18507Wn4sfQHtBAn4QUS+pZZ6Q4UFwiZOyUFuK7A4CaGSckJFDNhaZQJyhj+Ab8Fo8jh896yG+rLNxJYFgGSf6YR4QgKOWU1/3jcAc9eGoy8aJZzj5EDWTGEvWXvDyzjvvqPnFcmDkAgTFqJPUZ16feOIJWbBggTohDtk5ZA1RH1mSE/WchWCsqKuOoT3tXfgE3xO+r+KyhK5C38E8YqehKJgP1Mgjq2tNG9EBO2Jof+zYoG2ffvppVS+OWnC8PzL6yJQjs4w6a2SqkRm1d5Kn1tesg3jQ+rarbYMMpfWwadpOAnae9CNVWE+X1r///qveC+udK7R1DTuypYXzFhBAoxYd4zJjx6SsaN8VTtTFCdHWUGsPaH9sA3A0a9q0aepEP8wfjlZo0Gexg0nkTswsE10i2gliWhmAluFDGYEeMlrWEBSWNrtj/bmtW7dWmTDrESpw8haCMDyuQcCCk2WQQcaPJQIEZELxHATKeEwrwQAcXkXwh+AHGWD9DdlCZyEDiUwjThrECWoIhHCWvDVkyfHjiWVAUGs98ogG84zMIzKcmEdkopFp1rKT+KFFAIdgDoftESiXJQQBOGSslbpYQzsjs4ssqt727dtVIKT/rsoC+g6y2MXt6OB7R3YQOzTW3zsOneshS452x3eB5bIeTQYZQxxNwImkyHI6OqSOZUe76UdhAa2Mw9W2wU4tSjH0OyvYwcJOoPWIK5jGfLsKJRgoPcCOhStwlAXzaV2K4iyc7AnOjMBRGtjZxmdg/bPuP5i2/nyU9+DiLBjTGSNm6E9axDxrO+9E7sJgmaiM4FCmBkEBsq04vIpxVgE1oqA/lIgxVO1dnQvBoFa3Vxxk57TAGj8cGGUAga42BBayxHg/ZGO1w5X4kUKmD4GRfjxbvAY/RIsWLTKXWgDKLnCYXF+vDBgpBJ+FOlL9SBHIAJb2CoQYmQJBBLK8eH99HSmCYhxy1mjZbOtD8xrtwhAYyk8/coQGh9ixw6AfEg5D7CFTXRaQOccoBQjetSwmjjSglhl/UZuNbBpG6NBGx8DzUDePHQn9RStchXpu/VBxCFQRlKOfFAejYCBwtR5dAqPFaBDU4DPsfVfor8g66w+fa9+lo8ARWU+8Dv1WG9kDddios8XFYnA43xU4AoHvQD+yAwJ9rBM4iqHt1GLdwA6aviYXI4GU5iJC7qhXBmRqMTwb5kP/nVqP4OIIlhvbEXyfaEuUn9iD9cyV7LUe+hCGmNOXSWE+tCM6+I7RR7TRU8De+o7tpH4EEyK3cOZsQKKKoqjRMKzPhG/evLkanUCjne2OM/Jxtn2XLl2MQUFBxpYtW6qzxfVuvfVWdfZ4x44djbVq1VLTGKXCejSMadOmqedhNIebbrrJPAqCnjYaBj63Tp066ozwiIgIY/Xq1dXIEnrff/+9GmEDoxP06NFD/V+3bl2bURsw4gFGSfDx8bE4M37NmjXqPiwXRqjQw9n19evXV+951113qZEwwsPDjXPmzDE/DaNhYASGksDoHBhpATeMuqCHETxwtjyWFWf/Y/QGLL824oi1mTNnqvlG++LzccN7zJgxw/wa3BcQEKD+Yj7xfr1797YYicHRaBj6kQHg4MGDNqOqWMOIA/ieMJIGvosGDRqo5Thw4IB66ubNm43R0dFqtAXtu6pdu7Zx69at5rfSRsPAaBV6GEEF34OevXnCsuL98TnXXXedWlb0t/vuu89i9AptNAzrdQDeeOMN9R1hRA6sD2g7jIZx9uxZ9fxevXqpaXzW3XffrZa5ffv2qv8cOnRIjYSAvopRU26++WY1ygxGdtFYj4YBCxYsUKOFNGzYUI12gdEf2rRpYzEChL11GSZPnqw+oyhohw8++MDiKUeOHFHrF0bvwAgS6CsvvPCCxXPwONpPG8UB6z2+V+27xWP16tVT09qIEBjZBO2jHw1Cg9FftNfj87DM2jTa1x7MJ9oF62jnzp1V+6Lf4/uxNxoG+hS2ZVgujISBUT8wEoo2Oo492FZhpJivv/5aPexoNAzrPggYGejJJ580vy1GL8FIF1g/sc3E/82aNTOvdxjVA9Poo/3791f9CP0No6xocnJy1LqzcePGIr9XImcZ8AK3RN1E5QiyoMjy4BCgdiUojJ+Mw5o4qUw/EgAOGaNGTht7FdkPZEkwKgSyxjibHIfbkc1EHaAeslOffvqpOoSNMgXU6yFDhwwc6vH0kMHCWK6YH2SHrevykJFBxhdnimP+UTqBE7RQtmB9Mh8g64x5Rz0iSkPwPP1oARpkkJFdxuPamerIcuJkO2R5rS+eACgtQekETrJCVgrLpq/DxPjTyBiWdAxXZOmRqcYVunBikB6yvsj+Yh6xHKhhdFSvisO2yJhhnpGhRWYStdc4pIssLjLP2neCjBYO9+K5yJBiNAwtk4vHcIELHClAZhgwjyit0V8CG5+BdtD3I3sw3ixej89Adh810vqaa9Sx4n202lFkDfUZdmzGUbeJk5+QEdWgbTCah/5yzfbmCaU0KHHBd4o2wKgV+M6QyddztA5o0HdxIigyvBjJBG2nr+1Fn0SZBJYHmV/0Y+0oAD4f/QKjxWD9Qpvp2xL9G/3OOpuO70Y7IQ3Ljn6Kk7w09tZlQAYSWVesz46gdhonuGqjv2hwwhm2D6jdx8VQrC97juXAOo2TGbX1AUdG7MFYyCgNwtjtaH+81hrm1dGoFNiu2DuRE3BEB0cp0G/Ql9FfUTqFNtdGbUGZi74UBm2PUiscIdJODnYE/RbjnuO98F0j64vPw7RWfoPvG+uLvg8C+hn6CM4Z0EN5DtZnlB+hj+AEQ235UBKDbSr6CDLNONFPvw3B94SjNZgvR0eXiEqDwTKRm+mDZUeHL8uCFizjxwaBBllCwIAfcATV1qM5YMcEgaqj2uHyDsEyghNezMES+grKXXDiHU5ALEsICrFzgis0UulgRxnrNs45IHIn1iwTUYWgXSkRmVY9ZAdxxAAnVhHpISuOy4+/+uqrZdowqNXGuQrurEGvaHDCMjLk+nHwidzFtVNuiYi8BEYywKFgHDJHuQsyhcgc4tAtyhowmgaRNVwAxl5phDuhBAUnq+pLVsg5ONkPJ6WihITI3ViGQeRmqBNETSbq8YobcsudUM+JWlHUGVrX9VIh1Duilhe1u2grDPmlv8pZRYR+gxpQbaQWIiIqxGCZiIiIiMgB1iwTERERETFYJiIiIiJyDjPLREREREQOcDQMEXURAgxOj+vPO7q0KhERERF5H1yAChdbwoVuHF20qigMlkVUoIxhpYiIiIiofPrzzz9trhpZEgyWRVRGGdCI1lf28jR5eXnq8qS4MtylHJbMW7B9isb2Yfu4gv2H/ccV7D/sP65wpf+cPXtWJUW1eM9ZDJZFzKUXCJTr1KnjbBteUugsgYGB6gtnsGyL7VP8xpj9xzH2H/YfV7D/sP+4gv2n7PtPaUtteYIfEREREZEDDJaJiIiIiBgsExERERE5h5llIiIiIiIHylWwfP78eX7RREREROQ2Hhks4yIhc+bMkRtuuEGioqKKXdht27ZJ7dq1pV27dlK3bl3566+/in0NEREREVFxPDZYPn36tNSoUUMNpVKU7Oxs6dOnj7z66qtqHL2pU6eqaVythYiIiIjIFR4ZLEdGRsq0adNk6NChxS7bmjVrJCAgQIYNG6aeO3z4cDEajbJhw4ZiX0tEREREVBSvvyiJ9aWqDQaDukoL7r/jjjvsLntKSoq6aZCRBmO/fmIMDDTfb7zlFjFOmaKmfe66SyQ+3uL9jFddJcZ33lH3GUaMEMO//1o+XreuGL/6yvT4xIli2LrVcn5CQiS/IKg3zJghhrVrbeY3f+NGkeBgMcydK4YvvhCDiFTOyRGDv78YRSR/4UIRXEhl+XLxeest29fPmSNy5ZUiP/8sPi+8YPv4iy+K3HyzyL594vP447aPP/GEyN13i5w9Kz6DB9s8brz/fjE++qhIdrb4dO9u+3ivXmJ87jlTG95+u0hqqmUbdewoxpkzTW00dKgYjh+3fLxxYzHOn296fPx4MViX2ERGSv6qVabHX35ZDN9/b9E+kL95M648I4b33xfDokW2y7h0qUi1amJYvFgM771n+/hHH4m0aCHy/ffi8/LLto+/9prIjTeK7NolPuPG2T7+f/8n0qePyMmT4jNkiG0bYQdv+HCRtDTx6d3b9vE77xTj00+b2vDWW0UyMy3b6PrrxTh9uqkN7r1XDKdPWz7evLkYP/7YdN+oUVJ5925z/1GioyX/229Nr//f/8Tw00+W8+DrK/k//mh6/J13xFDwXL38lStFKlcWw5dfikH7LJ38Tz8VadJEZN068SmYV4vH33hD5JprRLZtE5+CZbV4/NlnRW67TeTIEfF56CHbNho5Uoxo28RE8enb1/bxAQPEWPDd+HTrJmJ1xMrYtasYX3pJHcmKGD5cDCkpav3SGNu0EWNB3zCMHCmGgwct27h2bTF+/bWpjZ59Vgy//245D0FBkv/dd6bH33hDDKtX28xj/vr1IqGhYpg/X92s5X/5pUi9eiKrVonPm2/aPo5t0VVXifz6q/gUrHMWbYj1v0cPkQMHxAfrrBXj6NFixDp+4YL4YJ23fvyeeyTv0UclPztbDF26WLQPGHv0EGPBNsYH/T0pybKNOnQQ46xZpjZAGx89avl4gwZi/Pxz0+MTJohh+3bLOahUSfILtpGG114Tg52ESP4PP4gEBIjho4/EULDttWiDxYtFatYUWbpUfN5917YN339fpHVrkc2bxQfbRiv5WP9vuknk77/FZ8wY28fHjZP8G2+UvBMnxOeBB2zb8IEHxPjIIyIZGeLTs6ft47ffLsZnnlH3+/TqJZKebtlG114rxtdfN7XR/feL4dQpy8ebNRPjvHmmx8eNE8OuXZafUbWq5C9fbnp86lQxbNpkuwxbtpgenzNHDN98Y/v4smUiUVFi+PprMXzwge3jc+eKXHGFyMaN4vPqqxaP4/fLd+JEycN2bvt28Zkwwfb1WP/vvFPkv//E58EHbdtoxAgxIpGWkiI+dn7j1e/4+PGmNrzlFpGcHMs26txZjAXz5TNokMi5c5aPt2olxoLlMowaJYb9+y3noUYNyS9oF8Pzz4vhl18sH/f3l/yCdjXMmiWGFStsl3HNGpHwcDF8/rkYCr4v1eYFv+95X3xh2l6uXi0+2DZaycdvZseOIr//Lj7YNlo//vzzIuhfhw6JD/qbFeOoUWK8916RuDjx6d/f9vFBg8RY0L99unSxffwyxUb6+CfPKjayaQOr2MiYlWXzHGd4fbB87tw5m7pmXApaC4DtmTVrlirXsJaTmys5PoXJ9uz0dLkYG6ueFolg0Gqly8nIkNSCx8MzM8XP6vG8rCxJLni8UkaG+FuvtNnZkljweGhamgRaPQ4JeDw4WIJTUyU4J0f9QGmlKeg4SfHxkh8YKIHJyRJq5/UpiYmSGxsr/klJUsnO4xeTkyU7Nlb8EhMl3M7jaSkpkhUbKz7x8RJp5/GM1FTJwDxmZ0sVO49npaVJWsEyVsaPbBFtGJGZKb7WbZiZWdiG6ek2bYgf7iStDdPTJSAnx6J9zG3o5ychFy9KkJ15VG1oMEhQSoqE2Hk8OSFB8mJjJSA5WcLsPJ6alCQ5RbVhcnKJ2tCQnq4CfWsWbYgdJavnZGdkmPtpRFaWTRvmZmZKitYPMzPFUBAoov9AflaWuQ3DCtrQQn6+qR+KOGzDxLg4MebmFt+GKSlFtqHDfpqSovqpb0KCRNhpo/SUFMmMjRVDUpLdNsy8eFHSC5ZB9VOrYFlb1/Pz89V6gnVdax/Izcgwt2Fx63pYRobqh3pGX99i13XVhunp5nXdmuqnwcEur+vFtaGjdR1teDEuTpKTk6WqVftAVnq6eV23u71MTzdvL4td113ZXgYEFN2Gfn4SmJJS5PaytOs6+inaxyctze720Ly9zMhwfXtZ3Lpupw3120u767r2m1Pcum40Fr+u29le4vcrLS1NcuLiJCApqcjfHIf9NDXVtK6nptpf19PSzOu63e2l/nc9K8vmd91iXc/IsPldL257iWXUftdD0tLs/uaodT0rS4JSUy1+c7Tf99TERDHGxjrup0lJJfpdL25dN8THl2x7aeVyxUb6+Ee1sS42sru91MVGiO9cYTCi13uolStXqvKKxMREh3P42GOPqcc+/PBD83MefvhhCQkJkdmzZ9t9nb3MMrLRx48f94rLXcfFxakdBF7u2hZ2JNg+jrF9isb2Yfu4gv2H/ccV7D9l139iYmKkQYMGcurUqVLFeV6fWcZJgPutDpPEx8dL48aNHbZ6eHi4ullD8OkNAaiPj4/XzOvlwPYpGtuH7eMK9h/2H1ew/7D/uKK0/cfV2M4jT/BzRvPmzW2GituxY4e6n4iIiIjIFV4ZLL/00ksqIIa+ffuqMo1lOOlARJYsWSLp6elyO04mIyIiIiJygUeWYUyYMEE+/vhjNVYyLlBSqVIlCQ0NVSfzJSUlqWA5NTVV2rdvL8HBwfL111/LoEGDZMqUKXLixAn59ttvJVA3qgURERERUWl4ZLD84osvysSJEy2WB0PCAcZgPnjwoEWBdu/evdWlrv/55x9p2bKlOrmPiIiIiMhVHhksI5OMmyNNMP6gFQTIHTp0cLU9iIiIiIjMvLJmmYiIiIjoUmCwTERERETkAINlIiIiIiIGy0REREREzmFmmYiIiIjIAQbLREREREQMlomIiIiInMPMMhERERGRAwyWiYiIiIgYLBMREREROYeZZSIiIiIiBxgsExERERExWCYiIiIicg4zy0REREREDjBYJiIiIiJisExERERE5BxmlomIiIiIHGCwTERERETEYJmIiIiIyDnMLBMREREROcBgmYiIiIiIwTIRERERkXOYWSYiIiIicoDBMhERERERg2UiIiIiIucws0xERERE5ACDZSIiIiIiBstERERERM5hZpmIiIiIyAEGy0REREREDJaJiIiIiJzDzDIRERERkQMMlomIiIiIGCwTERERETmHmWUiIiIiIgcYLBMRERERMVgmIiIiInKOn3NPv3SOHTsmX331leTk5Mi9994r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zhEys59++qkqcahSpYoKWP/991+7z0fQqw+WP//8c1W2gcAWwXhERIT07NlT9u7da/F6lFYsXbpU8vLy5Ny5c+oxBNp6OOnvgQceUHfh77PPPqvqmlF+Ad27d7eYL5R74GRFnGzYqFGjy9jiRETOYbBMRHQZITOMgBYZ3r59+6ogMzg4uMg50medQ0JCVMbWHtyP99ccOnRIrrrqKodZaw3KO77++mvzNILxDh06SHh4uNxxxx3qfv08aJ9hfV9mZqbFbOF5juaViMhTMVgmIrqMmjdvXuQ4yK5A5hnDz2lwEh6yxs7CSYitW7dWWXAtWC4N1FajvpmIyJuwZpmIqJxCxlpfI4xh6XCBENQZa1D2URy8x759++TKK68s7qkOpaSkSHJysioDISLyJswsExGVUxgrWV9Ocd9996mT9bp06SL333+/7NmzR7Zv326z9MgAP/3006pmGbXK69atUxcUwQVTSuvw4cNqJI9KlSqV9i2IiC4LBstERJdJ//79JScnx+Gn4yS+6dOnqxPjACfGYVo/NnKvXr1UHbI9uJjIU089pU6qi4qKUuMh//HHH+ry1v/995/06dNHBc+rVq0yv7xbt27m8ZFRg4xs8uTJk1UZhgavS01NNU8HBQWp+dJO7gPr+cJwd0OGDLlMLU1EVHoGIwbzJCKicgkjX0RGRsozzzxz2ZYvLS1NWrRooUbdwAgcRETehDXLRETlGMZUXrRo0WVdwpUrV8qgQYMYKBORV2JmmYionMMQbiiVuJwwZJy9C6AQEXk6BstERERERA6wDIOIiIiIiMEyEREREZFzmFkmIiIiInKAwTIREREREYNlIiIiIiLnMLNMREREROQAg2UiIiIiIgbLRERERETOYWaZiIiIiMgBBstERERERAyWiYiIiIicw8wyEREREZEDDJaJiIiIiBz4fzwbXo/lss8iAAAAAElFTkSuQmCC" alt="Linearity"><figcaption>Linearity</figcaption></figure><details><summary>Test conditions (with source of each value)</summary><table><tr><th>freq</th><td>7e+09</td><td class='ref'>user</td></tr><tr><th>state</th><td>0</td><td class='ref'>user</td></tr><tr><th>pin_start</th><td>2</td><td class='ref'>user</td></tr><tr><th>pin_stop</th><td>22</td><td class='ref'>user</td></tr><tr><th>step</th><td>1</td><td class='ref'>user</td></tr><tr><th>spacing</th><td>1e+07</td><td class='ref'>user</td></tr><tr><th>pad_dB</th><td>20</td><td class='ref'></td></tr><tr><th>booster</th><td>True</td><td class='ref'></td></tr><tr><th>vee</th><td>-3</td><td class='ref'></td></tr><tr><th>temp</th><td>25.01</td><td class='ref'></td></tr></table></details><details><summary>SCPI log (360 lines, up to 400 shown)</summary><pre>[   825.24s] SG       &gt; OUTP OFF
+[   825.24s] SW       &gt; SYST:ERR?
+[   825.24s] SW       &lt; 0,&quot;No error&quot;
+[   825.24s] SG       &gt; FREQ 7000000000
+[   825.24s] SG       &gt; POW:MAX?
+[   825.24s] SG       &lt; 18.000000
+[   825.24s] SG       &gt; FREQ 7000000000
+[   825.25s] SG       &gt; POW:MAX?
+[   825.25s] SG       &lt; 18.000000
+[   825.25s] SW       &gt; ROUT:PATH E,2
+[   825.26s] SW       &gt; ROUT:PATH H,2
+[   825.28s] SW       &gt; SYST:ERR?
+[   825.28s] SW       &lt; 0,&quot;No error&quot;
+[   825.28s] AGENT    ! WARN Path-loss calibration run automatically (1 frequencies, pad 20 dB, booster)
+[   825.28s] SG       &gt; OUTP OFF
+[   825.29s] SW       &gt; ROUT:PATH B,2
+[   825.30s] SW       &gt; ROUT:PATH D,2
+[   825.32s] SW       &gt; SYST:ERR?
+[   825.32s] SW       &lt; 0,&quot;No error&quot;
+[   825.32s] TUNER    &gt; TUN1:INIT;:TUN2:INIT
+[   825.32s] TUNER    &gt; *OPC?
+[   827.33s] TUNER    &lt; 1
+[   827.33s] PM       &gt; CAL1:ZERO:AUTO ONCE
+[   835.33s] PM       &gt; CAL2:ZERO:AUTO ONCE
+[   843.33s] PM       &gt; SYST:ERR?
+[   843.33s] PM       &lt; 0,&quot;No error&quot;
+[   843.33s] PM       &gt; COUP:FACT?
+[   843.33s] PM       &lt; 20.000000
+[   843.33s] SG       &gt; POW -25.0
+[   843.34s] SW       &gt; SYST:ERR?
+[   843.34s] SW       &lt; 0,&quot;No error&quot;
+[   843.34s] SG       &gt; FREQ 7000000000
+[   843.34s] SG       &gt; POW -25.0
+[   843.34s] SG       &gt; OUTP ON
+[   843.34s] PM       &gt; SENS1:FREQ 7000000000;:SENS2:FREQ 7000000000
+[   843.35s] PM       &gt; READ2?
+[   843.35s] PM       &lt; -16.455804
+[   843.35s] PM       &gt; READ1?
+[   843.35s] PM       &lt; -19.096990
+[   843.35s] SW       &gt; ROUT:PATH B,1
+[   843.37s] SW       &gt; SYST:ERR?
+[   843.37s] SW       &lt; 0,&quot;No error&quot;
+[   843.37s] SA       &gt; INP:ATT 10
+[   843.37s] SA       &gt; CONF:SAN
+[   843.37s] SA       &gt; FREQ:CENT 7000000000;:FREQ:SPAN 2e+06;:BAND 100000;:SWE:POIN 1001
+[   843.37s] SA       &gt; INIT
+[   843.38s] SA       &gt; *OPC?
+[   843.43s] SA       &lt; 1
+[   843.43s] SA       &gt; CALC1:MARK1:MAX
+[   843.43s] SA       &gt; CALC1:MARK1:Y?
+[   843.43s] SA       &lt; -18.729869
+[   843.43s] SG       &gt; OUTP OFF
+[   843.43s] PM       &gt; SYST:ERR?
+[   843.44s] PM       &lt; 0,&quot;No error&quot;
+[   843.44s] SA       &gt; SYST:ERR?
+[   843.44s] SA       &lt; 0,&quot;No error&quot;
+[   843.44s] SW       &gt; ROUT:PATH D,1
+[   843.46s] SW       &gt; SYST:ERR?
+[   843.46s] SW       &lt; 0,&quot;No error&quot;
+[   843.46s] SW       &gt; ROUT:PATH B,2
+[   843.47s] SW       &gt; SYST:ERR?
+[   843.48s] SW       &lt; 0,&quot;No error&quot;
+[   843.48s] PM       &gt; COUP:FACT?
+[   843.48s] PM       &lt; 20.000000
+[   843.48s] PM       &gt; SENS1:FREQ 7000000000;:SENS2:FREQ 7000000000
+[   843.48s] SG       &gt; FREQ 7000000000
+[   843.48s] SG       &gt; POW:MAX?
+[   843.48s] SG       &lt; 18.000000
+[   843.48s] SG       &gt; POW -26.54
+[   843.49s] SG       &gt; OUTP ON
+[   843.49s] SG       &gt; SYST:ERR?
+[   843.49s] SG       &lt; 0,&quot;No error&quot;
+[   843.49s] PM       &gt; READ2?
+[   843.49s] PM       &lt; -17.988729
+[   843.49s] PM       &gt; READ1?
+[   843.49s] PM       &lt; -23.961243
+[   843.49s] SG       &gt; FREQ 7000000000
+[   843.50s] SG       &gt; POW:MAX?
+[   843.50s] SG       &lt; 18.000000
+[   843.50s] SG       &gt; POW -25.54
+[   843.50s] SG       &gt; SYST:ERR?
+[   843.50s] SG       &lt; 0,&quot;No error&quot;
+[   843.50s] PM       &gt; READ2?
+[   843.50s] PM       &lt; -16.993811
+[   843.50s] PM       &gt; READ1?
+[   843.51s] PM       &lt; -22.963322
+[   843.51s] SG       &gt; FREQ 7000000000
+[   843.51s] SG       &gt; POW:MAX?
+[   843.51s] SG       &lt; 18.000000
+[   843.51s] SG       &gt; POW -24.54
+[   843.51s] SG       &gt; SYST:ERR?
+[   843.51s] SG       &lt; 0,&quot;No error&quot;
+[   843.51s] PM       &gt; READ2?
+[   843.52s] PM       &lt; -15.998756
+[   843.52s] PM       &gt; READ1?
+[   843.52s] PM       &lt; -21.957314
+[   843.52s] SG       &gt; FREQ 7000000000
+[   843.52s] SG       &gt; POW:MAX?
+[   843.52s] SG       &lt; 18.000000
+[   843.52s] SG       &gt; POW -23.54
+[   843.52s] SG       &gt; SYST:ERR?
+[   843.53s] SG       &lt; 0,&quot;No error&quot;
+[   843.53s] PM       &gt; READ2?
+[   843.53s] PM       &lt; -14.998569
+[   843.53s] PM       &gt; READ1?
+[   843.53s] PM       &lt; -20.961488
+[   843.53s] SG       &gt; FREQ 7000000000
+[   843.53s] SG       &gt; POW:MAX?
+[   843.53s] SG       &lt; 18.000000
+[   843.53s] SG       &gt; POW -22.54
+[   843.54s] SG       &gt; SYST:ERR?
+[   843.54s] SG       &lt; 0,&quot;No error&quot;
+[   843.54s] PM       &gt; READ2?
+[   843.54s] PM       &lt; -13.997356
+[   843.54s] PM       &gt; READ1?
+[   843.54s] PM       &lt; -19.954247
+[   843.54s] SG       &gt; FREQ 7000000000
+[   843.54s] SG       &gt; POW:MAX?
+[   843.55s] SG       &lt; 18.000000
+[   843.55s] SG       &gt; POW -21.54
+[   843.55s] SG       &gt; SYST:ERR?
+[   843.55s] SG       &lt; 0,&quot;No error&quot;
+[   843.55s] PM       &gt; READ2?
+[   843.55s] PM       &lt; -13.001480
+[   843.55s] PM       &gt; READ1?
+[   843.55s] PM       &lt; -18.969547
+[   843.55s] SG       &gt; FREQ 7000000000
+[   843.56s] SG       &gt; POW:MAX?
+[   843.56s] SG       &lt; 18.000000
+[   843.56s] SG       &gt; POW -20.54
+[   843.56s] SG       &gt; SYST:ERR?
+[   843.56s] SG       &lt; 0,&quot;No error&quot;
+[   843.56s] PM       &gt; READ2?
+[   843.56s] PM       &lt; -11.995802
+[   843.56s] PM       &gt; READ1?
+[   843.57s] PM       &lt; -17.965795
+[   843.57s] SG       &gt; FREQ 7000000000
+[   843.57s] SG       &gt; POW:MAX?
+[   843.57s] SG       &lt; 18.000000
+[   843.57s] SG       &gt; POW -19.54
+[   843.57s] SG       &gt; SYST:ERR?
+[   843.57s] SG       &lt; 0,&quot;No error&quot;
+[   843.57s] PM       &gt; READ2?
+[   843.58s] PM       &lt; -10.998336
+[   843.58s] PM       &gt; READ1?
+[   843.58s] PM       &lt; -16.954633
+[   843.58s] SG       &gt; FREQ 7000000000
+[   843.58s] SG       &gt; POW:MAX?
+[   843.58s] SG       &lt; 18.000000
+[   843.58s] SG       &gt; POW -18.54
+[   843.58s] SG       &gt; SYST:ERR?
+[   843.59s] SG       &lt; 0,&quot;No error&quot;
+[   843.59s] PM       &gt; READ2?
+[   843.59s] PM       &lt; -9.993350
+[   843.59s] PM       &gt; READ1?
+[   843.59s] PM       &lt; -15.962538
+[   843.59s] SG       &gt; FREQ 7000000000
+[   843.59s] SG       &gt; POW:MAX?
+[   843.59s] SG       &lt; 18.000000
+[   843.59s] SG       &gt; POW -17.54
+[   843.60s] SG       &gt; SYST:ERR?
+[   843.60s] SG       &lt; 0,&quot;No error&quot;
+[   843.60s] PM       &gt; READ2?
+[   843.60s] PM       &lt; -8.997059
+[   843.60s] PM       &gt; READ1?
+[   843.60s] PM       &lt; -14.970438
+[   843.60s] SG       &gt; FREQ 7000000000
+[   843.60s] SG       &gt; POW:MAX?
+[   843.61s] SG       &lt; 18.000000
+[   843.61s] SG       &gt; POW -16.54
+[   843.61s] SG       &gt; SYST:ERR?
+[   843.61s] SG       &lt; 0,&quot;No error&quot;
+[   843.61s] PM       &gt; READ2?
+[   843.61s] PM       &lt; -7.991181
+[   843.61s] PM       &gt; READ1?
+[   843.61s] PM       &lt; -13.968320
+[   843.61s] SG       &gt; FREQ 7000000000
+[   843.62s] SG       &gt; POW:MAX?
+[   843.62s] SG       &lt; 18.000000
+[   843.62s] SG       &gt; POW -15.54
+[   843.62s] SG       &gt; SYST:ERR?
+[   843.62s] SG       &lt; 0,&quot;No error&quot;
+[   843.62s] PM       &gt; READ2?
+[   843.62s] PM       &lt; -6.999789
+[   843.62s] PM       &gt; READ1?
+[   843.63s] PM       &lt; -12.974649
+[   843.63s] SG       &gt; FREQ 7000000000
+[   843.63s] SG       &gt; POW:MAX?
+[   843.63s] SG       &lt; 18.000000
+[   843.63s] SG       &gt; POW -14.54
+[   843.63s] SG       &gt; SYST:ERR?
+[   843.63s] SG       &lt; 0,&quot;No error&quot;
+[   843.63s] PM       &gt; READ2?
+[   843.64s] PM       &lt; -5.989374
+[   843.64s] PM       &gt; READ1?
+[   843.64s] PM       &lt; -11.967826
+[   843.64s] SG       &gt; FREQ 7000000000
+[   843.64s] SG       &gt; POW:MAX?
+[   843.64s] SG       &lt; 18.000000
+[   843.64s] SG       &gt; POW -13.54
+[   843.64s] SG       &gt; SYST:ERR?
+[   843.65s] SG       &lt; 0,&quot;No error&quot;
+[   843.65s] PM       &gt; READ2?
+[   843.65s] PM       &lt; -4.994581
+[   843.65s] PM       &gt; READ1?
+[   843.65s] PM       &lt; -10.975039
+[   843.65s] SG       &gt; FREQ 7000000000
+[   843.65s] SG       &gt; POW:MAX?
+[   843.65s] SG       &lt; 18.000000
+[   843.65s] SG       &gt; POW -12.54
+[   843.66s] SG       &gt; SYST:ERR?
+[   843.66s] SG       &lt; 0,&quot;No error&quot;
+[   843.66s] PM       &gt; READ2?
+[   843.66s] PM       &lt; -3.994697
+[   843.66s] PM       &gt; READ1?
+[   843.66s] PM       &lt; -9.989442
+[   843.66s] SG       &gt; FREQ 7000000000
+[   843.66s] SG       &gt; POW:MAX?
+[   843.67s] SG       &lt; 18.000000
+[   843.67s] SG       &gt; POW -11.54
+[   843.67s] SG       &gt; SYST:ERR?
+[   843.67s] SG       &lt; 0,&quot;No error&quot;
+[   843.67s] PM       &gt; READ2?
+[   843.67s] PM       &lt; -2.991753
+[   843.67s] PM       &gt; READ1?
+[   843.67s] PM       &lt; -8.993737
+[   843.67s] SG       &gt; FREQ 7000000000
+[   843.68s] SG       &gt; POW:MAX?
+[   843.68s] SG       &lt; 18.000000
+[   843.68s] SG       &gt; POW -10.54
+[   843.68s] SG       &gt; SYST:ERR?
+[   843.68s] SG       &lt; 0,&quot;No error&quot;
+[   843.68s] PM       &gt; READ2?
+[   843.68s] PM       &lt; -1.994717
+[   843.68s] PM       &gt; READ1?
+[   843.69s] PM       &lt; -7.982472
+[   843.69s] SG       &gt; FREQ 7000000000
+[   843.69s] SG       &gt; POW:MAX?
+[   843.69s] SG       &lt; 18.000000
+[   843.69s] SG       &gt; POW -9.54
+[   843.69s] SG       &gt; SYST:ERR?
+[   843.69s] SG       &lt; 0,&quot;No error&quot;
+[   843.69s] PM       &gt; READ2?
+[   843.70s] PM       &lt; -0.989254
+[   843.70s] PM       &gt; READ1?
+[   843.70s] PM       &lt; -6.992438
+[   843.70s] SG       &gt; FREQ 7000000000
+[   843.70s] SG       &gt; POW:MAX?
+[   843.70s] SG       &lt; 18.000000
+[   843.70s] SG       &gt; POW -8.54
+[   843.70s] SG       &gt; SYST:ERR?
+[   843.71s] SG       &lt; 0,&quot;No error&quot;
+[   843.71s] PM       &gt; READ2?
+[   843.71s] PM       &lt; 0.003883
+[   843.71s] PM       &gt; READ1?
+[   843.71s] PM       &lt; -6.016553
+[   843.71s] SG       &gt; FREQ 7000000000
+[   843.71s] SG       &gt; POW:MAX?
+[   843.71s] SG       &lt; 18.000000
+[   843.71s] SG       &gt; POW -7.54
+[   843.72s] SG       &gt; SYST:ERR?
+[   843.72s] SG       &lt; 0,&quot;No error&quot;
+[   843.72s] PM       &gt; READ2?
+[   843.72s] PM       &lt; 1.006911
+[   843.72s] PM       &gt; READ1?
+[   843.72s] PM       &lt; -5.054186
+[   843.72s] SG       &gt; FREQ 7000000000
+[   843.72s] SG       &gt; POW:MAX?
+[   843.73s] SG       &lt; 18.000000
+[   843.73s] SG       &gt; POW -6.54
+[   843.73s] SG       &gt; SYST:ERR?
+[   843.73s] SG       &lt; 0,&quot;No error&quot;
+[   843.73s] PM       &gt; READ2?
+[   843.73s] PM       &lt; 2.006298
+[   843.73s] PM       &gt; READ1?
+[   843.73s] PM       &lt; -4.130897
+[   843.73s] SG       &gt; OUTP OFF
+[   843.74s] SG       &gt; OUTP OFF
+[   843.74s] SW       &gt; SYST:ERR?
+[   843.74s] SW       &lt; 0,&quot;No error&quot;
+[   843.74s] SG       &gt; FREQ 7000000000
+[   843.74s] SG       &gt; POW:MAX?
+[   843.74s] SG       &lt; 18.000000
+[   843.74s] SG       &gt; FREQ 7000000000
+[   843.75s] SG       &gt; POW:MAX?
+[   843.75s] SG       &lt; 18.000000
+[   843.75s] SW       &gt; SYST:ERR?
+[   843.75s] SW       &lt; 0,&quot;No error&quot;
+[   843.75s] SW       &gt; SYST:ERR?
+[   843.75s] SW       &lt; 0,&quot;No error&quot;
+[   843.75s] SW       &gt; ROUT:PATH B,1
+[   843.77s] SW       &gt; SYST:ERR?
+[   843.77s] SW       &lt; 0,&quot;No error&quot;
+[   843.77s] SA       &gt; CONF:TOI;:FREQ:CENT 7000000000;:FREQ:SPAN 6e+07;:BAND 10000;:INP:ATT 20
+[   843.77s] SG       &gt; RAD:TTON:SPAC 1e+07;:RAD:TTON ON
+[   843.78s] SG       &gt; FREQ 7000000000
+[   843.78s] SG       &gt; POW:MAX?
+[   843.78s] SG       &lt; 18.000000
+[   843.78s] SG       &gt; POW -22.54
+[   843.78s] SG       &gt; OUTP ON
+[   843.78s] SG       &gt; SYST:ERR?
+[   843.79s] SG       &lt; 0,&quot;No error&quot;
+[   843.79s] SA       &gt; READ:TOI?
+[   843.99s] SA       &lt; -2.261872E+01,-2.263852E+01,-1.002477E+02,-1.002392E+02,1.616182E+01
+[   843.99s] SG       &gt; FREQ 7000000000
+[   843.99s] SG       &gt; POW:MAX?
+[   843.99s] SG       &lt; 18.000000
+[   843.99s] SG       &gt; POW -20.54
+[   843.99s] SG       &gt; SYST:ERR?
+[   844.00s] SG       &lt; 0,&quot;No error&quot;
+[   844.00s] SA       &gt; READ:TOI?
+[   844.20s] SA       &lt; -2.061083E+01,-2.060210E+01,-9.774008E+01,-9.772194E+01,1.795380E+01
+[   844.20s] SG       &gt; FREQ 7000000000
+[   844.20s] SG       &gt; POW:MAX?
+[   844.20s] SG       &lt; 18.000000
+[   844.20s] SG       &gt; POW -18.54
+[   844.20s] SG       &gt; SYST:ERR?
+[   844.21s] SG       &lt; 0,&quot;No error&quot;
+[   844.21s] SA       &gt; READ:TOI?
+[   844.41s] SA       &lt; -1.860956E+01,-1.861995E+01,-9.312018E+01,-9.311531E+01,1.862773E+01
+[   844.41s] SG       &gt; FREQ 7000000000
+[   844.41s] SG       &gt; POW:MAX?
+[   844.41s] SG       &lt; 18.000000
+[   844.41s] SG       &gt; POW -16.54
+[   844.41s] SG       &gt; SYST:ERR?
+[   844.42s] SG       &lt; 0,&quot;No error&quot;
+[   844.42s] SA       &gt; READ:TOI?
+[   844.62s] SA       &lt; -1.658118E+01,-1.657220E+01,-8.690502E+01,-8.683468E+01,1.855905E+01
+[   844.62s] SG       &gt; FREQ 7000000000
+[   844.62s] SG       &gt; POW:MAX?
+[   844.62s] SG       &lt; 18.000000
+[   844.62s] SG       &gt; POW -14.54
+[   844.62s] SG       &gt; SYST:ERR?
+[   844.63s] SG       &lt; 0,&quot;No error&quot;
+[   844.63s] SA       &gt; READ:TOI?
+[   844.83s] SA       &lt; -1.460715E+01,-1.458924E+01,-7.935887E+01,-7.936997E+01,1.776871E+01
+[   844.83s] SG       &gt; FREQ 7000000000
+[   844.83s] SG       &gt; POW:MAX?
+[   844.83s] SG       &lt; 18.000000
+[   844.83s] SG       &gt; POW -12.54
+[   844.83s] SG       &gt; SYST:ERR?
+[   844.84s] SG       &lt; 0,&quot;No error&quot;
+[   844.84s] SA       &gt; READ:TOI?
+[   845.04s] SA       &lt; -1.263120E+01,-1.257699E+01,-7.020635E+01,-7.026895E+01,1.615638E+01
+[   845.04s] SG       &gt; FREQ 7000000000
+[   845.04s] SG       &gt; POW:MAX?
+[   845.04s] SG       &lt; 18.000000
+[   845.04s] SG       &gt; POW -10.54
+[   845.04s] SG       &gt; SYST:ERR?
+[   845.05s] SG       &lt; 0,&quot;No error&quot;
+[   845.05s] SA       &gt; READ:TOI?
+[   845.25s] SA       &lt; -1.067486E+01,-1.065859E+01,-5.949628E+01,-5.952729E+01,1.373584E+01
+[   845.25s] SG       &gt; OUTP OFF
+[   845.25s] SG       &gt; RAD:TTON OFF
+[   845.25s] SA       &gt; SYST:ERR?
+[   845.25s] SA       &lt; 0,&quot;No error&quot;
+[   845.25s] SG       &gt; OUTP OFF
+[   845.26s] SG       &gt; RAD:TTON OFF;:RAD:MOD OFF
+[   845.26s] DUTCTRL  &gt; TEMP:BOAR?
+[   845.26s] DUTCTRL  &lt; 25.01</pre></details></body></html>

@@ -1,0 +1,1756 @@
+instruments:
+  VNA:
+    model: Keysight PNA N5227B class, 4-port
+    freq: 10 MHz – 43.5 GHz
+    power: −90 … +13 dBm (+10 above 26.5 GHz)
+    other: 2/4-port ECal, 2–100,001 pts, IFBW 1 Hz–15 MHz, receiver compression +10 dBm
+  SG:
+    model: Keysight VXG class
+    freq: 1 MHz – 44 GHz
+    power: −120 … +18 dBm (20–40 GHz +15)
+    other: CW / 2-tone / OFDM (QPSK–256QAM, 20–800 MHz). High power via the input booster (0.5–40 GHz, +30 dB, Psat +37 dBm)
+  SA:
+    model: R&S FSW67 class
+    freq: 2 Hz – 67 GHz
+    power: max +30 dBm (damage), mixer +10 dBm
+    other: spectrum, channel power, ACLR, harmonics, TOI, EVM, noise figure, zero-span (external trigger, switching time)
+  PSU:
+    model: Keysight N6705C class, 4 modules
+    freq: '-'
+    power: CH1 0–8 V/5 A, CH2 0–30 V/3 A, CH3 0–60 V/3 A, CH4 ±15 V/0.5 A
+    other: pin -> channel wiring from the part profile, gate-first sequence, OVP and CC/CV
+  NS:
+    model: 346CK01 class (1–50 GHz) + 346B class (10 MHz–18 GHz)
+    freq: 10 MHz – 50 GHz
+    power: ENR 13–21 dB / ≈15 dB
+    other: ENR table loaded automatically; low-band source selected below 1 GHz
+  PM:
+    model: Keysight N1914A + thermocouple sensor class
+    freq: 50 MHz – 50 GHz
+    power: −35 … +20 dBm (damage +23)
+    other: CH1 = receive path, CH2 = DUT input 20 dB coupler
+  CHAMBER:
+    model: ESPEC SU class
+    freq: '-'
+    power: −70 … +180 °C (DUT operation −40 … +85 °C)
+    other: non-SCPI ASCII protocol
+  TUNER:
+    model: Focus automatic tuners, 2 sets (source/load)
+    freq: LOW 0.4–8 GHz / HIGH 6–50 GHz
+    power: '|Γ| ≤ 0.9/0.85 (guardrail 0.8)'
+    other: characterized insertion loss, band chosen automatically
+  SW:
+    model: Keysight L4491A class switch matrix
+    freq: DC – 40 GHz
+    power: pads 20 dB/10 W, 40 dB/50 W
+    other: A source, B receiver, C DUT output port (1–8), D DUT/THRU, E pad, F/G VNA P3/P4 -> DUT port, T tuner set, H booster
+  DUTCTRL:
+    model: DUT board controller
+    freq: '-'
+    power: DAC1 0–15 V, DAC2 −5–0 V
+    other: 8-bit digital word, STEP trigger (zero-span sync), socket part swap, board temperature sensor
+categories:
+  pa:
+    label: Power amplifier (PA)
+    parts:
+    - pn: PA-A
+      mfr: Virtual
+      category: pa
+      title: 1.8–2.7 GHz 2 W two-stage linear PA
+      band: 1.8–2.7 GHz
+      key_specs: 29.8 dB gain · 6.2 dB NF · 32.5 dBm P1dB · 46 dBm OIP3 · 5.0 V/545 mA
+      status: Production
+    - pn: PA-B
+      mfr: Virtual
+      category: pa
+      title: DC–10 GHz GaAs distributed PA (single +12 V, self-biased)
+      band: 0.4–10 GHz
+      key_specs: 14.5 dB gain · 31.5 dBm Psat · 29 dBm P1dB · 42 dBm OIP3 · 12.0 V/385 mA
+      status: Recommended for new designs
+    - pn: PA-C
+      mfr: Virtual
+      category: pa
+      title: 6–18 GHz 10 W GaN PA (die, 28 V, negative gate)
+      band: 6–18 GHz
+      key_specs: 20 dB gain · 40 dBm Psat · 39.5 dBm OIP3 · 28.0 V/680 mA +gate
+      status: Production (die)
+    - pn: PA-D
+      mfr: Virtual
+      category: pa
+      title: 24–34 GHz >1.5 W GaAs pHEMT PA
+      band: 24–34 GHz
+      key_specs: 23 dB gain · 34 dBm Psat · 39 dBm OIP3 · 5.5 V/1300 mA +gate
+      status: Production
+    - pn: PA-E
+      mfr: Virtual
+      category: pa
+      title: 37–40 GHz 1 W GaAs PA (integrated power detector)
+      band: 37–40 GHz
+      key_specs: 24 dB gain · 32 dBm Psat · 31.5 dBm P1dB · 40 dBm OIP3 · 6.0 V/1200 mA +gate
+      status: Production
+    routines:
+    - amp_amam_ampm
+    - amp_bias_tune
+    - amp_evm_aclr
+    - amp_freq_sweep
+    - amp_harmonics
+    - amp_imd3
+    - amp_loadpull
+    - amp_nf
+    - amp_power_sweep
+    - amp_sparams
+    - dc_bias
+    plans:
+    - pa_tx_full
+  lna:
+    label: Low-noise amplifier (LNA)
+    parts:
+    - pn: LNA-A
+      mfr: Virtual
+      category: lna
+      title: 0.05–4 GHz ultra-low-noise E-pHEMT LNA
+      band: 0.4–4 GHz
+      key_specs: 18.4 dB gain · 0.75 dB NF · 19.8 dBm P1dB · 33.5 dBm OIP3 · 5.0 V/58 mA
+      status: Active
+    - pn: LNA-B
+      mfr: Virtual
+      category: lna
+      title: 0.01–10 GHz wideband low-noise amplifier
+      band: 0.4–10 GHz
+      key_specs: 19.5 dB gain · 1.1 dB NF · 33 dBm OIP3 · 5.0 V/65 mA
+      status: Production
+    - pn: LNA-C
+      mfr: Virtual
+      category: lna
+      title: 0.3–20 GHz GaAs pHEMT LNA
+      band: 0.4–20 GHz
+      key_specs: 15 dB gain · 1.8 dB NF · 17.5 dBm Psat · 14.5 dBm P1dB · 29 dBm OIP3 · 7.0 V/70 mA
+      status: Production
+    - pn: LNA-D
+      mfr: Virtual
+      category: lna
+      title: 13–20 GHz GaAs LNA (negative gate)
+      band: 13–20 GHz
+      key_specs: 25.5 dB gain · 1.3 dB NF · 23 dBm Psat · 18 dBm P1dB · 30 dBm OIP3 · 3.5 V/105 mA +gate
+      status: Production
+    - pn: LNA-E
+      mfr: Virtual
+      category: lna
+      title: 23–31 GHz low-power LNA (2 V)
+      band: 23–31 GHz
+      key_specs: 27 dB gain · 1.6 dB NF · 10 dBm P1dB · 21.5 dBm OIP3 · 2.0 V/25 mA
+      status: Production
+    routines:
+    - amp_bias_tune
+    - amp_freq_sweep
+    - amp_harmonics
+    - amp_imd3
+    - amp_nf
+    - amp_noise_params
+    - amp_power_sweep
+    - amp_sparams
+    - dc_bias
+    plans:
+    - lna_rx_full
+  filter:
+    label: Filter
+    parts:
+    - pn: FLT-A
+      mfr: Virtual
+      category: filter
+      title: DC–8.44 GHz LTCC low-pass filter
+      band: 0.01–8.44 GHz
+      key_specs: LPF · 1.3 dB IL · LTCC
+      status: Active
+    - pn: FLT-B
+      mfr: Virtual
+      category: filter
+      title: 14.3–18.5 GHz LTCC high-pass filter
+      band: 14.3–18.5 GHz
+      key_specs: HPF · 1.75 dB IL · LTCC
+      status: Active
+    - pn: FLT-C
+      mfr: Virtual
+      category: filter
+      title: 2.4–2.55 GHz LTCC band-pass filter
+      band: 2.4–2.55 GHz
+      key_specs: BPF · 2 dB IL · LTCC
+      status: Active
+    - pn: FLT-D
+      mfr: Virtual
+      category: filter
+      title: 27.5–29.5 GHz LTCC band-pass filter (Ka)
+      band: 27.5–29.5 GHz
+      key_specs: BPF · 2 dB IL · LTCC
+      status: Active
+    - pn: FLT-E
+      mfr: Virtual
+      category: filter
+      title: 26.5–29.5 GHz cavity band-pass filter (2.92 mm)
+      band: 26.5–29.5 GHz
+      key_specs: BPF · 0.7 dB IL · cavity
+      status: Active
+    routines:
+    - filter_group_delay
+    - filter_sparams
+    plans:
+    - filter_full
+  phase_shifter:
+    label: Phase shifter
+    parts:
+    - pn: PS-A
+      mfr: Virtual
+      category: phase_shifter
+      title: 700–1000 MHz analog voltage-controlled phase shifter (0–15 V)
+      band: 0.7–1 GHz
+      key_specs: analog 0–15 V · 1.2 dB IL
+      status: Active
+    - pn: PS-B
+      mfr: Virtual
+      category: phase_shifter
+      title: 1.2–1.4 GHz 6-bit digital phase shifter
+      band: 1.2–1.4 GHz
+      key_specs: 6bit · 1.2° RMS · 5 dB IL
+      status: Recommended for new designs
+    - pn: PS-C
+      mfr: Virtual
+      category: phase_shifter
+      title: 3–6 GHz 6-bit digital phase shifter
+      band: 3–6 GHz
+      key_specs: 6bit · 4° RMS · 8 dB IL
+      status: Recommended for new designs
+    - pn: PS-D
+      mfr: Virtual
+      category: phase_shifter
+      title: 9–12.5 GHz 6-bit digital phase shifter
+      band: 9–12.5 GHz
+      key_specs: 6bit · 4.5° RMS · 7 dB IL
+      status: Recommended for new designs
+    - pn: PS-E
+      mfr: Virtual
+      category: phase_shifter
+      title: 6–18 GHz 6-bit digital phase shifter (+Vc)
+      band: 6–18 GHz
+      key_specs: 6bit · 4° RMS
+      status: Production
+    routines:
+    - ctrl_linearity
+    - dc_bias
+    - ps_analog
+    - ps_states
+    plans:
+    - phase_shifter_full
+  switch:
+    label: RF switch
+    parts:
+    - pn: SW-A
+      mfr: Virtual
+      category: switch
+      title: 0.1–30 GHz SOI absorptive SPDT
+      band: 0.1–30 GHz
+      key_specs: SPDT · absorptive · 1.2 dB IL · 65 dB isolation
+      status: Production
+    - pn: SW-B
+      mfr: Virtual
+      category: switch
+      title: 0.1–20 GHz SOI absorptive SP4T
+      band: 0.1–20 GHz
+      key_specs: SP4T · absorptive · 0.9 dB IL · 54 dB isolation
+      status: Production
+    - pn: SW-C
+      mfr: Virtual
+      category: switch
+      title: DC–8 GHz GaAs absorptive SP8T (3:8 decoder)
+      band: 0.01–8 GHz
+      key_specs: SP8T · absorptive · 2.3 dB IL · 30 dB isolation
+      status: Recommended for new designs
+    - pn: SW-D
+      mfr: Virtual
+      category: switch
+      title: 2–18 GHz AlGaAs PIN reflective SP3T (integrated bias network)
+      band: 2–18 GHz
+      key_specs: SP3T · reflective · 0.8 dB IL · 30 dB isolation
+      status: Production
+    - pn: SW-E
+      mfr: Virtual
+      category: switch
+      title: 0.1–9 GHz SOI reflective SPDT
+      band: 0.1–9 GHz
+      key_specs: SPDT · reflective · 0.3 dB IL · 30 dB isolation
+      status: Production
+    routines:
+    - ctrl_linearity
+    - dc_bias
+    - sw_sparams
+    - sw_switching_time
+    plans:
+    - switch_full
+  attenuator:
+    label: Attenuator
+    parts:
+    - pn: ATT-A
+      mfr: Virtual
+      category: attenuator
+      title: 0.1–6 GHz 7-bit 0.25 dB digital attenuator
+      band: 0.1–6 GHz
+      key_specs: 7bit 0.25 dB · 31.75 dB range · 1.1 dB IL
+      status: Production
+    - pn: ATT-B
+      mfr: Virtual
+      category: attenuator
+      title: 0.1–13 GHz 6-bit 0.5 dB GaAs digital attenuator (VEE −3 to −5 V)
+      band: 0.1–13 GHz
+      key_specs: 6bit 0.5 dB · 31.5 dB range · 2.8 dB IL
+      status: Production
+    - pn: ATT-C
+      mfr: Virtual
+      category: attenuator
+      title: 9 kHz–40 GHz 6-bit 0.5 dB SOI digital attenuator
+      band: 0.01–40 GHz
+      key_specs: 6bit 0.5 dB · 31.5 dB range · 1.6 dB IL
+      status: Production
+    - pn: ATT-D
+      mfr: Virtual
+      category: attenuator
+      title: DC–18 GHz GaAs voltage-variable attenuator (VVA)
+      band: 0.01–18 GHz
+      key_specs: voltage-variable · 30 dB range · 3.3 dB IL
+      status: Production
+    - pn: ATT-E
+      mfr: Virtual
+      category: attenuator
+      title: DC–18 GHz fixed 10 dB attenuator (2 W, SMA)
+      band: 0.01–18 GHz
+      key_specs: fixed · 10 dB
+      status: Active
+    routines:
+    - att_states
+    - att_vva
+    - ctrl_linearity
+    - dc_bias
+    - sparams
+    - sw_switching_time
+    plans:
+    - attenuator_full
+  divider:
+    label: Power divider
+    parts:
+    - pn: DIV-A
+      mfr: Virtual
+      category: divider
+      title: DC–4.2 GHz 2-way resistive splitter (0.75 W)
+      band: 0.01–4.2 GHz
+      key_specs: 2-way resistive · 0.1 dB IL · 6.2 dB isolation · 0.75 W
+      status: Active
+    - pn: DIV-B
+      mfr: Virtual
+      category: divider
+      title: 0.25–6 GHz 4-way high-power splitter (30 W, DC pass)
+      band: 0.25–6 GHz
+      key_specs: 4-way Wilkinson · 1 dB IL · 24 dB isolation · 30 W
+      status: Active
+    - pn: DIV-C
+      mfr: Virtual
+      category: divider
+      title: 7.4–12.6 GHz 2-way Wilkinson splitter
+      band: 7.4–12.6 GHz
+      key_specs: 2-way Wilkinson · 0.3 dB IL · 23 dB isolation · 1 W
+      status: Active
+    - pn: DIV-D
+      mfr: Virtual
+      category: divider
+      title: 10–40 GHz 8-way splitter (20 W)
+      band: 10–40 GHz
+      key_specs: 8-way Wilkinson · 2 dB IL · 20 dB isolation · 20 W
+      status: Active
+    - pn: DIV-E
+      mfr: Virtual
+      category: divider
+      title: 1–40 GHz ultra-wideband 2-way Wilkinson divider (2.92 mm)
+      band: 1–40 GHz
+      key_specs: 2-way Wilkinson · 1.5 dB IL · 20 dB isolation · 1 W
+      status: Released
+    routines:
+    - div_sparams
+    plans:
+    - divider_full
+measurements:
+  cal_vna:
+    title: VNA calibration (ECal 2/4-port)
+    categories:
+    - any
+    items:
+    - VNA calibration
+    instruments:
+    - VNA
+    - SW
+    - TUNER
+    risk: 1
+    params:
+      start:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: start
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      stop:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: stop
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      points:
+        default: 401 pts
+        unit: pts
+        desc: ''
+        range: 2 pts … 100001 pts
+        choices: null
+        key: false
+      nports:
+        default: '2'
+        unit: ''
+        desc: number of calibrated ports
+        range: null
+        choices:
+        - 2
+        - 4
+        key: false
+    doc: ECal at the DUT port reference planes for the current routing.
+  cal_power_path:
+    title: Power-path loss calibration (power meter, SA)
+    categories:
+    - any
+    items:
+    - Path loss calibration
+    instruments:
+    - SG
+    - PM
+    - SA
+    - SW
+    - TUNER
+    risk: 1
+    params:
+      start:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 44 GHz
+        choices: null
+        key: true
+      stop:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 44 GHz
+        choices: null
+        key: true
+      points:
+        default: 9 pts
+        unit: pts
+        desc: ''
+        range: 1 pts … 401 pts
+        choices: null
+        key: false
+      pad:
+        default: '1'
+        unit: ''
+        desc: output pad 1=none 2=20 dB 3=40 dB
+        range: null
+        choices:
+        - 1
+        - 2
+        - 3
+        key: false
+      booster:
+        default: 'False'
+        unit: ''
+        desc: use the input booster amplifier
+        range: null
+        choices:
+        - true
+        - false
+        key: false
+    doc: With THRU + input coupler sensor, measure input loss (SG->DUT) and output loss (DUT->power meter/SA) vs frequency.
+  dc_bias:
+    title: Bias on & DC current
+    categories:
+    - pa
+    - lna
+    - phase_shifter
+    - switch
+    - attenuator
+    items:
+    - DC current (quiescent)
+    - Bias sequencing
+    instruments:
+    - PSU
+    risk: 1
+    params:
+      vdd:
+        default: auto (part-based proposal)
+        unit: V
+        desc: drain/main supply (nominal if empty)
+        range: null
+        choices: null
+        key: false
+      vgg:
+        default: auto (part-based)
+        unit: V
+        desc: gate voltage (gate devices; nominal or tuned value if empty)
+        range: null
+        choices: null
+        key: false
+    doc: 'Apply bias in profile order (depletion mode: gate pinch-off -> drain -> gate nominal) and read voltage and current per pin.'
+  amp_bias_tune:
+    title: Gate-bias tuning (target Idq)
+    categories:
+    - pa
+    - lna
+    items:
+    - Idq vs Vgg
+    - Gate voltage for target Idq
+    instruments:
+    - PSU
+    risk: 1
+    params:
+      idq_ma:
+        default: auto (part-based proposal)
+        unit: mA
+        desc: target quiescent current
+        range: 0.1 mA … 5000 mA
+        choices: null
+        key: true
+      tol_pct:
+        default: 1.0 %
+        unit: '%'
+        desc: ''
+        range: 0.1 % … 10 %
+        choices: null
+        key: false
+    doc: 'Gate devices: raise Vgg from pinch-off and bisect to the target Idq (compensates per-unit Vp spread). The resulting Vgg is used by later
+      measurements.'
+  amp_sparams:
+    title: Small-signal S-parameters & stability
+    categories:
+    - pa
+    - lna
+    items:
+    - Gain
+    - Gain flatness
+    - Input/Output return loss
+    - Isolation
+    - Stability (K, μ)
+    instruments:
+    - VNA
+    - PSU
+    - SW
+    risk: 1
+    params:
+      start:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      stop:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      points:
+        default: 401 pts
+        unit: pts
+        desc: ''
+        range: 11 pts … 100001 pts
+        choices: null
+        key: false
+      power:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: VNA port power
+        range: -60 dBm … 0 dBm
+        choices: null
+        key: false
+      vdd:
+        default: auto (part-based proposal)
+        unit: V
+        desc: ''
+        range: null
+        choices: null
+        key: false
+    doc: After bias, 4 S-parameters -> gain, flatness (operating band), match, isolation, stability (K, μ).
+  amp_nf:
+    title: Noise figure (Y-factor)
+    categories:
+    - pa
+    - lna
+    items:
+    - Noise figure
+    - Gain (noise mode)
+    instruments:
+    - SA
+    - NS/NS2
+    - PSU
+    - SW
+    risk: 1
+    params:
+      start:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 40 GHz
+        choices: null
+        key: true
+      stop:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 40 GHz
+        choices: null
+        key: true
+      points:
+        default: 7 pts
+        unit: pts
+        desc: ''
+        range: 1 pts … 101 pts
+        choices: null
+        key: false
+      vdd:
+        default: auto (part-based proposal)
+        unit: V
+        desc: ''
+        range: null
+        choices: null
+        key: false
+    doc: Smart noise source (low-band 346B class below 1 GHz) with ENR table, two-stage THRU calibration, input-loss compensation -> NF and gain.
+  amp_noise_params:
+    title: Noise parameters (source-pull)
+    categories:
+    - lna
+    items:
+    - Fmin
+    - Γopt
+    - Rn
+    - NF contours
+    instruments:
+    - SA
+    - NS
+    - TUNER
+    - PSU
+    - SW
+    risk: 1
+    params:
+      freq:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 400 MHz … 40 GHz
+        choices: null
+        key: true
+      rings:
+        default: '3'
+        unit: ''
+        desc: number of |Γs| rings (0.15 spacing)
+        range: 1 … 5
+        choices: null
+        key: false
+      angles:
+        default: '8'
+        unit: ''
+        desc: ''
+        range: 4 … 24
+        choices: null
+        key: false
+      vdd:
+        default: auto (part-based proposal)
+        unit: V
+        desc: ''
+        range: null
+        choices: null
+        key: false
+    doc: NF on a Γs grid with the source tuner (LOW/HIGH set by band) -> least squares F·Gs = a·Gs + Rn|Ys|² + c·Bs + d -> Fmin, Γopt, Rn.
+  amp_power_sweep:
+    title: CW power sweep (P1dB, Psat, PAE)
+    categories:
+    - pa
+    - lna
+    items:
+    - Gain
+    - P1dB
+    - Psat
+    - PAE
+    - Drain efficiency
+    - Idd vs Pout
+    instruments:
+    - SG
+    - PM
+    - PSU
+    - SW
+    - TUNER
+    - booster (auto)
+    - pad (auto)
+    risk: 3
+    params:
+      freq:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 44 GHz
+        choices: null
+        key: true
+      pin_start:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: DUT input start
+        range: -60 dBm … 40 dBm
+        choices: null
+        key: true
+      pin_stop:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: DUT input stop
+        range: -60 dBm … 40 dBm
+        choices: null
+        key: true
+      step:
+        default: 0.5 dB
+        unit: dB
+        desc: ''
+        range: 0.05 dB … 5 dB
+        choices: null
+        key: true
+      vdd:
+        default: auto (part-based proposal)
+        unit: V
+        desc: ''
+        range: null
+        choices: null
+        key: false
+      stop_compression:
+        default: 6.0 dB
+        unit: dB
+        desc: stop early at this compression (DUT protection)
+        range: 1 dB … 10 dB
+        choices: null
+        key: false
+    doc: 'CW power sweep referenced to the DUT input plane. Input = coupler sensor, output = power meter (auto pad), PAE/DE from PSU current.
+
+      If the SG maximum output is not enough, the booster amplifier is inserted automatically.'
+  amp_amam_ampm:
+    title: AM-AM / AM-PM (VNA power sweep)
+    categories:
+    - pa
+    items:
+    - AM-AM
+    - AM-PM
+    instruments:
+    - VNA
+    - PSU
+    - SW
+    - pad (auto)
+    risk: 2
+    params:
+      freq:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      p_start:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: DUT input start
+        range: -60 dBm … 13 dBm
+        choices: null
+        key: true
+      p_stop:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: DUT input stop
+        range: -60 dBm … 13 dBm
+        choices: null
+        key: true
+      step:
+        default: 1.0 dB
+        unit: dB
+        desc: ''
+        range: 0.2 dB … 5 dB
+        choices: null
+        key: false
+      vdd:
+        default: auto (part-based proposal)
+        unit: V
+        desc: ''
+        range: null
+        choices: null
+        key: false
+    doc: Raise VNA source power (input-plane referenced, path calibrated) and track S21 magnitude/phase change vs small signal. Limited by VNA
+      source max (+13/+10 dBm).
+  amp_freq_sweep:
+    title: Gain & high-drive output vs frequency
+    categories:
+    - pa
+    - lna
+    items:
+    - Gain vs frequency
+    - Pout(high drive) vs frequency
+    instruments:
+    - SG
+    - PM
+    - PSU
+    - SW
+    - booster (auto)
+    - pad (auto)
+    risk: 3
+    params:
+      start:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 44 GHz
+        choices: null
+        key: true
+      stop:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 44 GHz
+        choices: null
+        key: true
+      points:
+        default: 7 pts
+        unit: pts
+        desc: ''
+        range: 2 pts … 41 pts
+        choices: null
+        key: false
+      pin_ss:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: small-signal input
+        range: -60 dBm … 30 dBm
+        choices: null
+        key: false
+      pin_sat:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: high-drive input
+        range: -40 dBm … 40 dBm
+        choices: null
+        key: true
+      vdd:
+        default: auto (part-based proposal)
+        unit: V
+        desc: ''
+        range: null
+        choices: null
+        key: false
+    doc: Measure small-signal gain and high-drive output (near saturation) at each frequency.
+  amp_harmonics:
+    title: Harmonics
+    categories:
+    - pa
+    - lna
+    items:
+    - 2nd harmonic
+    - 3rd harmonic
+    instruments:
+    - SG
+    - SA
+    - PSU
+    - SW
+    - pad (auto)
+    risk: 3
+    params:
+      freq:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 44 GHz
+        choices: null
+        key: true
+      pin:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: DUT input
+        range: -60 dBm … 40 dBm
+        choices: null
+        key: true
+      n_harm:
+        default: '3'
+        unit: ''
+        desc: ''
+        range: 2 … 5
+        choices: null
+        key: false
+      vdd:
+        default: auto (part-based proposal)
+        unit: V
+        desc: ''
+        range: null
+        choices: null
+        key: false
+    doc: SA harmonic mode. Orders above the SA range (67 GHz) are 'not measurable'. Harmonic path loss is extrapolated from the calibration as
+      a+b√f.
+  amp_imd3:
+    title: Two-tone IMD (IMD3, OIP3, IIP3)
+    categories:
+    - pa
+    - lna
+    items:
+    - IMD3
+    - OIP3
+    - IIP3
+    instruments:
+    - SG
+    - SA
+    - PSU
+    - SW
+    - pad (auto)
+    risk: 2
+    params:
+      freq:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 44 GHz
+        choices: null
+        key: true
+      spacing:
+        default: 10 MHz
+        unit: Hz
+        desc: tone spacing
+        range: 100 kHz … 200 MHz
+        choices: null
+        key: true
+      pin_start:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: two-tone total input start
+        range: -60 dBm … 40 dBm
+        choices: null
+        key: true
+      pin_stop:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: two-tone total input stop
+        range: -60 dBm … 40 dBm
+        choices: null
+        key: true
+      step:
+        default: 2.0 dB
+        unit: dB
+        desc: ''
+        range: 0.5 dB … 5 dB
+        choices: null
+        key: false
+      vdd:
+        default: auto (part-based proposal)
+        unit: V
+        desc: ''
+        range: null
+        choices: null
+        key: false
+    doc: Raise two-tone drive, read tones and IM3 -> extrapolate OIP3/IIP3 from the 3:1 IM3 slope region.
+  amp_evm_aclr:
+    title: Modulated (EVM, ACLR, OFDM)
+    categories:
+    - pa
+    items:
+    - EVM
+    - ACLR
+    - Max Pout @ EVM spec
+    instruments:
+    - SG
+    - SA
+    - PSU
+    - SW
+    - pad (auto)
+    risk: 3
+    params:
+      freq:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 44 GHz
+        choices: null
+        key: true
+      modulation:
+        default: QAM64
+        unit: ''
+        desc: ''
+        range: null
+        choices:
+        - QPSK
+        - QAM16
+        - QAM64
+        - QAM256
+        key: true
+      bw:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: channel bandwidth
+        range: 1 MHz … 800 MHz
+        choices: null
+        key: true
+      pin_start:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: average input start
+        range: -60 dBm … 40 dBm
+        choices: null
+        key: false
+      pin_stop:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: average input stop
+        range: -60 dBm … 40 dBm
+        choices: null
+        key: false
+      step:
+        default: 2.0 dB
+        unit: dB
+        desc: ''
+        range: 0.5 dB … 5 dB
+        choices: null
+        key: false
+      evm_spec:
+        default: 8.0 %
+        unit: '%'
+        desc: EVM limit (NR 64QAM 8 %)
+        range: 0.1 % … 30 %
+        choices: null
+        key: true
+      vdd:
+        default: auto (part-based proposal)
+        unit: V
+        desc: ''
+        range: null
+        choices: null
+        key: false
+    doc: Sweep OFDM (CP+WOLA) average input -> EVM, ACLR and the max output that meets the EVM limit (interpolated).
+  amp_loadpull:
+    title: Load-pull (Pout & PAE contours)
+    categories:
+    - pa
+    items:
+    - Load-pull Pout contour
+    - Load-pull PAE contour
+    - Γopt (power/PAE)
+    instruments:
+    - SG
+    - PM
+    - TUNER
+    - PSU
+    - SW
+    - pad (auto)
+    risk: 3
+    params:
+      freq:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 400 MHz … 44 GHz
+        choices: null
+        key: true
+      pin:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: ''
+        range: -40 dBm … 40 dBm
+        choices: null
+        key: true
+      rings:
+        default: '4'
+        unit: ''
+        desc: number of |Γ| rings (0.15 spacing)
+        range: 1 … 5
+        choices: null
+        key: false
+      angles:
+        default: '12'
+        unit: ''
+        desc: ''
+        range: 4 … 36
+        choices: null
+        key: false
+      vdd:
+        default: auto (part-based proposal)
+        unit: V
+        desc: ''
+        range: null
+        choices: null
+        key: false
+    doc: Pout, Idd and PAE on a load-tuner Γ grid. Tuner loss (LOSS?) corrects to the DUT plane. Optimum Γ from a quadratic surface fit.
+  set_temperature:
+    title: Set chamber temperature & soak
+    categories:
+    - any
+    items:
+    - Chamber control
+    - Thermal soak
+    instruments:
+    - CHAMBER
+    - DUTCTRL
+    risk: 1
+    params:
+      temp:
+        default: 25.0 °C
+        unit: °C
+        desc: ''
+        range: -40 °C … 85 °C
+        choices: null
+        key: true
+      tol:
+        default: 0.5 °C
+        unit: °C
+        desc: settling tolerance
+        range: 0.1 °C … 3 °C
+        choices: null
+        key: false
+      soak:
+        default: 300.0 s
+        unit: s
+        desc: time to stay within tolerance
+        range: 0 s … 3600 s
+        choices: null
+        key: false
+      timeout:
+        default: 5400.0 s
+        unit: s
+        desc: ''
+        range: 60 s … 14400 s
+        choices: null
+        key: false
+    doc: Set the chamber target -> wait (virtual time) until the board thermocouple stays within tol for the soak time.
+  temp_sweep:
+    title: Temperature sweep (repeat another item)
+    categories:
+    - any
+    items:
+    - Temperature dependence of any item
+    instruments:
+    - CHAMBER
+    - DUTCTRL
+    - + target routine instruments
+    risk: 1
+    params:
+      temps:
+        default: -40.0, 25.0, 85.0 °C
+        unit: °C
+        desc: temperature list
+        range: null
+        choices: null
+        key: true
+      target:
+        default: auto (part-based)
+        unit: ''
+        desc: routine to repeat
+        range: null
+        choices: null
+        key: true
+      target_params:
+        default: auto (part-based)
+        unit: ''
+        desc: target routine parameters (dict)
+        range: null
+        choices: null
+        key: false
+      soak:
+        default: 300.0 s
+        unit: s
+        desc: ''
+        range: 0 s … 3600 s
+        choices: null
+        key: false
+    doc: At each temperature run set_temperature then the target routine; collect metrics per temperature. Returns to 25 °C at the end.
+  spectrum:
+    title: Spectrum capture
+    categories:
+    - any
+    items:
+    - Spectrum trace
+    - Peak frequency/level
+    instruments:
+    - SA
+    - SG
+    - SW
+    risk: 1
+    params:
+      center:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 0.002 kHz … 67 GHz
+        choices: null
+        key: true
+      span:
+        default: 100 MHz
+        unit: Hz
+        desc: ''
+        range: 0 kHz … 67 GHz
+        choices: null
+        key: false
+      rbw:
+        default: 100 kHz
+        unit: Hz
+        desc: ''
+        range: 0.001 kHz … 8 MHz
+        choices: null
+        key: false
+      sg_freq:
+        default: auto (part-based)
+        unit: Hz
+        desc: SG frequency (RF off if empty)
+        range: null
+        choices: null
+        key: false
+      pin:
+        default: -30.0 dBm
+        unit: dBm
+        desc: DUT input power
+        range: -120 dBm … 30 dBm
+        choices: null
+        key: false
+      points:
+        default: '1001'
+        unit: ''
+        desc: ''
+        range: 101 … 100001
+        choices: null
+        key: false
+    doc: Capture the mounted DUT output on the SA (optionally with SG CW drive). Nominal bias is applied automatically.
+  sparams:
+    title: S-parameters (2-port view)
+    categories:
+    - filter
+    - phase_shifter
+    - switch
+    - attenuator
+    - divider
+    items:
+    - S11
+    - S21
+    - S22
+    - VSWR
+    - Insertion loss
+    instruments:
+    - VNA
+    - SW
+    - PSU
+    - DUTCTRL
+    risk: 1
+    params:
+      start:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      stop:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      points:
+        default: 401 pts
+        unit: pts
+        desc: ''
+        range: 11 pts … 100001 pts
+        choices: null
+        key: false
+      out:
+        default: '1'
+        unit: ''
+        desc: DUT output port number
+        range: 1 … 8
+        choices: null
+        key: false
+      state:
+        default: auto (part-based)
+        unit: ''
+        desc: control word (reference state if empty)
+        range: null
+        choices: null
+        key: false
+    doc: 2-port S between the input and the chosen output port. Fixed attenuators get attenuation and VSWR verdicts.
+  filter_sparams:
+    title: Filter passband, return loss & rejection
+    categories:
+    - filter
+    items:
+    - Insertion loss
+    - Return loss
+    - Cutoff/bandwidth
+    - Rejection
+    instruments:
+    - VNA
+    - SW
+    risk: 1
+    params:
+      start:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      stop:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      points:
+        default: 1601 pts
+        unit: pts
+        desc: ''
+        range: 11 pts … 100001 pts
+        choices: null
+        key: false
+      ifbw:
+        default: 0.3 kHz
+        unit: Hz
+        desc: ''
+        range: 0.001 kHz … 15 MHz
+        choices: null
+        key: false
+    doc: IL (passband worst and mean), 3 dB cutoff/bandwidth, worst passband return loss, rejection per spec segment.
+  filter_group_delay:
+    title: Filter group delay
+    categories:
+    - filter
+    items:
+    - Group delay
+    - Group delay variation
+    instruments:
+    - VNA
+    - SW
+    risk: 1
+    params:
+      start:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      stop:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      points:
+        default: 801 pts
+        unit: pts
+        desc: ''
+        range: 11 pts … 100001 pts
+        choices: null
+        key: false
+      aperture:
+        default: 5 pts
+        unit: pts
+        desc: group-delay smoothing aperture
+        range: 1 pts … 101 pts
+        choices: null
+        key: false
+    doc: Differentiate S21 phase -> group delay; mean and variation (max−min) in the passband.
+  ps_states:
+    title: Digital phase states (all states)
+    categories:
+    - phase_shifter
+    items:
+    - Relative phase per state
+    - RMS phase error
+    - RMS amplitude error
+    - Insertion loss
+    - IL variation
+    instruments:
+    - VNA
+    - PSU
+    - DUTCTRL
+    - SW
+    risk: 1
+    params:
+      start:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      stop:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      points:
+        default: 5 pts
+        unit: pts
+        desc: ''
+        range: 1 pts … 201 pts
+        choices: null
+        key: false
+    doc: S21 for every digital state -> phase relative to state 0, error vs ideal (RMS and max), RMS amplitude error, IL and IL variation.
+  ps_analog:
+    title: Analog phase curve (phase vs control V)
+    categories:
+    - phase_shifter
+    items:
+    - Phase range
+    - Phase sensitivity (°/V)
+    - IL vs Vctl
+    instruments:
+    - VNA
+    - DUTCTRL
+    - SW
+    risk: 1
+    params:
+      freq:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      v_start:
+        default: 0.0 V
+        unit: V
+        desc: ''
+        range: 0 V … 15 V
+        choices: null
+        key: true
+      v_stop:
+        default: 15.0 V
+        unit: V
+        desc: ''
+        range: 0 V … 15 V
+        choices: null
+        key: true
+      step:
+        default: 0.5 V
+        unit: V
+        desc: ''
+        range: 0.05 V … 5 V
+        choices: null
+        key: true
+      points:
+        default: 5 pts
+        unit: pts
+        desc: frequency points (band)
+        range: 1 pts … 101 pts
+        choices: null
+        key: false
+    doc: Raise DAC1 voltage and read S21 phase/magnitude -> phase range, max/mean sensitivity (°/V), IL range. Also measures the phase range at
+      the band edges.
+  sw_sparams:
+    title: Switch IL, isolation & return loss per path
+    categories:
+    - switch
+    items:
+    - Insertion loss per path
+    - Isolation (off paths)
+    - Return loss (on/off)
+    instruments:
+    - VNA (4-port)
+    - PSU
+    - DUTCTRL
+    - SW
+    risk: 1
+    params:
+      start:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      stop:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      points:
+        default: 201 pts
+        unit: pts
+        desc: ''
+        range: 2 pts … 100001 pts
+        choices: null
+        key: false
+    doc: Turn each path on; the 4-port VNA measures on-path IL (S21) and isolation to other outputs (S31/S41) at the same time.
+  sw_switching_time:
+    title: Switching time (SA zero-span)
+    categories:
+    - switch
+    - attenuator
+    items:
+    - tON (50% ctrl → 90% RF)
+    - tOFF
+    - Rise/Fall time (10–90%)
+    - Settling
+    instruments:
+    - SG
+    - SA
+    - PSU
+    - DUTCTRL
+    - SW
+    risk: 1
+    params:
+      freq:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 44 GHz
+        choices: null
+        key: true
+      pin:
+        default: 0.0 dBm
+        unit: dBm
+        desc: ''
+        range: -30 dBm … 20 dBm
+        choices: null
+        key: false
+      from_word:
+        default: auto (part-based proposal)
+        unit: ''
+        desc: state before switching
+        range: null
+        choices: null
+        key: false
+      to_word:
+        default: auto (part-based proposal)
+        unit: ''
+        desc: state after switching
+        range: null
+        choices: null
+        key: false
+      sweep_time:
+        default: auto (part-based proposal)
+        unit: s
+        desc: SA time span
+        range: 2e-08 s … 1.0 s
+        choices: null
+        key: false
+    doc: Use the DUT controller STEP event as the SA external trigger and time the RF envelope in zero-span, for both ON and OFF transitions.
+  ctrl_linearity:
+    title: Control-device linearity (P0.1dB, P1dB, IIP3)
+    categories:
+    - switch
+    - phase_shifter
+    - attenuator
+    items:
+    - Input P0.1dB
+    - Input P1dB
+    - IIP3
+    instruments:
+    - SG
+    - PM
+    - SA
+    - PSU
+    - DUTCTRL
+    - SW
+    - booster (auto)
+    - pad (auto)
+    risk: 3
+    params:
+      freq:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 44 GHz
+        choices: null
+        key: true
+      state:
+        default: auto (part-based proposal)
+        unit: ''
+        desc: control state (switch = path, attenuator/phase = word)
+        range: null
+        choices: null
+        key: false
+      pin_start:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: ''
+        range: -30 dBm … 40 dBm
+        choices: null
+        key: true
+      pin_stop:
+        default: auto (part-based proposal)
+        unit: dBm
+        desc: ''
+        range: -30 dBm … 40 dBm
+        choices: null
+        key: true
+      step:
+        default: 1.0 dB
+        unit: dB
+        desc: ''
+        range: 0.1 dB … 5 dB
+        choices: null
+        key: false
+      spacing:
+        default: 10 MHz
+        unit: Hz
+        desc: IIP3 tone spacing
+        range: 100 kHz … 200 MHz
+        choices: null
+        key: false
+    doc: CW power sweep (power meter) for input P0.1dB/P1dB, two-tone (SA) for IIP3. Booster and pad chosen automatically for high input, within
+      the recommended max input.
+  att_states:
+    title: Digital attenuation states (all states)
+    categories:
+    - attenuator
+    items:
+    - Attenuation per state
+    - State error
+    - Step error
+    - Relative phase
+    - Insertion loss
+    instruments:
+    - VNA
+    - PSU
+    - DUTCTRL
+    - SW
+    risk: 1
+    params:
+      start:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      stop:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      points:
+        default: 5 pts
+        unit: pts
+        desc: ''
+        range: 1 pts … 201 pts
+        choices: null
+        key: false
+    doc: S21 for all states -> attenuation relative to reference, state error vs ideal (max), step error between adjacent states, relative phase,
+      reference IL.
+  att_vva:
+    title: VVA curve (attenuation vs control V)
+    categories:
+    - attenuator
+    items:
+    - Attenuation range
+    - Slope (dB/V)
+    - Phase vs attenuation
+    instruments:
+    - VNA
+    - DUTCTRL
+    - SW
+    risk: 1
+    params:
+      freq:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      v_start:
+        default: 0.0 V
+        unit: V
+        desc: ''
+        range: -5 V … 0 V
+        choices: null
+        key: true
+      v_stop:
+        default: -3.0 V
+        unit: V
+        desc: ''
+        range: -5 V … 0 V
+        choices: null
+        key: true
+      step:
+        default: -0.1 V
+        unit: V
+        desc: ''
+        range: -1 V … -0.01 V
+        choices: null
+        key: true
+    doc: Sweep DAC2 voltage and read S21 -> attenuation range, max slope (dB/V), phase change vs attenuation.
+  div_sparams:
+    title: Divider S-parameters (split loss, unbalance, isolation)
+    categories:
+    - divider
+    items:
+    - Insertion loss above split
+    - Amplitude unbalance
+    - Phase unbalance
+    - Isolation
+    - VSWR
+    instruments:
+    - VNA (4-port)
+    - SW
+    risk: 1
+    params:
+      start:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      stop:
+        default: auto (part-based proposal)
+        unit: Hz
+        desc: ''
+        range: 10 MHz … 43.5 GHz
+        choices: null
+        key: true
+      points:
+        default: 201 pts
+        unit: pts
+        desc: ''
+        range: 2 pts … 100001 pts
+        choices: null
+        key: false
+    doc: '4-port VNA: P1 = sum port, P2/P3/P4 = outputs in groups of 3; measure S21/S31/S41 (transfer) and S32/S42/S43 (output-to-output isolation)
+      -> combine all outputs.'
+guardrails:
+  receiver_max_dBm:
+    SA: 20.0
+    PM: 20.0
+    VNA: 10.0
+  pads:
+    E1: 0 dB
+    E2: 20 dB / 40 dBm
+    E3: 40 dB / 47 dBm
+  temp_range_C:
+  - -40.0
+  - 85.0
+  tuner_gamma_max: 0.8
+  rules:
+  - DUT input <= absolute max − 3 dB
+  - receiver and pad rating protection (automatic pad choice)
+  - 'gate devices: gate -> drain order'
+  - no bias change while RF is on
+  - hot-switching rating −3 dB
+  - DAC control range

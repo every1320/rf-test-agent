@@ -1,0 +1,282 @@
+[
+ {
+  "group": "Calibration",
+  "item": "Input path loss SG→DUT (2.14 GHz, low-band tuner)",
+  "truth": 1.3892,
+  "measured": 1.4497,
+  "error": 0.0604,
+  "tol": 0.2,
+  "unit": "dB",
+  "pass": true
+ },
+ {
+  "group": "PA PA-A",
+  "item": "Small-signal gain @ 2.25 GHz",
+  "truth": 29.6023,
+  "measured": 29.6229,
+  "error": 0.0207,
+  "tol": 0.1,
+  "unit": "dB",
+  "pass": true
+ },
+ {
+  "group": "PA PA-A",
+  "item": "OP1dB @2.14 GHz",
+  "truth": 32.8645,
+  "measured": 32.8144,
+  "error": -0.05,
+  "tol": 0.35,
+  "unit": "dBm",
+  "pass": true
+ },
+ {
+  "group": "PA PA-A",
+  "item": "OIP3 (model 3rd-order term)",
+  "truth": 46.8036,
+  "measured": 46.7344,
+  "error": -0.0692,
+  "tol": 1.0,
+  "unit": "dBm",
+  "pass": true
+ },
+ {
+  "group": "PA PA-C",
+  "item": "Gate tuning Vgg (per-unit pinch-off spread)",
+  "truth": -2.6,
+  "measured": -2.6005,
+  "error": -0.0005,
+  "tol": 0.01,
+  "unit": "V",
+  "pass": true
+ },
+ {
+  "group": "PA PA-C",
+  "item": "Idq after tuning",
+  "truth": 680.0,
+  "measured": 679.3046,
+  "error": -0.6954,
+  "tol": 6.8,
+  "unit": "mA",
+  "pass": true
+ },
+ {
+  "group": "PA PA-C",
+  "item": "Max output (booster drive, 40 dB pad)",
+  "truth": 39.4042,
+  "measured": 39.5584,
+  "error": 0.1542,
+  "tol": 0.4,
+  "unit": "dBm",
+  "pass": true
+ },
+ {
+  "group": "LNA LNA-A",
+  "item": "NF @ 0.8 GHz (346B noise source)",
+  "truth": 0.7861,
+  "measured": 0.7483,
+  "error": -0.0378,
+  "tol": 0.25,
+  "unit": "dB",
+  "pass": true
+ },
+ {
+  "group": "LNA LNA-D",
+  "item": "NF @ 16 GHz (after gate tuning)",
+  "truth": 1.2911,
+  "measured": 1.3083,
+  "error": 0.0172,
+  "tol": 0.25,
+  "unit": "dB",
+  "pass": true
+ },
+ {
+  "group": "Filter FLT-D",
+  "item": "IL @ 28.5 GHz (LTCC)",
+  "truth": 1.8127,
+  "measured": 1.8131,
+  "error": 0.0005,
+  "tol": 0.1,
+  "unit": "dB",
+  "pass": true
+ },
+ {
+  "group": "Filter FLT-E",
+  "item": "Rejection @ 24 GHz (cavity, deep stopband)",
+  "truth": 70.0499,
+  "measured": 71.0697,
+  "error": 1.0198,
+  "tol": 1.5,
+  "unit": "dB",
+  "pass": true
+ },
+ {
+  "group": "Phase PS-D",
+  "item": "RMS phase error @ 10.75 GHz",
+  "truth": 4.0139,
+  "measured": 4.0156,
+  "error": 0.0016,
+  "tol": 0.3,
+  "unit": "°",
+  "pass": true
+ },
+ {
+  "group": "Phase PS-A",
+  "item": "Analog phase range (0–15 V)",
+  "truth": 202.4011,
+  "measured": 202.4069,
+  "error": 0.0058,
+  "tol": 1.0,
+  "unit": "°",
+  "pass": true
+ },
+ {
+  "group": "Switch SW-C",
+  "item": "Path 1 IL @ 6 GHz",
+  "truth": 2.4038,
+  "measured": 2.3769,
+  "error": -0.027,
+  "tol": 0.1,
+  "unit": "dB",
+  "pass": true
+ },
+ {
+  "group": "Switch SW-C",
+  "item": "Worst isolation @ 6 GHz (8 paths × 7)",
+  "truth": 30.435,
+  "measured": 30.129,
+  "error": -0.306,
+  "tol": 1.0,
+  "unit": "dB",
+  "pass": true
+ },
+ {
+  "group": "Switch SW-C",
+  "item": "tON (SA zero-span)",
+  "truth": 141.1721,
+  "measured": 140.4,
+  "error": -0.7721,
+  "tol": 4.0,
+  "unit": "ns",
+  "pass": true
+ },
+ {
+  "group": "Atten ATT-B",
+  "item": "Max state error @ 4 GHz",
+  "truth": 0.4401,
+  "measured": 0.446,
+  "error": 0.0058,
+  "tol": 0.05,
+  "unit": "dB",
+  "pass": true
+ },
+ {
+  "group": "Atten ATT-D",
+  "item": "VVA range (0 → −3 V)",
+  "truth": 31.8931,
+  "measured": 31.9114,
+  "error": 0.0183,
+  "tol": 0.3,
+  "unit": "dB",
+  "pass": true
+ },
+ {
+  "group": "Divider DIV-D",
+  "item": "Amplitude unbalance @ 22 GHz (8 outputs)",
+  "truth": 0.1933,
+  "measured": 0.1921,
+  "error": -0.0012,
+  "tol": 0.05,
+  "unit": "dB",
+  "pass": true
+ },
+ {
+  "group": "Divider DIV-D",
+  "item": "Worst measured-pair isolation @ 22 GHz",
+  "truth": 20.1862,
+  "measured": 20.1569,
+  "error": -0.0292,
+  "tol": 0.5,
+  "unit": "dB",
+  "pass": true
+ },
+ {
+  "group": "Guardrail",
+  "item": "PA overdrive blocked (recommended max 17 dBm)",
+  "truth": 1,
+  "measured": 1,
+  "error": 0.0,
+  "tol": 0.5,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "group": "Guardrail",
+  "item": "Drain ON without gate bias blocked",
+  "truth": 1,
+  "measured": 1,
+  "error": 0.0,
+  "tol": 0.5,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "group": "Physics model",
+  "item": "Drain without gate → DUT damage reproduced",
+  "truth": 1,
+  "measured": 1,
+  "error": 0.0,
+  "tol": 0.5,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "group": "Guardrail",
+  "item": "Part swap refused while bias is ON",
+  "truth": 1,
+  "measured": 1,
+  "error": 0.0,
+  "tol": 0.5,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "group": "Spec judgment",
+  "item": "Spec under assumed conditions → 'REF', not FAIL",
+  "truth": 1,
+  "measured": 1,
+  "error": 0.0,
+  "tol": 0.5,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "group": "Spec judgment",
+  "item": "Matching conditions + above max → FAIL",
+  "truth": 1,
+  "measured": 1,
+  "error": 0.0,
+  "tol": 0.5,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "group": "Spec judgment",
+  "item": "Temperature mismatch → 'REF' (no verdict)",
+  "truth": 1,
+  "measured": 1,
+  "error": 0.0,
+  "tol": 0.5,
+  "unit": "",
+  "pass": true
+ },
+ {
+  "group": "Lot",
+  "item": "PA-A gain σ (profile σ 0.4 dB)",
+  "truth": 0.4,
+  "measured": 0.4002,
+  "error": 0.0002,
+  "tol": 0.15,
+  "unit": "dB",
+  "pass": true
+ }
+]
