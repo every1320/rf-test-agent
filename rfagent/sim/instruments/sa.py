@@ -1,8 +1,8 @@
-"""가상 신호분석기 (R&S FSW67 / Keysight UXA 급: 2 Hz–67 GHz).
+"""Virtual signal analyzer (R&S FSW67 / Keysight UXA class: 2 Hz–67 GHz).
 
-측정 모드(CONFigure): SANalyzer(스펙트럼), CHPower, ACPower(ACLR), HARMonics, TOI, EVM, NFIGure(Y-factor).
-현실 요소: DANL(주파수·감쇠기·프리앰프 의존), RBW 가우시안 필터, 절대 진폭 오차 ±0.3 dB,
-믹서 과입력(+10 dBm 초과) 경고, +30 dBm 초과 시 입력 손상, 측정 범위(67 GHz) 밖 고조파 = 9.91E37(NaN).
+Measurement modes (CONFigure): SANalyzer (spectrum), CHPower, ACPower (ACLR), HARMonics, TOI, EVM, NFIGure (Y-factor).
+Real-world effects: DANL (depends on frequency, attenuator and preamp), Gaussian RBW filter, absolute amplitude error ±0.3 dB,
+mixer overload warning above +10 dBm, input damage above +30 dBm, harmonics beyond the 67 GHz range = 9.91E37 (NaN).
 """
 from __future__ import annotations
 
@@ -94,7 +94,7 @@ class SignalAnalyzer(SCPIInstrument):
         self.trace_f = np.zeros(self.points)
         self.result = {}
 
-    # ----------------------------------------------------- 설정 도우미
+    # ----------------------------------------------------- setup helpers
     def _set_start(self, a, s):
         stop = self.center + self.span / 2
         start = parse_number(a[0], self.F_MIN, self.F_MAX)
@@ -115,7 +115,7 @@ class SignalAnalyzer(SCPIInstrument):
     def _ns(self, on):
         self.bench.active_ns().on = on
 
-    # ----------------------------------------------------- 물리
+    # ----------------------------------------------------- physics
     def danl_dbm_hz(self, f):
         base = -152.0 if f < 26.5e9 else (-148.0 if f < 50e9 else -142.0)
         base += max(self.atten - 10, 0)
@@ -125,7 +125,7 @@ class SignalAnalyzer(SCPIInstrument):
         return rf.dbm2w(self.danl_dbm_hz(f)) / rf.K_B
 
     def amp_error_db(self, f):
-        """절대 진폭 오차(장비 고유, 고정) + 측정 반복 잡음."""
+        """Absolute amplitude error (fixed per instrument) + measurement repeatability noise."""
         return 0.15 * np.sin(f / 3.7e9) + 0.1 * np.cos(f / 11e9) + self.bench.rng.normal(0, 0.02)
 
     def _check_input(self, tones):
@@ -154,7 +154,7 @@ class SignalAnalyzer(SCPIInstrument):
         return tones, wave
 
     def _noise_density_w(self, f):
-        """수신 잡음(DUT·경로) + SA 자체 잡음, W/Hz."""
+        """Received noise (DUT and path) + SA's own noise, W/Hz."""
         if self.bench.receiver == "SA":
             t = self.bench.receiver_noise_temp(f, ns_hot=self.bench.active_ns().on,
                                                enr_db=self.bench.active_ns().enr_true(f))
@@ -162,7 +162,7 @@ class SignalAnalyzer(SCPIInstrument):
             t = rf.T0
         return rf.K_B * (t + self.sa_noise_temp(f))
 
-    # ----------------------------------------------------- 측정 실행
+    # ----------------------------------------------------- running a measurement
     def _init(self):
         dur = {"SAN": 0.05 + self.span / max(self.rbw, 1) ** 2 * 2e-3 + (self.swt if self.span == 0 else 0), "NFIG": 0.5}.get(self.mode, 0.2) * self.avg
         self.start_operation(min(dur, 60.0))
@@ -204,13 +204,13 @@ class SignalAnalyzer(SCPIInstrument):
         return rf.w2dbm(p) + jitter * noise_frac + self.amp_error_db(self.center)
 
     def _do_san(self, tones, wave, comp):
-        if self.span == 0:  # zero-span: 시간 영역 (트리거 기준 10% 프리트리거)
+        if self.span == 0:  # zero-span: time domain (10% pre-trigger relative to the trigger)
             t = np.linspace(0, self.swt, self.points)
             t0 = 0.1 * self.swt if self.trig == "EXT" else self.bench.rng.uniform(0, self.swt)
             p = self.bench.zero_span_trace(t - t0, self.center, self.bench.instruments["SG"])
             nd = self._noise_density_w(self.center) * self.rbw * 1.06
             sig = rf.dbm2w(p - comp) if p is not None else 0.0
-            if p is not None:  # RBW 시간 응답(가우시안): 10–90 % 상승 ≈ 0.35/RBW
+            if p is not None:  # RBW time response (Gaussian): 10–90 % rise ≈ 0.35/RBW
                 dt = t[1] - t[0]
                 sig_t = 0.137 / self.rbw
                 k = np.arange(-int(4 * sig_t / dt) - 1, int(4 * sig_t / dt) + 2) * dt
@@ -225,7 +225,7 @@ class SignalAnalyzer(SCPIInstrument):
         self.trace = self._psd_trace(tones, wave, self.trace_f, comp)
 
     def _band_power_w(self, tones, wave, fc, bw):
-        """대역 [fc−bw/2, fc+bw/2] 적분 전력 (W). 잡음 포함."""
+        """Integrated power in [fc−bw/2, fc+bw/2] (W), including noise."""
         p = sum(rf.dbm2w(pt) for ft, pt in tones if abs(ft - fc) <= bw / 2 and (wave is None or abs(ft - wave[2]) > 0.6 * wave[1]))
         if wave is not None:
             vo, fs, f0 = wave
@@ -295,14 +295,14 @@ class SignalAnalyzer(SCPIInstrument):
         seg = np.stack([y[i * ref["hop"] + ref["off"]: i * ref["hop"] + ref["off"] + sg.N_FFT] for i in range(sg.N_SYM)])
         Y = np.fft.fft(seg, axis=1)[:, ref["bins"]]
         X = ref["sym"]
-        g = np.sum(Y * np.conj(X)) / np.sum(np.abs(X) ** 2)  # 공통 이득·위상 등화
+        g = np.sum(Y * np.conj(X)) / np.sum(np.abs(X) ** 2)  # common gain/phase equalization
         err = Y / g - X
         evm = np.sqrt(np.mean(np.abs(err) ** 2) / np.mean(np.abs(X) ** 2))
         peak = np.sqrt(np.max(np.abs(err) ** 2) / np.mean(np.abs(X) ** 2))
         pwr = rf.w2dbm(np.mean(np.abs(vo) ** 2)) - comp + self.amp_error_db(self.center)
         self.result["evm"] = [100 * evm, 100 * peak, -20 * np.log10(max(evm, 1e-9)), pwr]
 
-    # ----------------------------------------------------- 잡음지수 (Y-factor)
+    # ----------------------------------------------------- noise figure (Y-factor)
     def _enr(self, f):
         ns = self.bench.active_ns()
         if self.enr_auto:
@@ -332,8 +332,8 @@ class SignalAnalyzer(SCPIInstrument):
         nh, nc = self._y_powers(f)
         enr = 10 ** (self._enr(f) / 10)
         y = nh / nc
-        f2 = enr / (y - 1)  # T0 기준 (Tcold = T0)
-        g2 = (nh - nc) / (rf.K_B * self.nf_bw * enr * rf.T0)  # 시스템 '이득' (kTB 정규화)
+        f2 = enr / (y - 1)  # referred to T0 (Tcold = T0)
+        g2 = (nh - nc) / (rf.K_B * self.nf_bw * enr * rf.T0)  # system 'gain' (kTB-normalized)
         self.nf_cal = {"f": f, "F2": f2, "G2": g2}
         self.bench.clock.advance(2.0)
 
@@ -351,10 +351,10 @@ class SignalAnalyzer(SCPIInstrument):
         g1 = g12 / self.nf_cal["G2"]
         f1 = f12 - (self.nf_cal["F2"] - 1) / g1
         lb = 10 ** (self.loss_before / 10)
-        f1 = f1 / lb  # 입력 손실 보상
+        f1 = f1 / lb  # input loss compensation
         self.result["nfig"] = [10 * np.log10(max(f1, 1e-3)), 10 * np.log10(max(g1, 1e-12))]
 
-    # ----------------------------------------------------- 마커
+    # ----------------------------------------------------- markers
     def _mk_peak(self, a, s):
         self.require_complete()
         if not self.trace.size or not np.any(self.trace):

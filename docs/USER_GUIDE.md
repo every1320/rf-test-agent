@@ -2,14 +2,16 @@
 
 ## 1. Install (personal laptop, free)
 1. Install Python 3.10 or later.
-2. Create a virtual environment and install the packages:
+2. Get the code, create a virtual environment and install the packages:
    ```
+   git clone https://github.com/every1320/rf-test-agent.git
+   cd rf-test-agent
    python -m venv .venv
    .venv\Scripts\activate          (macOS/Linux: source .venv/bin/activate)
    pip install -r requirements.txt
    ```
 3. Check the install:
-   - `pytest -q` — 26 tests should pass.
+   - `pytest -q` — 27 tests should pass.
    - `python tests/run_all_routines.py` — every routine on all 35 parts; all 158 runs should finish without error.
 
 ## 2. Parts and measurements
@@ -110,7 +112,7 @@ Questions can be in English or Korean; the agent answers in the same language.
   - the SCPI log
 - `examples/` — four example reports, a lot test, and compare/recommend results.
 - `validation/validation.md` — measured vs model truth (28/28).
-- `eval_results/` — agent evaluation (`eval_mock.*`, `eval_gemini.*`, transcripts).
+- `eval_results/` — mock-LLM agent evaluation on the English and Korean command sets (`eval_mock.*`, `eval_mock_ko.*`, transcripts). Gemini runs need your own key: `python -m rfagent.cli eval --llm gemini`.
 
 ## 8. Moving to real instruments
 1. Install pyvisa plus NI-VISA or Keysight IO Libraries.

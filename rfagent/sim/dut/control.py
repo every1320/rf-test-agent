@@ -1,7 +1,7 @@
-"""제어·분배 소자: 위상변위기(디지털/아날로그), 감쇠기(디지털/VVA), RF 스위치(SPnT), 파워 디바이더(N-way).
+"""Control and distribution devices: phase shifters (digital/analog), attenuators (digital/VVA), RF switches (SPnT), power dividers (N-way).
 
-모든 비트·경로·출력 오차는 직렬 번호 시드의 숨은 진값으로 생성되고, 대표 지표(RMS 위상오차 등)는
-데이터시트 typ 근처(σ 만큼 개체 편차)가 되도록 스케일된다.
+All bit, path and output errors are hidden true values seeded by the serial number, and the headline metrics (RMS phase error etc.)
+are scaled to land near the datasheet typical value (with σ unit-to-unit spread).
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ GHz = 1e9
 
 
 def _table(spec_val, f, default):
-    """[[lo,hi,v],...] 또는 스칼라 → f 배열 값 (구간 중앙 보간)."""
+    """[[lo,hi,v],...] or scalar → value array over f (interpolated at segment centres)."""
     f = np.atleast_1d(f).astype(float)
     if spec_val is None:
         return np.full(f.size, float(default))
@@ -24,7 +24,7 @@ def _table(spec_val, f, default):
     return np.interp(f, xs, ys)
 
 
-# ============================================================ 위상변위기
+# ============================================================ phase shifter
 class PhaseShifter(DUT):
     category = "phase_shifter"
 
@@ -37,7 +37,7 @@ class PhaseShifter(DUT):
             e = self.rng.normal(0, 1, n)
             self.bit_disp = self.rng.normal(0, 0.03, n)
             self.bit_loss = self.rng.normal(0, 1, n)
-            # RMS 위상오차(전 상태)가 목표가 되도록 비트 오차 스케일
+            # scale the bit errors so the RMS phase error (all states) hits the target
             words = np.arange(2 ** n)
             bits = (words[:, None] >> np.arange(n)) & 1
             rms = np.sqrt(np.mean((bits @ e) ** 2))
@@ -46,7 +46,7 @@ class PhaseShifter(DUT):
             self.bit_loss = self.bit_loss * p["bit_loss_db"] / max(rms_l, 1e-9)
 
     def phase_deg(self, f, word=None):
-        """참값: 기준 상태 대비 위상 지연(°)."""
+        """True value: phase delay (°) relative to the reference state."""
         p = self.p
         f = np.atleast_1d(f).astype(float)
         if p["ctrl"] == "analog":
@@ -99,7 +99,7 @@ class PhaseShifter(DUT):
         return {"rms_phase_err_deg@fc": round(float(np.sqrt(np.mean(np.square(err)))), 3)}
 
 
-# ============================================================ 감쇠기 (디지털 / VVA)
+# ============================================================ attenuator (digital / VVA)
 class StepAttenuator(DUT):
     category = "attenuator"
 
@@ -110,10 +110,10 @@ class StepAttenuator(DUT):
         if p["ctrl"] == "digital":
             n = int(p["bits"])
             self.bit_err = self.rng.normal(0, p["bit_err_pct"] / 100, n)
-            self.bit_fd = self.rng.normal(0, 0.015, n)  # 대역 전체에서 비트값 상대 변화(±1.5 % 수준)
+            self.bit_fd = self.rng.normal(0, 0.015, n)  # relative change of bit values across the band (about ±1.5 %)
 
     def atten_db(self, f, word=None):
-        """참값: 기준(0) 상태 대비 상대 감쇠(dB)."""
+        """True value: attenuation (dB) relative to the reference (0) state."""
         p = self.p
         f = np.atleast_1d(f).astype(float)
         if p["ctrl"] == "vva":
@@ -152,7 +152,7 @@ class StepAttenuator(DUT):
         return s
 
     def envelope(self, v_in, f, out_port=2, gs=0j, gl=0j):
-        if self.p["ctrl"] == "vva":  # VVA: 중간 감쇠에서 선형성 최악
+        if self.p["ctrl"] == "vva":  # VVA: worst linearity at mid attenuation
             x = float(self.atten_db(f)[0] / self.p["range_db"])
             base = self.p["_iip3_0"] = self.p.get("_iip3_0", self.p["iip3_dbm"])
             self.p["iip3_dbm"] = base - 14 * x * (1 - x) * 4 / 4
@@ -167,7 +167,7 @@ class StepAttenuator(DUT):
         return {"max_state_err_db@fc": round(float(np.max(np.abs(errs))), 3)}
 
 
-# ============================================================ RF 스위치 (SPnT)
+# ============================================================ RF switch (SPnT)
 class Switch(DUT):
     category = "switch"
 
@@ -185,7 +185,7 @@ class Switch(DUT):
         p, part = self.p, self.part
         spec = part.spec_value("il_db") if not isinstance((part.spec("il_db") or {}).get("typ"), list) else None
         f = np.atleast_1d(f).astype(float)
-        if spec is not None:  # 단일 주파수 사양 → 주파수 곡선
+        if spec is not None:  # single-frequency spec → frequency curve
             fs = np.mean(part.cond.get("f", [self.hi, self.hi]))
             lf = p.get("il_lf_db", 0.6 * spec)
             base = lf + (spec - lf) * (f / fs)
@@ -203,7 +203,7 @@ class Switch(DUT):
             lf = p.get("iso_lf_db", val + 15)
             base = lf - (lf - val) * (f / fs)
             if sv.get("min") is not None and sv.get("typ") is None:
-                base = base + 4.0  # 최소 사양만 있는 경우 진값은 여유 있게
+                base = base + 4.0  # when only a minimum spec exists, the true value keeps some margin
         else:
             base = _table(val, f, 40.0)
         return base + p.get("iso_offset_db", 0.0)
@@ -242,7 +242,7 @@ class Switch(DUT):
         super().check_input(pin_dbm)
 
     def envelope(self, v_in, f, out_port=2, gs=0j, gl=0j):
-        # PIN 스위치: 역바이어스에 따라 P0.1dB 변함 (데이터시트 표)
+        # PIN switch: P0.1dB depends on the reverse bias (datasheet table)
         if self.part.pn == "SW-D":
             vr = self.v.get("VR", 0.0)
             key = "p01db_dbm" if vr <= -7.5 else "p01db_m5v_dbm"
@@ -258,7 +258,7 @@ class Switch(DUT):
                 "ISO_dB@spec_f": round(float(self._iso(f)[0] + self.path_iso_off[1 % len(self.path_iso_off)]), 2)}
 
 
-# ============================================================ 파워 디바이더 (N-way)
+# ============================================================ power divider (N-way)
 class Divider(DUT):
     category = "divider"
 

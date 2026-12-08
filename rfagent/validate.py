@@ -13,7 +13,6 @@ import numpy as np
 
 from .measure import routines  # noqa: F401
 from .measure.context import Ctx
-from .sim.rf import polar
 
 
 def _db(x):

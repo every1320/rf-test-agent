@@ -1,7 +1,7 @@
-"""DUT 팩토리: 부품 프로파일 + 직렬 번호 → 숨은 진값을 가진 개체.
+"""DUT factory: part profile + serial number → an instance with hidden true values.
 
-같은 P/N 이라도 직렬 번호가 다르면 σ(sigma) 만큼 특성이 다르다(로트 시험·수율 분석의 근거).
-직렬 'NOMINAL' 은 편차 없는 공칭 개체.
+Units of the same P/N differ by σ (sigma) when their serial numbers differ (the basis for lot tests and yield analysis).
+Serial 'NOMINAL' is the nominal instance without spread.
 """
 from __future__ import annotations
 

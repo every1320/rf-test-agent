@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import numpy as np
 
-from ..sim import rf
 from .context import Ctx, MeasurementError, Param as P, routine
 from .routines import (GHz, SG_R, VNA_R, _db, _edges, _imd, _pm_setup, f_spec_hi, f_spec_lo, f_spec_mid, sweep_hi,
                        sweep_lo)

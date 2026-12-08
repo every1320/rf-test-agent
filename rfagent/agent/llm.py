@@ -328,6 +328,9 @@ def parse_command(text: str, mounted: str | None = None, pending: str | None = N
             break
     if routine is None and re.search(r"사양|데이터 ?시트|스펙|정보|spec", t, re.I):
         return {"action": "part_info", "pn": pn}
+    if routine is None and find_part(t) is None and explicit_cat is None and not re.search(
+            r"측정|시험|테스트|해줘|measure|test|check|run|characteri[sz]|sweep|plan", t, re.I):
+        return {"action": "unclear"}
     if routine is None:
         return {"action": "plan", "pn": pn, "cat": cat, "options": [], "raw": raw}
     if "temps" in raw:
@@ -399,6 +402,9 @@ class MockLLM:
             return Turn(f"'{c['token']}' is not one of the 35 parts. Check the P/N, or ask 'Which {CATEGORIES.get(c['cat'], 'parts') if c['cat'] else 'parts'} do you have?' to see the list.")
         if a == "need_part":
             return Turn("Tell me which part (P/N) to measure. Ask 'Which PAs do you have?' to see the list.")
+        if a == "unclear":
+            return Turn("I did not understand that request. Name a part and a measurement, e.g. 'Measure PA-C P1dB at 10 GHz', "
+                        "or ask 'What can you measure?'.")
         if a == "part_info":
             return Turn("", [ToolCall("part_info", {"pn": c["pn"]})])
         self.mounted = c["pn"]

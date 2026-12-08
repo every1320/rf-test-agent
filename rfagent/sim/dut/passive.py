@@ -1,8 +1,8 @@
-"""수동 DUT: 필터(LPF/HPF/BPF, LTCC·캐비티), 고정 감쇠기.
+"""Passive DUTs: filters (LPF/HPF/BPF, LTCC and cavity), fixed attenuators.
 
-필터 = 체비셰프 원형 래더의 실제 L/C 소자 + 무부하 Q(Qu) 손실. Qu 는 데이터시트 IL typ 에 맞게 자동 산출
-(LTCC 는 Qu 가 낮고 캐비티는 높다 → 같은 대역에서도 IL·선택도 차이가 자연스럽게 나온다).
-패키지 누설은 floor_db 수준의 병렬 경로로 더해 저지대역 한계를 만든다.
+Filter = real L/C elements of a Chebyshev prototype ladder + unloaded-Q (Qu) loss. Qu is derived from the datasheet typical IL
+(low Qu for LTCC, high for cavity -> IL and selectivity differ naturally even in the same band).
+Package leakage is added as a parallel path at floor_db, which sets the stopband limit.
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from .base import DUT, match_curve
 
 
 def chebyshev_g(n: int, ripple_db: float) -> np.ndarray:
-    """체비셰프 저역통과 원형 g1..g_{n+1} (Pozar 8.3)."""
+    """Chebyshev low-pass prototype g1..g_{n+1} (Pozar 8.3)."""
     beta = np.log(1 / np.tanh(ripple_db / 17.37))
     gam = np.sinh(beta / (2 * n))
     a = [np.sin((2 * k - 1) * np.pi / (2 * n)) for k in range(1, n + 1)]
@@ -99,7 +99,7 @@ class Filter(DUT):
         for _ in range(40):
             m = 0.5 * (a + b)
             s21 = db20(self._ladder(f, np.exp(m))[:, 1, 0])
-            il = -0.5 * (s21.mean() + s21.min())  # typ ≈ (평균 + 최악)/2
+            il = -0.5 * (s21.mean() + s21.min())  # typ ≈ (mean + worst)/2
             if il > il_db:
                 a = m
             else:
@@ -112,7 +112,7 @@ class Filter(DUT):
             return self._damaged_s(f)
         qu = self.p["qu"] * (1 - 0.0015 * self.dT)
         s = self._ladder(f, qu)
-        s[:, 0, 1] = s[:, 1, 0]  # 상반성(수치적으로 AD−BC 상쇄 오차 방지)
+        s[:, 0, 1] = s[:, 1, 0]  # reciprocity (avoids numerical AD−BC cancellation error)
         leak = 10 ** (self.p["floor_db"] / 20) * np.exp(-2j * np.pi * f * 80e-12)
         s[:, 1, 0] += leak
         s[:, 0, 1] += leak

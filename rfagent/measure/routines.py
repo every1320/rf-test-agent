@@ -8,7 +8,7 @@ import numpy as np
 
 from ..sim import rf
 from .context import Ctx, MeasurementError, Param as P, power_path_cal, routine
-from .safety import gain_max_est, pin_recommended
+from .safety import pin_recommended
 
 GHz = 1e9
 VNA_R = dict(lo=10e6, hi=43.5e9, unit="Hz")

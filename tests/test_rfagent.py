@@ -240,3 +240,10 @@ def test_tool_layer_runs_fully_specified_and_temp_sweep():
     r = tb.call("run_measurement", {"pn": "LNA-A", "routine": "temp_sweep", "params_json": json.dumps(
         {"temps": [-40, 25, 85], "target": "amp_nf", "target_params": {"start": 1e9, "stop": 2e9}})})
     assert r["status"] == "done", r
+
+
+def test_mock_llm_asks_instead_of_guessing_on_unclear_text():
+    from rfagent.agent.llm import parse_command
+    assert parse_command("asdfgh", mounted="PA-A")["action"] == "unclear"
+    assert parse_command("Check all TX performance of PA-C", mounted="PA-A")["action"] == "plan"
+    assert parse_command("측정해줘", mounted="PA-A")["action"] == "plan"

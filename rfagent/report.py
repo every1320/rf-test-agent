@@ -159,9 +159,11 @@ def plot_result(r) -> list[tuple[str, bytes]]:
         out.append(("Idq vs Vgg", _png(fig)))
         return out
     if "state" in d and ("rel_phase_deg" in d or "atten_dB" in d):
-        k = d["rel_phase_deg"].shape[1] // 2 if "rel_phase_deg" in d else d["atten_dB"].shape[1] // 2
+        # attenuators also report rel_phase_deg (phase vs state), so check for atten_dB first
+        is_att = "atten_dB" in d
+        k = d["atten_dB"].shape[1] // 2 if is_att else d["rel_phase_deg"].shape[1] // 2
         fig, axs = plt.subplots(2, 1, figsize=(6.5, 5), sharex=True)
-        if "rel_phase_deg" in d:
+        if not is_att:
             lsb = 360 / d["state"].size
             axs[0].plot(d["state"], d["rel_phase_deg"][:, k], ".-", label="Measured relative phase")
             axs[0].plot(d["state"], d["state"] * lsb, "k--", lw=0.8, label="Ideal")
