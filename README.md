@@ -31,7 +31,7 @@ It then writes **one integrated report** that judges each result against the dat
 | Routines | 28 (amplifier 11, filter 2, phase shifter 2, switch 2, attenuator 3, divider 1, control-device linearity, common 6) |
 | Accuracy vs model truth | **28/28 checks within tolerance**. Errors for selected checks: OP1dB −0.06 dB, gate-tuned Vgg 0.5 mV, RMS phase error 0.0002°, 8-way amplitude unbalance 0.008 dB, lot σ 0.43 dB vs 0.40 dB set |
 | Full sweep | 35 parts × every applicable routine = **158 runs, 0 errors, 0 damage** |
-| Agent (Gemini `gemini-3.5-flash-lite`, free tier) | 27 multi-turn commands (Korean command set): **round 1 23/27 (85 %) → round 2 27/27 (100 %)**, 0 damage. Rule-based mock LLM: 27/27 on both the English and the Korean set. Reproduce with `python -m rfagent.cli eval --llm gemini --lang ko`. |
+| Agent (Gemini `gemini-3.5-flash-lite`, free tier) | 27 multi-turn commands (Korean command set): **round 1 23/27 (85 %) → round 2 27/27 (100 %)**, 0 damage. Rule-based mock LLM: 27/27 on both the English and the Korean set. The Gemini figures come from the author's runs; Gemini replies vary from run to run, so those logs are not included and `eval_results/` holds the mock runs only. Reproduce with your own key: `python -m rfagent.cli eval --llm gemini --lang ko`. |
 
 ## What makes it different
 

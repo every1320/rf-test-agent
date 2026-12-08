@@ -1,11 +1,10 @@
 """Agent loop: user command -> LLM -> repeated tool calls -> final answer."""
 from __future__ import annotations
 
-import json
 import re
 from dataclasses import dataclass, field
 
-from .llm import GeminiLLM, MockLLM, ToolCall, Turn
+from .llm import GeminiLLM, MockLLM, Turn
 from .tools import TOOL_SPECS, ToolBox
 
 SYSTEM_PROMPT = """You are a test-automation agent that works like an RF measurement expert. Through tools you control a bench of 11 instruments and 35 datasheet-based virtual parts named PA-A…DIV-E (5 each of PA, LNA, filter, phase shifter, switch, attenuator, divider).

@@ -158,7 +158,7 @@ class DUT:
     # ---------------------------------------------------------- switching transient (SA zero-span)
     def transient(self, t, t_trig, f, from_word, to_word, out_port=2):
         """|S21| time waveform (linear amplitude) of the out_port path when the control word changes."""
-        w0, w1 = self.word, self.word
+        w1 = self.word
         self.word = from_word
         a0 = abs(self.view(f, out_port)[0, 1, 0])
         self.word = to_word

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from ..rf import Z0, db10, nf_from_noise_params, polar, transducer_gain_unilateral
+from ..rf import db10, nf_from_noise_params, polar, transducer_gain_unilateral
 from .base import DUT, rapp
 
 

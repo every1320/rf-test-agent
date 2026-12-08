@@ -6,7 +6,7 @@ A virtual clock (VirtualClock) advances chamber settling, sweep times etc. witho
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Callable
 
 import numpy as np

@@ -19,7 +19,6 @@ import numpy as np
 from . import rf
 from .core import VirtualClock
 from .dut import Amplifier, Thru, make_dut
-from .dut.base import _gt
 
 SOURCE_POS = {1: "SG", 2: "NS", 3: "VNA", 4: "NS2"}
 RECV_POS = {1: "SA", 2: "PM", 3: "VNA"}
