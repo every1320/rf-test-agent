@@ -1,6 +1,6 @@
 # RF Test Agent
 
-[![Open the live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://rf-test-agent.streamlit.app)
+[![Open the live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://rf-test-agent.streamlit.app) [![tests](https://github.com/every1320/rf-test-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/every1320/rf-test-agent/actions/workflows/tests.yml)
 
 **Live demo:** <https://rf-test-agent.streamlit.app>. Pick a part and a measurement, or chat with the agent, in the browser. It starts with the offline mock LLM; to try Gemini, paste your own free key in the sidebar (kept only in your browser session). A sleeping app takes about 30 s to wake up.
 
@@ -79,7 +79,7 @@ rfagent/
               plans (plan sheet + run), analysis (compare / recommend / lot)
   agent/      tools (16 tools, confirm-first rules), consent (reads the user's reply), llm (Gemini / rule-based mock), core, evaluate (27 commands)
   catalog.py  report.py  validate.py  cli.py  ui/app.py (Streamlit)
-tests/        pytest (88), run_all_routines.py (all 35 parts), gen_examples.py
+tests/        pytest (89), run_all_routines.py (all 35 parts), gen_examples.py
 examples/     integrated reports (PA-C, SW-B, ATT-B, DIV-D), lot test (PA-A × 50, illustrative limits), compare/recommend JSON
 validation/   measured vs model truth (28 checks)
 eval_results/ agent evaluation with the mock LLM (English and Korean command sets)
@@ -90,7 +90,7 @@ eval_results/ agent evaluation with the mock LLM (English and Korean command set
 python -m venv .venv
 .venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-pytest -q                          # 88 tests
+pytest -q                          # 89 tests
 
 python -m rfagent.cli parts                                  # list the 35 parts
 python -m rfagent.cli plan PA-C --options loadpull        # plan sheet -> confirm (y) -> run -> report
@@ -118,6 +118,15 @@ See the [User Guide (PDF)](docs/RF_Test_Agent_User_Guide.pdf) for a step-by-step
 - The models are static. Memory effects such as long-term thermal and bias-network effects are not modeled. Path loss above 44 GHz for harmonics is extrapolated.
 - The mock LLM is rule-based: it understands literal English and Korean requests. Natural-language performance is measured with Gemini.
 - All displayed text (GUI, CLI, tool messages, reports, part profiles) and code comments are English. Korean appears only in the patterns that let the mock LLM understand Korean requests and in the Korean evaluation command set. The agent answers in the language of the question (English or Korean).
+
+## How AI was used
+
+The code and most of the text were written with an AI coding assistant (Claude). My part was:
+
+- choosing the topic and setting the requirements and specifications
+- setting the measurement conditions from my hands-on RF experience
+- reviewing the results and deciding what to change
+- running and testing the agent, including the Gemini evaluation
 
 ## Disclaimer
 The 35 parts are anonymized virtual parts (PA-A … DIV-E). Their parameters are based on values from publicly available datasheets; no datasheet content is redistributed, and the parts are not identified with any manufacturer or product. Instrument names are trademarks of their respective owners and are used only to describe instrument classes. This project is not affiliated with or endorsed by any company. All measurements are simulated on a behavioral model and do not represent the actual performance of any product. Example pass/fail limits and yields (e.g. the PA-A lot in `examples/`) are illustrative only.
