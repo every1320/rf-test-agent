@@ -14,6 +14,8 @@ import re
 import time
 from dataclasses import dataclass, field
 
+from .consent import reply_kind
+
 
 @dataclass
 class ToolCall:
@@ -293,8 +295,8 @@ def parse_command(text: str, mounted: str | None = None, pending: str | None = N
     from ..parts import get_part
     if pn:
         cat = get_part(pn).category
-    if pending and re.search(r"^(진행|확인|실행|좋아|좋습니다|ok|okay|yes|네|응|그래|go|proceed|confirm|run it|sure)", t, re.I):
-        return {"action": "confirm", "plan_id": pending}
+    if pending and reply_kind(t) != "other":
+        return {"action": "confirm" if reply_kind(t) == "approve" else "declined", "plan_id": pending}
     if re.search(r"(뭘|무엇을|어떤) ?측정|측정 ?가능|카탈로그|capabilit|what can", t, re.I):
         return {"action": "capabilities", "cat": explicit_cat or (cat if find_part(t) else None)}
     if re.search(r"벤치 ?상태|장비 ?상태|\bstatus\b", t, re.I):
@@ -371,6 +373,8 @@ class MockLLM:
         if a == "confirm":
             return Turn("", [ToolCall("run_plan", {"plan_id": c["plan_id"], "confirmed": True, "note": text})])
         self.pending = None
+        if a == "declined":
+            return Turn("Not run. Nothing was measured. Tell me what to change, or ask for a different measurement.")
         if a == "capabilities":
             return Turn("", [ToolCall("list_capabilities", {"category": c["cat"]} if c["cat"] else {})])
         if a == "status":

@@ -11,7 +11,7 @@
    pip install -r requirements.txt
    ```
 3. Check the install:
-   - `pytest -q` — 27 tests should pass.
+   - `pytest -q` — 88 tests should pass.
    - `python tests/run_all_routines.py` — every routine on all 35 parts; all 158 runs should finish without error.
 
 ## 2. Parts and measurements
@@ -32,13 +32,14 @@ The agent never fills in an unclear condition on its own. The rules are enforced
 | All key conditions given (e.g. "PA-A power sweep at 2.14 GHz, −30 to 0 dBm in 0.5 dB steps") | Runs immediately |
 | A key condition missing (e.g. no frequency) | Shows a plan sheet; missing items are filled with *(proposed)* values → user replies "proceed" or edits |
 | A value the user never stated appears in the call | Refused with `needs_confirmation`; shown as a proposal |
+| The user replies "no" or "stop" to a plan sheet | Nothing runs, even if the LLM calls the tool again |
 | "Measure everything" | Shows a test-plan sheet; runs the whole plan after confirmation → one integrated report |
 | Out-of-band frequency | Asks to confirm intent before running |
 | Lot yield without stated limits | Proposes limits and asks; with no limits, reports the distribution only |
 | Guardrail exceeded (e.g. above recommended max input) | Blocked before any RF is applied, with the reason and a safe alternative |
 | Anomaly during a run (quiescent current off by more than ±50 %) | Stops at once (RF and bias off) and asks |
 
-A confirmation counts only on the user's next message. The plan sheet also shows the bench setup the agent chose (tuner band, 20/40 dB output pad, SG booster, bias order).
+A confirmation counts only on the user's message right after the sheet, and only if it is a plain approval ("proceed", "yes", "진행"). After "no" or "stop" nothing runs; after a question or an edit the sheet is shown again. The run uses exactly the values on the sheet. The plan sheet also shows the bench setup the agent chose (tuner band, 20/40 dB output pad, SG booster, bias order).
 
 ## 4. Using it
 ### CLI

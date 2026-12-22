@@ -169,7 +169,7 @@ with t_card:
             st.caption("Values entered on screen are recorded as user-specified. The bench setup (pad, booster, tuner, bias order) is chosen automatically.")
             if st.button("✅ Confirm & run", type="primary"):
                 with st.spinner("Measuring… (virtual bench)"):
-                    out = tb.call("run_plan", {"plan_id": sh["plan_id"], "confirmed": True, "note": "GUI confirm button"})
+                    out = tb.confirm_and_run(sh["plan_id"])
                 st.session_state.last_run = out
                 st.session_state.plan_id = None
         out = st.session_state.last_run

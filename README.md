@@ -40,7 +40,10 @@ It then writes **one integrated report** that judges each result against the dat
    - **Missing key condition:** no run. The agent shows a plan sheet with proposed values and waits for confirmation.
    - **Other cases that need confirmation:** an out-of-band frequency, or yield limits the user never stated.
    - **Guessed values are rejected.** If the LLM fills in a key value that never appeared in the conversation, the tool refuses to run and returns `needs_confirmation`.
-   - **Confirmation timing is checked.** A confirmation counts only on the user's *next* turn, so the model cannot approve its own plan.
+   - **The confirmation itself is checked.** The tool layer reads the user's own message, not the model's `confirmed=true`:
+     - only a plain approval ("proceed", "yes, go ahead", "진행") unlocks a run; "no", "stop", a question or "yes, but …" does not
+     - it counts only on the message right after the sheet was shown, and for one run
+     - the run uses the values on that sheet; if the model swaps one, it is refused and a new sheet is shown
 2. **Honest datasheet judgment.** PASS/FAIL is given only when two things hold:
    - the test conditions (frequency, supply ±2 %, temperature ±3 °C) match the datasheet
    - the spec has a guaranteed min or max
@@ -61,6 +64,8 @@ All four round-1 failures broke the same rule:
 
 Moving the rule into the tools fixed all four (round 2: 27/27).
 
+**A gap the evaluation missed (fixed in December 2026).** Every multi-turn case answered the plan sheet with "proceed", so a refusal was never tested. The first version of the rule only checked that *a* new user message had arrived: after "no, stop", a repeated tool call from the model would still have run. The tool layer now checks what the user actually wrote and binds the run to the values shown, with regression tests for refusals, questions, edits and swapped values. The Gemini figures above were measured before this change and have not been re-run; the mock LLM still scores 27/27 on both sets.
+
 Reading the traces found one more issue that the pass/fail check missed. For a lot-yield request the model used invalid metric names, then **invented pass/fail limits** for a part whose datasheet gives typical values only. Two fixes now handle this:
 - Invalid metric names return the list of valid ones.
 - Limits the user never stated need confirmation. With no limits, only the distribution is reported and no yield.
@@ -72,9 +77,9 @@ rfagent/
   sim/        virtual bench: SCPI parser + virtual clock, N-port DUT models, 11 instruments, routing (paths A–H)
   measure/    station (sim | visa), safety (guardrails), spec (datasheet judgment), routines (28),
               plans (plan sheet + run), analysis (compare / recommend / lot)
-  agent/      tools (16 tools, confirm-first rules), llm (Gemini / rule-based mock), core, evaluate (27 commands)
+  agent/      tools (16 tools, confirm-first rules), consent (reads the user's reply), llm (Gemini / rule-based mock), core, evaluate (27 commands)
   catalog.py  report.py  validate.py  cli.py  ui/app.py (Streamlit)
-tests/        pytest (27), run_all_routines.py (all 35 parts), gen_examples.py
+tests/        pytest (88), run_all_routines.py (all 35 parts), gen_examples.py
 examples/     integrated reports (PA-C, SW-B, ATT-B, DIV-D), lot test (PA-A × 50, illustrative limits), compare/recommend JSON
 validation/   measured vs model truth (28 checks)
 eval_results/ agent evaluation with the mock LLM (English and Korean command sets)
@@ -85,7 +90,7 @@ eval_results/ agent evaluation with the mock LLM (English and Korean command set
 python -m venv .venv
 .venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-pytest -q                          # 27 tests
+pytest -q                          # 88 tests
 
 python -m rfagent.cli parts                                  # list the 35 parts
 python -m rfagent.cli plan PA-C --options loadpull        # plan sheet -> confirm (y) -> run -> report
@@ -107,6 +112,7 @@ The default model is `gemini-3.5-flash-lite`; override with `--model` or `GEMINI
 See the [User Guide (PDF)](docs/RF_Test_Agent_User_Guide.pdf) for a step-by-step walkthrough, and [docs/USER_GUIDE.md](docs/USER_GUIDE.md) for the bench map and reference tables.
 
 ## Limitations
+- The confirm-first check compares numbers, not meaning: a value counts as "stated" if the same number appears anywhere in the user's messages. Approval wording is matched for English and Korean only; anything it does not recognise is treated as *not* approved. In a lot test, only the pass/fail limits are checked this way, not the measurement conditions.
 - Not validated on real instruments. SCPI dialects and timing will differ by instrument.
 - Part models are behavioral models fitted to datasheet numbers. Values not found in a datasheet are listed under `assumed` in each profile and shown as assumed in reports. Examples: some gate voltages, pinch-off, switching times, rejection frequencies.
 - The models are static. Memory effects such as long-term thermal and bias-network effects are not modeled. Path loss above 44 GHz for harmonics is extrapolated.

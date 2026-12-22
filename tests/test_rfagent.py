@@ -4,6 +4,7 @@ import json
 import numpy as np
 import pytest
 
+from rfagent.agent.consent import reply_kind
 from rfagent.agent.core import Agent
 from rfagent.agent.tools import ToolBox
 from rfagent.measure import plans, routines  # noqa: F401
@@ -247,3 +248,137 @@ def test_mock_llm_asks_instead_of_guessing_on_unclear_text():
     assert parse_command("asdfgh", mounted="PA-A")["action"] == "unclear"
     assert parse_command("Check all TX performance of PA-C", mounted="PA-A")["action"] == "plan"
     assert parse_command("측정해줘", mounted="PA-A")["action"] == "plan"
+
+
+# ------------------------------------------------------------ consent: what the user typed decides, not the LLM
+SWEEP = {"freq": 2.14e9, "pin_start": -30, "pin_stop": 0, "step": 0.5}
+
+
+def _sheet_shown(first="Measure PA-A P1dB"):
+    """Turn 1: the LLM guesses conditions, the tool refuses and shows a sheet."""
+    tb = ToolBox(Ctx(Station({"timeout_prob": 0.0})), report_dir="/tmp/rfa_test")
+    tb.begin_turn(first)
+    r = tb.call("run_measurement", {"pn": "PA-A", "routine": "amp_power_sweep", "params_json": json.dumps(SWEEP)})
+    assert r["status"] == "needs_confirmation"
+    return tb, r["plan"]["plan_id"]
+
+
+def _run(tb, params=None):
+    return tb.call("run_measurement", {"pn": "PA-A", "routine": "amp_power_sweep", "params_json": json.dumps(params or {})})
+
+
+@pytest.mark.parametrize("text", ["proceed", "Yes", "ok", "yes, go ahead", "Yes, please proceed.", "run it", "looks good", "Approved!", "go for it",
+                                  "I confirm the plan", "run plan P003", "진행", "네", "네, 진행해주세요", "좋습니다. 진행해줘", "확인했습니다", "이대로 진행", "응 실행해"])
+def test_reply_approve(text):
+    assert reply_kind(text) == "approve"
+    assert reply_kind(text + "\n\n[Reply in English. Translate any Korean tool output.]") == "approve"
+
+
+@pytest.mark.parametrize("text", ["no", "No, stop. Do not run it", "stop", "please cancel", "don't run it yet", "Don’t proceed", "do not run it at 28 GHz", "not yet", "wait",
+                                  "hold on", "아니요", "아니, 하지 마", "취소해줘", "진행하지 마세요", "잠깐만요", "중지", "ok, stop"])
+def test_reply_reject(text):
+    assert reply_kind(text) == "reject"
+
+
+@pytest.mark.parametrize("text", ["", "What is the weather?", "is this ok?", "yes, but at 2.6 GHz", "ok but use a lower drive", "진행하면 얼마나 걸려?", "진행 상황 알려줘",
+                                  "데이터시트 먼저 확인해줘", "go through the specs first", "2.6 GHz, -30 to 0 dBm, 0.5 dB steps", "sweep, start 1 GHz, stop 4 GHz",
+                                  "No, use PA-B instead", "아니면 PA-B로 해줘", "Noise figure of LNA-A"])
+def test_reply_other(text):
+    assert reply_kind(text) == "other"
+
+
+@pytest.mark.parametrize("text", ["No, stop. Do not run it", "What is the weather?", "취소", "yes, but use a lower drive"])
+def test_nothing_runs_without_an_approval(text):
+    """The reported bug: any next message, even 'no', used to unlock the measurement."""
+    tb, pid = _sheet_shown()
+    tb.begin_turn(text)
+    assert _run(tb, SWEEP)["status"] in ("not_confirmed", "needs_confirmation")
+    assert tb.call("run_plan", {"plan_id": pid, "confirmed": True, "note": "user confirmed"})["status"] == "not_confirmed"
+    assert len(tb.ctx.results) == 0
+
+
+def test_approval_runs_exactly_the_sheet_and_only_once():
+    tb, pid = _sheet_shown()
+    shown = tb.pending_conf[("PA-A", "amp_power_sweep")]["values"]
+    tb.begin_turn("proceed")
+    r = _run(tb, dict(SWEEP, freq=shown["freq"] * 1.01))
+    assert r["status"] == "needs_confirmation" and "differs from the sheet" in r["issues"][0]  # swapped value after the approval
+    assert len(tb.ctx.results) == 0
+    tb, pid = _sheet_shown()
+    shown = tb.pending_conf[("PA-A", "amp_power_sweep")]["values"]
+    tb.begin_turn("proceed")
+    assert _run(tb)["status"] == "done"  # conditions are taken from the sheet
+    assert all(tb.ctx.results[-1].conditions[k] == pytest.approx(shown[k]) for k in ("freq", "pin_start", "pin_stop"))
+    assert tb.call("run_plan", {"plan_id": pid, "confirmed": True})["status"] == "not_confirmed"  # one approval, one run
+    assert _run(tb)["status"] == "needs_confirmation"
+    tb, pid = _sheet_shown()
+    tb.begin_turn("proceed")
+    assert tb.call("run_plan", {"plan_id": pid, "confirmed": True})["status"] == "done"
+    assert tb.call("run_plan", {"plan_id": pid, "confirmed": True})["status"] == "not_confirmed"
+    assert _run(tb)["status"] == "needs_confirmation"
+    assert len(tb.ctx.results) == 1
+
+
+def test_edited_sheet_replaces_the_first_proposal():
+    tb, pid = _sheet_shown()
+    tb.call("edit_plan", {"plan_id": pid, "edits_json": json.dumps({"amp_power_sweep": {"freq": 2.6e9}})})  # same turn as the first sheet
+    tb.begin_turn("proceed")
+    assert _run(tb)["status"] == "needs_confirmation"  # would have used the superseded frequency
+    assert tb.call("run_plan", {"plan_id": pid, "confirmed": True})["status"] == "done"
+    assert tb.ctx.results[-1].conditions["freq"] == pytest.approx(2.6e9)
+
+
+def test_extra_condition_after_the_approval_is_refused():
+    tb, _ = _sheet_shown()
+    tb.begin_turn("yes")
+    assert _run(tb, {"stop_compression": 9.0})["status"] == "needs_confirmation"
+
+
+def test_late_approval_and_edited_sheet_need_a_new_look():
+    tb, pid = _sheet_shown()
+    tb.begin_turn("How long will it take?")
+    tb.begin_turn("yes")  # may answer something else by now
+    assert tb.call("run_plan", {"plan_id": pid, "confirmed": True})["status"] == "not_confirmed"
+    assert tb.call("edit_plan", {"plan_id": pid, "edits_json": json.dumps({"amp_power_sweep": {"freq": 2.6e9}})})["status"] == "plan_updated"
+    assert tb.call("run_plan", {"plan_id": pid, "confirmed": True})["status"] == "not_confirmed"  # edited in this turn
+    tb.begin_turn("yes")
+    assert tb.call("run_plan", {"plan_id": pid, "confirmed": True})["status"] == "done"
+
+
+def test_stated_values_in_the_reply_run_without_the_word_yes():
+    tb, _ = _sheet_shown()
+    tb.begin_turn("2.14 GHz, -30 to 0 dBm, 0.5 dB steps")
+    assert _run(tb, SWEEP)["status"] == "done"
+
+
+def test_guessed_temp_sweep_target_values_are_dropped():
+    tb = ToolBox(Ctx(Station({"timeout_prob": 0.0})), report_dir="/tmp/rfa_test")
+    tb.begin_turn("LNA-A NF at -40/25/85 °C")
+    r = tb.call("run_measurement", {"pn": "LNA-A", "routine": "temp_sweep", "params_json": json.dumps(
+        {"temps": [-40, 25, 85], "target": "amp_nf", "target_params": {"start": 1.1e9, "stop": 1.9e9}})})
+    assert r["status"] == "needs_confirmation"
+    assert not tb.pending_conf[("LNA-A", "temp_sweep")]["values"].get("target_params")
+
+
+def test_lot_limits_need_an_approval():
+    call = {"pn": "LNA-B", "n": 5, "routine": "amp_nf", "metrics": ["NF_max_dB"], "limits_json": json.dumps({"NF_max_dB": [None, 1.5]})}
+    for text, status in (("no", "not_confirmed"), ("hmm, interesting", "needs_confirmation"), ("proceed", None)):
+        tb = ToolBox(Ctx(Station({"timeout_prob": 0.0})), report_dir="/tmp/rfa_test")
+        tb.begin_turn("Show the lot yield of LNA-B, five units")
+        assert tb.call("lot_test", call)["status"] == "needs_confirmation"
+        tb.begin_turn(text)
+        r = tb.call("lot_test", call)
+        assert r.get("status") == status, (text, r)
+    assert r["measured"] == 5 and r["yield_pct"] is not None
+    tb.begin_turn("proceed")  # limits swapped for others the user never saw
+    assert tb.call("lot_test", dict(call, limits_json=json.dumps({"NF_max_dB": [None, 9.9]})))["status"] == "needs_confirmation"
+
+
+def test_agent_declined_then_ui_button():
+    ag = Agent(toolbox=ToolBox(Ctx(Station({"timeout_prob": 0.0})), report_dir="/tmp/rfa_test"))
+    ag.ask("Measure everything on DIV-B")
+    r = ag.ask("No, stop. Do not run it")
+    assert not r.steps and "Not run" in r.text and not ag.tb.ctx.results
+    sh = plans.propose_plan(ag.tb.ctx, "DIV-B", routines=["div_sparams"])  # card flow after a chat
+    assert ag.tb.confirm_and_run(sh["plan_id"])["status"] == "done"
+    assert "error" in ag.tb.call("confirm_and_run", {"plan_id": sh["plan_id"]})  # not reachable for the LLM
